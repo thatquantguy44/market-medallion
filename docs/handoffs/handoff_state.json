@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "ed1ed9260825877cb62bf18dcaed9826176b0a008b9af8030b51178b7b19f255",
+  "document_fingerprint": "a2b983f76dc7fb26b20fbf96bf58458d66ce8cdc934f790a3a1763bd4fe1b613",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "fb29bb5e8475033a7beb0a7d1147bc7cb5b62992e0fe84ed8308e6c2454d3bf6",
-  "review_summary": "Reviewed merged PR 30 and PR 32 status, the completed FINRA and partial OTC program, current ICI rights gate, and scheduled CI failures with no executed steps; OTC-T08 remains the next unblocked build.",
-  "reviewed_at": "2026-11-25T06:43:04.894459+00:00",
-  "reviewed_commit": "e5d207aceccd3b56ad4fb83334233f7d3df58cb0",
+  "panel_fingerprint": "81535c6b67b3e09c37732d10de918a130bcdd873e8a633e3cd7a4293bb8646cd",
+  "review_summary": "Reviewed OTC-T08 clock precision validation, six-profile holiday backfill, date-only revision and malformed-clock smoke evidence; formal pytest remains pending because GitHub jobs fail before steps. ICI-T01 rights gate and NAAIM pause remain in force.",
+  "reviewed_at": "2026-11-25T06:53:33.048714+00:00",
+  "reviewed_commit": "8ff5c66c47c7d578dec069255daabf6ca9e8707a",
   "schema_version": 1,
-  "source_fingerprint": "3d5858b77dffc9e7460103876be77b98066d0ed3c674c3d37b1f3451a53de474",
+  "source_fingerprint": "a84703856b398734f701f08243e680547edbbfde9403e07a1322e14aecf8dc32",
   "task_file": "specs/spec020/todo.md"
 }

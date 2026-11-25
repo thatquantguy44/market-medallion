@@ -1,7 +1,9 @@
 # Spec 013 — FINRA ATS and non-ATS transparency
 
-**Status:** OTC-T01–T07 implemented offline: six invented profiles, identity, immutable Bronze, versioned SQLite membership and local CLI.
-**Reviewed:** 2026-11-17. **Delivery order:** 3 of 5.
+**Status:** OTC-T01–T07 implemented offline; T08 clock validation and focused
+fixture checks are implemented pending pytest/CI verification. Six invented
+profiles, identity, immutable Bronze, versioned SQLite membership and local CLI.
+**Reviewed:** 2026-11-25. **Delivery order:** 3 of 5.
 **Pipeline ID:** `finra-otc-transparency`.
 **Package:** `src/market_data_pipeline/pipelines/finra_otc_transparency/`.
 
@@ -36,7 +38,11 @@ history/as-of readers. Repeated values keep their original first-seen; correctio
 reversions and authoritative removals append history. Incomplete attempts cannot
 replace membership. Catalog/schema versions and warehouse versions are independent.
 
-Next is [OTC-T08 reporting and availability clocks](todo.md#otc-t08--separate-reporting-and-availability-clocks).
+The [OTC-T08 clock work](todo.md#otc-t08--separate-reporting-and-availability-clocks)
+keeps date-only provider evidence, documentary tier delay and actual capture
+first-seen separate in normalized values and immutable readback. Focused offline
+smoke checks pass; the pytest regression remains pending while CI jobs fail
+before starting steps. T09 venue features follows T08 verification.
 Real acquisition, provider vintages, venue-ratio features, Parquet, replay service
 and Dagster jobs remain pending. Cutoffs describe observed capture knowledge under
 the current transform; they do not reconstruct historical provider publication.
@@ -242,4 +248,4 @@ expansion. Keep NAAIM paused and other pipeline runtime configuration independen
 
 Native PostgreSQL primary storage is accepted under [Spec019 PG-T07](postgres_primary_contract.md):
 50 native checks pass; the operative namespace is initialized with zero observations.
-T08 and real source conformance remain open.
+T08 regression verification and real source conformance remain open.

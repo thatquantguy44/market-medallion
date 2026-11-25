@@ -10,8 +10,9 @@ decision.** The documentary review and pure admission guard are merged in
 `e5d207aceccd3b56ad4fb83334233f7d3df58cb0`; the approving source owner and
 ICI permission evidence remain unresolved, so real-data work and T02 are blocked.
 The user stated access covers both weekly series, without an agreement reference
-or operation-specific terms. OTC-T08 remains the standing next unblocked
-source-build task.
+or operation-specific terms. The user selected OTC-T08 after the handoff/CI
+refresh; its clock validation and fixture tests are on
+`feat/otc-reporting-availability-clocks`, pending pytest/CI verification.
 PostgreSQL primary consolidation is complete.
 The user authorized every existing pipeline to use `additional_market_data` as its
 primary warehouse. All Spec019 PG-T01–PG-T11 tasks are accepted locally. Read
@@ -20,8 +21,9 @@ primary warehouse. All Spec019 PG-T01–PG-T11 tasks are accepted locally. Read
 schema/writer/root/config mappings. Spec019's work branch was
 `feat/postgres-pipeline-consolidation`;
 [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30) merged as
-`acaa75021cc405d86af8d1909c98329f63a3fa36` on 2026-11-18. The current
-handoff/CI documentation branch is `docs/handoff-ci-refresh`.
+`acaa75021cc405d86af8d1909c98329f63a3fa36` on 2026-11-18. The handoff/CI
+reconciliation is committed on `docs/handoff-ci-refresh` at `8ff5c66c47c7d578dec069255daabf6ca9e8707a`;
+the current OTC work branch starts from that commit.
 
 ### Current work and highest priorities
 
@@ -29,7 +31,7 @@ handoff/CI documentation branch is `docs/handoff-ci-refresh`.
 | --- | --- | --- | --- |
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
 | Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
-| 0 | Spec013 OTC-T08 reporting and availability clocks | Standing next unblocked source-build task, not started. Characterize holiday/null/date-only/cutoff behavior before changing semantics; preserve documentary tier delay and capture first-seen. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
+| 0 | Spec013 OTC-T08 reporting and availability clocks | Clock precision validation and focused fixture checks implemented on `feat/otc-reporting-availability-clocks`; six-profile holiday backfill, null publication, date-only revision and malformed clock smoke checks passed offline. Formal pytest/CI remains pending because both push jobs failed before steps. Keep T08 open until verified; T09 venue features follows. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -123,7 +125,7 @@ The source review and pure admission guard are present on the ICI work branch;
 T02 artifact conformance and every real-data operation remain blocked. No ICI
 request, credential, file import, export or schedule activation was performed.
 
-**Standing next source-build slice: OTC-T08.**
+**Standing source-build verification: OTC-T08; next implementation after verification: OTC-T09.**
 
 Read Spec013 README/data contract/todo, T07 acceptance and native PG contract.
 T01–T07 remain fixture-only across ATS/non-ATS × T1/T2/OTCE. All real profile

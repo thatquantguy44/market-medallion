@@ -4,8 +4,9 @@
 accepted for its bounded native-source delivery. Spec012 T01–T16 are accepted
 for the bounded three-TRF delivery, including interchange and stopped Dagster
 definitions. Spec013 OTC-T01–T07 are implemented with invented offline profiles;
-T08–T16 and real-source conformance remain open. Specs014–015 are specified but
-have no connector.
+T08 clock validation and focused smoke checks are implemented pending pytest/CI
+verification. T09–T16 and real-source conformance remain open. Specs014–015 are
+specified but have no connector.
 **Owner:** MarketMedallion. **Consumer:** local research and a future separately
 scoped QuantMeridian reader. **Priority:** the user's next source-build program.
 
