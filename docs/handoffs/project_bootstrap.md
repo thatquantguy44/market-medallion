@@ -91,9 +91,12 @@ on 2026-11-18. The main push Python/warehouse and handoff checks passed at
 failed November 21–24. The latest failed job lasted about two seconds and its
 API record has zero steps and no runner name; logs were unavailable through the
 connected GitHub tool. The cause is unverified, and there is no evidence that
-`verify_handoff.py` ran in those jobs. Investigate runner/job startup and
-recheck the scheduled workflow after this handoff refresh. This is CI evidence,
-not a claim about pipeline runtime health.
+`verify_handoff.py` ran in those jobs. The handoff/CI branch push and the OTC
+branch push also produced zero-step failures in both workflows; the latest
+[OTC handoff run](https://github.com/thatquantguy44/market-medallion/actions/runs/45564148295)
+and [Python run](https://github.com/thatquantguy44/market-medallion/actions/runs/45564148264)
+have no recorded steps. Investigate runner/job startup and recheck CI once jobs
+execute. This is CI evidence, not a claim about pipeline runtime health.
 
 Full offline regression: **2,263 passes / 206 optional skips**. All **201 actual
 PostgreSQL integration cases** pass in disposable storage (119 consolidation/SEC/

@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "a2b983f76dc7fb26b20fbf96bf58458d66ce8cdc934f790a3a1763bd4fe1b613",
+  "document_fingerprint": "1be32accb8b9318f7d39278ad7cc6589b0b75f3a299a01a5af57d02183ad8d73",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "81535c6b67b3e09c37732d10de918a130bcdd873e8a633e3cd7a4293bb8646cd",
-  "review_summary": "Reviewed OTC-T08 clock precision validation, six-profile holiday backfill, date-only revision and malformed-clock smoke evidence; formal pytest remains pending because GitHub jobs fail before steps. ICI-T01 rights gate and NAAIM pause remain in force.",
-  "reviewed_at": "2026-11-25T06:53:33.048714+00:00",
-  "reviewed_commit": "8ff5c66c47c7d578dec069255daabf6ca9e8707a",
+  "panel_fingerprint": "9cdfb0c0507a82e4c764cf1c536c9865b1bdc3c163a10142d29af7d0ada4d27b",
+  "review_summary": "Reviewed the OTC-T08 source and fixture checks, dated the pipeline register, and recorded both zero-step OTC push check failures; ICI rights gate remains first incomplete task and T08 pytest remains pending.",
+  "reviewed_at": "2026-11-25T06:56:21.366080+00:00",
+  "reviewed_commit": "2a2c16675b07dc67f08eacbff5ee5b856ed0f941",
   "schema_version": 1,
-  "source_fingerprint": "a84703856b398734f701f08243e680547edbbfde9403e07a1322e14aecf8dc32",
+  "source_fingerprint": "1346f6f07ca5d8bd24977bf3090a889f6c8753ac702bdbccb6ca653ff7531baa",
   "task_file": "specs/spec020/todo.md"
 }

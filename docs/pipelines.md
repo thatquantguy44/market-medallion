@@ -1,6 +1,6 @@
 # Master pipeline register
 
-Updated: 2026-11-18, America/New_York.
+Updated: 2026-11-25, America/New_York.
 
 **Current cross-pipeline status:** [Spec019 PostgreSQL primary consolidation](../specs/spec019/acceptance.md)
 is complete for all eight existing pipelines. Retained histories share
