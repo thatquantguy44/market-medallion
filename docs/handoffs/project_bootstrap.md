@@ -1,37 +1,35 @@
 # Project bootstrap and master handoff
 
-Last updated: 2026-11-18.
+Last updated: 2026-11-25.
 
 ## Agent start here
 
-**Next implementation: ICI-T01 — weekly flows source rights and offline
-admission on `feat/ici-weekly-flows-foundation`.** Documentary review and
-the pure admission guard are implemented; the approving source owner and ICI
-permission evidence remain unresolved, so real-data work and T02 are blocked.
+**Next implementation: ICI-T01 — complete the weekly flows source-rights
+decision.** The documentary review and pure admission guard are merged in
+[PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) as
+`e5d207aceccd3b56ad4fb83334233f7d3df58cb0`; the approving source owner and
+ICI permission evidence remain unresolved, so real-data work and T02 are blocked.
 The user stated access covers both weekly series, without an agreement reference
-or operation-specific terms. [Draft PR #32](https://github.com/thatquantguy44/market-medallion/pull/32)
-is open against `main`; the reviewed code commit is
-`466f2f06223ee27eba945c2ac3bd1ddf1d0e57d9`. GitHub reported the PR mergeable
-at the latest read. No merge was performed.
-OTC-T08 remains the standing next source-build task after this bounded work.
+or operation-specific terms. OTC-T08 remains the standing next unblocked
+source-build task.
 PostgreSQL primary consolidation is complete.
 The user authorized every existing pipeline to use `additional_market_data` as its
 primary warehouse. All Spec019 PG-T01–PG-T11 tasks are accepted locally. Read
 [acceptance](../../specs/spec019/acceptance.md) and the
 [warehouse register](../deployment/postgres_warehouses.md) for evidence and exact
-schema/writer/root/config mappings. Spec019's recorded work branch was
-`feat/postgres-pipeline-consolidation`; the current ICI work branch is named above.
-The user authorized commit/push/PR publication on 2026-11-18. Branch is pushed
-and tracks `origin/feat/postgres-pipeline-consolidation`; [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30)
-is open against `main`. No merge was performed.
+schema/writer/root/config mappings. Spec019's work branch was
+`feat/postgres-pipeline-consolidation`;
+[PR #30](https://github.com/thatquantguy44/market-medallion/pull/30) merged as
+`acaa75021cc405d86af8d1909c98329f63a3fa36` on 2026-11-18. The current
+handoff/CI documentation branch is `docs/handoff-ci-refresh`.
 
 ### Current work and highest priorities
 
 | Order | Work | Status and exact pickup | Owner |
 | --- | --- | --- | --- |
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
-| Active | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard implemented offline; 18 focused tests, Ruff lint/format and source/wheel build pass. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission); [draft PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) is open. | `feat/ici-weekly-flows-foundation` |
-| 0 | Spec013 OTC-T08 reporting and availability clocks | Standing next source-build task, not started. Characterize holiday/null/date-only/cutoff behavior before changing semantics; preserve documentary tier delay and capture first-seen. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
+| Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
+| 0 | Spec013 OTC-T08 reporting and availability clocks | Standing next unblocked source-build task, not started. Characterize holiday/null/date-only/cutoff behavior before changing semantics; preserve documentary tier delay and capture first-seen. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -47,13 +45,11 @@ is open against `main`. No merge was performed.
 | NAAIM native primary and retained migration | `55ac940bf5c5d68e3c18d232fcca127e9a9d3933` |
 | Final operating acceptance | Resolve with `git log -1 -- specs/spec019/acceptance.md`; never invent a self-referential SHA. |
 
-`origin/main` remains `1c256bf75fdf4fe1863346fee1b6f0bde6a8f85a`, verified through
-current `ls-remote` and already an ancestor of HEAD. A repeat fetch encountered
-unrelated invalid local ref `refs/heads/docs/finra-merged-handoff 2`; no ref was
-removed/repaired. An explicit push succeeded without ref repair. The published
-implementation checkpoint is `df382f49d9b44525bcba3d5616524c5bbc78dd9a`; PR #30
-includes the preceding OTC T01–T07 work and Spec019 consolidation. This handoff
-publication update follows on the same tracked branch.
+GitHub `main` was verified on 2026-11-25 at
+`e5d207aceccd3b56ad4fb83334233f7d3df58cb0`, the PR #32 merge commit.
+PR #30 includes the preceding OTC T01–T07 work and Spec019 consolidation;
+PRs #30–#32 are merged. GitHub showed no open PRs or issues at this review.
+No local repository checkout was available for a runtime or deployment check.
 
 ### Accepted PostgreSQL operating state
 
@@ -85,10 +81,17 @@ NAAIM remains capture_stale and explicitly paused. Migration is not a source ref
 
 ### Current verification and backup
 
-**Publication:** [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30) is open.
-Check its current head/checks before merging; no automatic merge or deployment
-is authorized by the publication request. Final pushed SHA is the PR head and
-`git rev-parse HEAD`, rather than a self-referential value in this document.
+**Publication:** [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30)
+and [PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) merged
+on 2026-11-18. The main push Python/warehouse and handoff checks passed at
+`e5d207a`. Scheduled handoff checks passed on November 19–20, then four
+[scheduled runs](https://github.com/thatquantguy44/market-medallion/actions/runs/45503502068)
+failed November 21–24. The latest failed job lasted about two seconds and its
+API record has zero steps and no runner name; logs were unavailable through the
+connected GitHub tool. The cause is unverified, and there is no evidence that
+`verify_handoff.py` ran in those jobs. Investigate runner/job startup and
+recheck the scheduled workflow after this handoff refresh. This is CI evidence,
+not a claim about pipeline runtime health.
 
 Full offline regression: **2,263 passes / 206 optional skips**. All **201 actual
 PostgreSQL integration cases** pass in disposable storage (119 consolidation/SEC/
