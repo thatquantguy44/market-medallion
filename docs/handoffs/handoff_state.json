@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "ada58d54ae83719ba8361f6b611996c317107648f6147b6ca2e37525f589bfb1",
+  "document_fingerprint": "06bfab06159b81f94fccd24ef5e8cdf1e4502aed12c03d82a181c03e89e5c223",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "8d67b5ed5e4acb03a520d4c6f74fe35966bd3ad51413f204933ca7bba1d89e70",
-  "review_summary": "Reviewed draft PR 33 publication and first CI results, formatted OTC clock tests with pinned Ruff 0.14.2, and retained the pending pytest gate; ICI-T01 rights remain the first incomplete canonical task.",
-  "reviewed_at": "2026-12-01T01:30:09.277748+00:00",
-  "reviewed_commit": "1d821f03c3cbf04e0076ba125d7067ff0768e556",
+  "panel_fingerprint": "952001f71021c4032c60c72347d413a5b9eb3f3c4ff8ef79cd5f36ed0c7f64d1",
+  "review_summary": "Reviewed PR 33 successful handoff, Ruff, 2381-test regression and build checks; closed fixture-only OTC-T08, selected OTC-T09 as next source build, and preserved the ICI rights gate and NAAIM hold.",
+  "reviewed_at": "2026-12-01T01:37:14.664007+00:00",
+  "reviewed_commit": "ecdde609e3999a3fdc645ccb87ca2288d694fe20",
   "schema_version": 1,
-  "source_fingerprint": "009e3628e32e200ea220938d5dd9b5d24bbc412eac279c0cd170ad9ae7224e05",
+  "source_fingerprint": "c2df1f1b311affd6cf6d2baaab9d7a38bb0702dcbb6b2478d44d8ce6b826ad6e",
   "task_file": "specs/spec020/todo.md"
 }

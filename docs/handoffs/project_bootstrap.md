@@ -11,8 +11,8 @@ decision.** The documentary review and pure admission guard are merged in
 ICI permission evidence remain unresolved, so real-data work and T02 are blocked.
 The user stated access covers both weekly series, without an agreement reference
 or operation-specific terms. The user selected OTC-T08 after the handoff/CI
-refresh; its clock validation and fixture tests are on
-`feat/otc-reporting-availability-clocks`, pending pytest/CI verification.
+refresh; its clock validation and fixture tests passed CI on
+`feat/otc-reporting-availability-clocks`. OTC-T09 is the next source build.
 PostgreSQL primary consolidation is complete.
 The user authorized every existing pipeline to use `additional_market_data` as its
 primary warehouse. All Spec019 PG-T01–PG-T11 tasks are accepted locally. Read
@@ -23,8 +23,8 @@ schema/writer/root/config mappings. Spec019's work branch was
 [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30) merged as
 `acaa75021cc405d86af8d1909c98329f63a3fa36` on 2026-11-18. The handoff/CI
 reconciliation is committed on `docs/handoff-ci-refresh` at `8ff5c66c47c7d578dec069255daabf6ca9e8707a`;
-the current OTC work branch starts from that commit. [Draft PR #33](https://github.com/thatquantguy44/market-medallion/pull/33)
-is open against `main` for the combined handoff and OTC clock work.
+the current OTC work branch starts from that commit. [PR #33](https://github.com/thatquantguy44/market-medallion/pull/33)
+is open and ready for review against `main` for the combined handoff and OTC clock work.
 
 ### Current work and highest priorities
 
@@ -32,7 +32,8 @@ is open against `main` for the combined handoff and OTC clock work.
 | --- | --- | --- | --- |
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
 | Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
-| 0 | Spec013 OTC-T08 reporting and availability clocks | Clock precision validation and focused fixture checks implemented on `feat/otc-reporting-availability-clocks`; six-profile holiday backfill, null publication, date-only revision and malformed clock smoke checks passed offline. Draft PR #33 is open. Its first Python check reached Ruff format and found one test-file layout fix, included in this commit; pytest/CI remains pending. Keep T08 open until verified; T09 venue features follows. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
+| — | Spec013 OTC-T08 reporting and availability clocks | Complete for six invented profiles on `feat/otc-reporting-availability-clocks`: date precision and actual capture first-seen preserved; holiday, null publication, date-only revision and malformed clock checks pass. PR #33 CI passed 2,381 tests with 117 optional skips, Ruff and package build. Real-source conformance remains open. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
+| 0 | Spec013 OTC-T09 venue features | Next source build: exact share/trade features only over complete matching populations, with coverage and zero-denominator nulls. | [Task](../../specs/spec013/todo.md#otc-t09--calculate-complete-population-venue-features) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -41,6 +42,7 @@ is open against `main` for the combined handoff and OTC clock work.
 | Checkpoint | Verified local commit |
 | --- | --- |
 | OTC T07 implementation / closeout | `7935bd15d8e83dd06dce4b2e13b08a7c38130708` / `73780722c7aaa133408776bbf5a904913ed5929e` |
+| OTC T08 clock implementation / formatted checks | `2a2c16675b07dc67f08eacbff5ee5b856ed0f941` / `ecdde609e3999a3fdc645ccb87ca2288d694fe20` |
 | PG foundation, roles, SEC/threshold native migrations | `0900c7de6d19dd5eb290e38630374c4e13587195` |
 | FINRA native adapter / real cutover | `f953d293024952a31cfa9c7c72722a751b8a4746` / `c8f7152359bd61e442c1b8842b353302ec651d53` |
 | OTC empty native primary | `b1702dcdaad9050407970f0076677df8925065d1` |
@@ -101,11 +103,15 @@ have no recorded steps. On 2026-12-01, PR #33's
 passed. Its [Python check](https://github.com/thatquantguy44/market-medallion/actions/runs/46553333982)
 ran setup, dependencies, handoff verification, Dagster documentation and Ruff
 lint, then stopped at Ruff format for `tests/test_otc_clocks.py`; pytest was
-skipped. The test file has been formatted with pinned Ruff 0.14.2 in this change.
-Recheck the new PR run before closing T08. Scheduled-job startup cause remains
-unverified. This is CI evidence, not a claim about pipeline runtime health.
+skipped. After the pinned Ruff 0.14.2 format fix, PR #33's
+[Python check](https://github.com/thatquantguy44/market-medallion/actions/runs/46553994401)
+and [handoff check](https://github.com/thatquantguy44/market-medallion/actions/runs/46553994282)
+passed. The Python job recorded **2,381 passed / 117 optional skips**, Ruff
+lint/format and sdist/wheel build; the push jobs passed too. Scheduled-job
+startup cause remains unverified. This is CI evidence, not a claim about
+pipeline runtime health.
 
-Full offline regression: **2,263 passes / 206 optional skips**. All **201 actual
+Prior Spec019 offline regression: **2,263 passes / 206 optional skips**. All **201 actual
 PostgreSQL integration cases** pass in disposable storage (119 consolidation/SEC/
 threshold and 82 AAII/FOMC), plus twelve shared settings/binding cases. Six native
 CLI cases pass while importing exclusively from the built wheel. All **209 runtime
@@ -131,18 +137,18 @@ schedules; only two FOMC Slack sensors running) is historical. Consult
 The remaining T01 gate is a named source owner and a nonsecret ICI agreement or
 permission reference that specifies permitted operations separately for ETF and
 mutual fund data. Keep the current fixture-only decision until this is supplied.
-The source review and pure admission guard are present on the ICI work branch;
+The source review and pure admission guard are merged on `main`;
 T02 artifact conformance and every real-data operation remain blocked. No ICI
 request, credential, file import, export or schedule activation was performed.
 
-**Standing source-build verification: OTC-T08; next implementation after verification: OTC-T09.**
+**Standing next source build: OTC-T09.**
 
 Read Spec013 README/data contract/todo, T07 acceptance and native PG contract.
-T01–T07 remain fixture-only across ATS/non-ATS × T1/T2/OTCE. All real profile
+T01–T08 remain fixture-only across ATS/non-ATS × T1/T2/OTCE. All real profile
 conformance stays NOT_CHECKED, Bronze membership UNVERIFIED, non-ATS grammar/
 completeness synthetic. Preserve legacy v1 readback/explicit migration, native PG
 identity, exact integer tokens, revisions/removals and equal-clock capture order.
-T08 must separate reporting, documentary availability and capture first-seen;
+T08 separates reporting, documentary availability and capture first-seen;
 cutoffs never claim historical provider vintages or operator processing history.
 T09 features/Checkpoint C remain open. No new source access is authorized.
 

@@ -1,9 +1,8 @@
 # Tasks — FINRA OTC transparency
 
-**OTC-T01–T07 and fixture Checkpoints A/B are implemented offline.** T08 clock
-validation and focused fixture checks are implemented on
-`feat/otc-reporting-availability-clocks`; formal pytest/CI verification is
-pending. T09–T16 remain not started.
+**OTC-T01–T08 and fixture Checkpoints A/B are implemented offline.** T08 clock
+validation and focused fixture checks passed the full CI regression on
+`feat/otc-reporting-availability-clocks`. T09–T16 remain not started.
 See [Checkpoint A](checkpoint_a.md) and [source review](source_review.md). Code paths are relative to
 `src/market_data_pipeline/pipelines/finra_otc_transparency/`. Each is S/M and
 limited to five likely files; split growing tasks before implementation. Commands
@@ -87,15 +86,16 @@ preserves the counts and current/as-of lineage checks.
 **Depends:** OTC-T07; **traces:** OTC-REQ08 / OTC-AC08.
 - [x] Preserve dates versus timestamps and tier-specific expected delay separately.
 - [x] Backfill actual capture time drives first-seen, never historical report Monday.
-- [ ] Run focused pytest and full regression once CI jobs execute steps.
+- [x] Run focused pytest and full regression once CI jobs execute steps.
 **Verify:** `tests/test_otc_clocks.py` covers six fixture profiles on a holiday
 capture, null publication, date-only revision and actual first-seen/cutoff behavior;
 existing `tests/test_otc_versions.py` covers equal-clock sequence ordering. On
 2026-11-25, equivalent direct offline smoke checks passed for all six profiles,
 the date-only correction and four malformed clock cases. `compileall` passed.
-This workspace lacks pytest and package installation was blocked by network
-access; the branch's GitHub Actions jobs failed before recording any steps, so
-the pytest regression is not claimed.
+On 2026-12-01, PR #33's Python/warehouse job passed Ruff lint/format, handoff
+and Dagster documentation checks, the full `pytest -q` suite (**2,381 passed,
+117 optional skips**) and sdist/wheel build. The push job also passed. Evidence:
+[PR workflow](https://github.com/thatquantguy44/market-medallion/actions/runs/46553994401).
 **Files:** `data/versions.py`, `tests/test_otc_clocks.py`.
 
 ## OTC-T09 — Calculate complete-population venue features
