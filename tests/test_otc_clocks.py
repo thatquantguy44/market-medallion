@@ -79,9 +79,7 @@ def test_date_only_revision_keeps_each_vintage_at_its_capture_cutoff(tmp_path):
         ("provider_published_at", "2026-11-09"),
     ],
 )
-def test_normalized_and_sealed_versions_reject_clock_precision_changes(
-    tmp_path, field, value
-):
+def test_normalized_and_sealed_versions_reject_clock_precision_changes(tmp_path, field, value):
     row, receipt = sample(tmp_path)
     changed = {**row, field: value}
     with pytest.raises(ValueError):

@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "1be32accb8b9318f7d39278ad7cc6589b0b75f3a299a01a5af57d02183ad8d73",
+  "document_fingerprint": "ada58d54ae83719ba8361f6b611996c317107648f6147b6ca2e37525f589bfb1",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "9cdfb0c0507a82e4c764cf1c536c9865b1bdc3c163a10142d29af7d0ada4d27b",
-  "review_summary": "Reviewed the OTC-T08 source and fixture checks, dated the pipeline register, and recorded both zero-step OTC push check failures; ICI rights gate remains first incomplete task and T08 pytest remains pending.",
-  "reviewed_at": "2026-11-25T06:56:21.366080+00:00",
-  "reviewed_commit": "2a2c16675b07dc67f08eacbff5ee5b856ed0f941",
+  "panel_fingerprint": "8d67b5ed5e4acb03a520d4c6f74fe35966bd3ad51413f204933ca7bba1d89e70",
+  "review_summary": "Reviewed draft PR 33 publication and first CI results, formatted OTC clock tests with pinned Ruff 0.14.2, and retained the pending pytest gate; ICI-T01 rights remain the first incomplete canonical task.",
+  "reviewed_at": "2026-12-01T01:30:09.277748+00:00",
+  "reviewed_commit": "1d821f03c3cbf04e0076ba125d7067ff0768e556",
   "schema_version": 1,
-  "source_fingerprint": "1346f6f07ca5d8bd24977bf3090a889f6c8753ac702bdbccb6ca653ff7531baa",
+  "source_fingerprint": "009e3628e32e200ea220938d5dd9b5d24bbc412eac279c0cd170ad9ae7224e05",
   "task_file": "specs/spec020/todo.md"
 }

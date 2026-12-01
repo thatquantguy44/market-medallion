@@ -1,6 +1,6 @@
 # Project bootstrap and master handoff
 
-Last updated: 2026-11-25.
+Last updated: 2026-12-01.
 
 ## Agent start here
 
@@ -23,7 +23,8 @@ schema/writer/root/config mappings. Spec019's work branch was
 [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30) merged as
 `acaa75021cc405d86af8d1909c98329f63a3fa36` on 2026-11-18. The handoff/CI
 reconciliation is committed on `docs/handoff-ci-refresh` at `8ff5c66c47c7d578dec069255daabf6ca9e8707a`;
-the current OTC work branch starts from that commit.
+the current OTC work branch starts from that commit. [Draft PR #33](https://github.com/thatquantguy44/market-medallion/pull/33)
+is open against `main` for the combined handoff and OTC clock work.
 
 ### Current work and highest priorities
 
@@ -31,7 +32,7 @@ the current OTC work branch starts from that commit.
 | --- | --- | --- | --- |
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
 | Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
-| 0 | Spec013 OTC-T08 reporting and availability clocks | Clock precision validation and focused fixture checks implemented on `feat/otc-reporting-availability-clocks`; six-profile holiday backfill, null publication, date-only revision and malformed clock smoke checks passed offline. Formal pytest/CI remains pending because both push jobs failed before steps. Keep T08 open until verified; T09 venue features follows. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
+| 0 | Spec013 OTC-T08 reporting and availability clocks | Clock precision validation and focused fixture checks implemented on `feat/otc-reporting-availability-clocks`; six-profile holiday backfill, null publication, date-only revision and malformed clock smoke checks passed offline. Draft PR #33 is open. Its first Python check reached Ruff format and found one test-file layout fix, included in this commit; pytest/CI remains pending. Keep T08 open until verified; T09 venue features follows. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -47,10 +48,10 @@ the current OTC work branch starts from that commit.
 | NAAIM native primary and retained migration | `55ac940bf5c5d68e3c18d232fcca127e9a9d3933` |
 | Final operating acceptance | Resolve with `git log -1 -- specs/spec019/acceptance.md`; never invent a self-referential SHA. |
 
-GitHub `main` was verified on 2026-11-25 at
+GitHub `main` was verified on 2026-12-01 at
 `e5d207aceccd3b56ad4fb83334233f7d3df58cb0`, the PR #32 merge commit.
 PR #30 includes the preceding OTC T01–T07 work and Spec019 consolidation;
-PRs #30–#32 are merged. GitHub showed no open PRs or issues at this review.
+PRs #30–#32 are merged and draft PR #33 is open.
 No local repository checkout was available for a runtime or deployment check.
 
 ### Accepted PostgreSQL operating state
@@ -95,8 +96,14 @@ connected GitHub tool. The cause is unverified, and there is no evidence that
 branch push also produced zero-step failures in both workflows; the latest
 [OTC handoff run](https://github.com/thatquantguy44/market-medallion/actions/runs/45564148295)
 and [Python run](https://github.com/thatquantguy44/market-medallion/actions/runs/45564148264)
-have no recorded steps. Investigate runner/job startup and recheck CI once jobs
-execute. This is CI evidence, not a claim about pipeline runtime health.
+have no recorded steps. On 2026-12-01, PR #33's
+[handoff check](https://github.com/thatquantguy44/market-medallion/actions/runs/46553334027)
+passed. Its [Python check](https://github.com/thatquantguy44/market-medallion/actions/runs/46553333982)
+ran setup, dependencies, handoff verification, Dagster documentation and Ruff
+lint, then stopped at Ruff format for `tests/test_otc_clocks.py`; pytest was
+skipped. The test file has been formatted with pinned Ruff 0.14.2 in this change.
+Recheck the new PR run before closing T08. Scheduled-job startup cause remains
+unverified. This is CI evidence, not a claim about pipeline runtime health.
 
 Full offline regression: **2,263 passes / 206 optional skips**. All **201 actual
 PostgreSQL integration cases** pass in disposable storage (119 consolidation/SEC/
