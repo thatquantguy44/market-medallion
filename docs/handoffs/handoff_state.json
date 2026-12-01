@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "780bbd04beaa4102816d7bc5eb71f0aa07244b3017eab116268150471c13ebd5",
+  "document_fingerprint": "06bfab06159b81f94fccd24ef5e8cdf1e4502aed12c03d82a181c03e89e5c223",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "0788e871bdacffc957e0af7c5f3595107b5a013d98031ea436f44d759fc1b0d2",
-  "review_summary": "Recorded draft PR 32 and user-attested access to both ICI series; reviewed pending agreement rights, prior code checks and unchanged T01 blocker.",
-  "reviewed_at": "2026-11-18T22:14:31.813086+00:00",
-  "reviewed_commit": "466f2f06223ee27eba945c2ac3bd1ddf1d0e57d9",
+  "panel_fingerprint": "952001f71021c4032c60c72347d413a5b9eb3f3c4ff8ef79cd5f36ed0c7f64d1",
+  "review_summary": "Reviewed PR 33 successful handoff, Ruff, 2381-test regression and build checks; closed fixture-only OTC-T08, selected OTC-T09 as next source build, and preserved the ICI rights gate and NAAIM hold.",
+  "reviewed_at": "2026-12-01T01:37:14.664007+00:00",
+  "reviewed_commit": "ecdde609e3999a3fdc645ccb87ca2288d694fe20",
   "schema_version": 1,
-  "source_fingerprint": "43df623da021ee534f6f084c6c351e184cc52feb4330bb5c6fc8f576c319cd22",
+  "source_fingerprint": "c2df1f1b311affd6cf6d2baaab9d7a38bb0702dcbb6b2478d44d8ce6b826ad6e",
   "task_file": "specs/spec020/todo.md"
 }

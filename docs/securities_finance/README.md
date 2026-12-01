@@ -1,10 +1,12 @@
 # Securities-finance data program — five ordered deliveries
 
-**Decision date:** 2026-11-03. **Status:** comprehensive specification and
-planning set. Spec011 is accepted for its bounded native-source delivery;
-Spec012 T01–T13 implement the three-TRF API profile, Bronze/SQLite revisions,
-research, typed publication, replay, bounded acquisition and offline health/retention
-accounting. Spec012 interchange/jobs and Specs013–015 remain unimplemented.
+**Decision date:** 2026-11-03. **Status reviewed:** 2026-11-25. Spec011 is
+accepted for its bounded native-source delivery. Spec012 T01–T16 are accepted
+for the bounded three-TRF delivery, including interchange and stopped Dagster
+definitions. Spec013 OTC-T01–T07 are implemented with invented offline profiles;
+T08 clock validation and focused checks passed full CI verification on 2026-12-01.
+T09–T16 and real-source conformance remain open. Specs014–015 are
+specified but have no connector.
 **Owner:** MarketMedallion. **Consumer:** local research and a future separately
 scoped QuantMeridian reader. **Priority:** the user's next source-build program.
 

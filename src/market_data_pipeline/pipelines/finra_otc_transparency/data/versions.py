@@ -2,7 +2,8 @@
 
 import re
 
-from market_data_pipeline.pipelines.finra_otc_transparency.io.receipts import digest
+from market_data_pipeline.pipelines.finra_otc_transparency.catalog import Partition, iso_date
+from market_data_pipeline.pipelines.finra_otc_transparency.io.receipts import clock_text, digest
 
 VERSION = "finra-otc-observation/1"
 TRANSFORM = "finra-otc-membership/2"
@@ -55,9 +56,31 @@ def tokens(row: dict) -> dict:
     return value
 
 
+def source_clocks(row: dict) -> None:
+    """Keep reporting and provider dates distinct from actual capture timestamps.
+
+    Expected tier delay is documentary metadata, never a derived publication
+    clock. Future admitted profiles may provide a publication timestamp, but a
+    date-only update or missing publication must retain its original precision.
+    """
+    Partition(
+        iso_date(row["reporting_week_start"], field="reporting_week_start"),
+        row["product"],
+        row["tier"],
+    )
+    for field in ("provider_update_date", "provider_initial_publication_date"):
+        value = row[field]
+        if value is not None:
+            iso_date(value, field=field)
+    published = row["provider_published_at"]
+    if published is not None:
+        clock_text(published)
+
+
 def content(row: dict) -> dict:
     if set(row) != CONTENT_FIELDS | set(TOKEN_FIELDS) | set(LINEAGE_FIELDS) | {"first_seen_at"}:
         raise ValueError("OTC version input differs from the normalized row contract")
+    source_clocks(row)
     tokens(row)
     return {field: row[field] for field in sorted(CONTENT_FIELDS)}
 
@@ -129,6 +152,7 @@ def verify_version(value: dict) -> dict:
     ):
         raise ValueError("OTC version has inconsistent content/state/knowledge evidence")
     if state == "OBSERVED":
+        source_clocks(content_value)
         if (
             any(content_value.get(k) != v for k, v in value["partition"].items())
             or content_value["symbol_raw"] != value["symbol_raw"]

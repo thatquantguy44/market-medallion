@@ -83,12 +83,13 @@ The [portable script](scripts/run_finra_short_sale_volume.sh),
 the default-stopped job/schedule. Optional Slack sensors also default stopped
 and disabled. G1/G2 are accepted locally for this bounded one-date scope; broader
 history, recurring activation and consumer integration remain separate.
-[Spec013 OTC-T01–T07](specs/spec013/README.md) implement route/use admission, six
+[Spec013 OTC-T01–T08](specs/spec013/README.md) implement route/use admission, six
 invented weekly profiles, source-evidence identity, immutable Bronze and a
 versioned local SQLite/CLI panel. [T07 acceptance](specs/spec013/t07_revisions_acceptance.md)
 records immutable corrections/reversions/removals, complete replacement membership,
-explicit legacy migration and source/wheel equivalence. OTC-T08 reporting and
-availability clocks is next. Real acquisition, derived Gold/Parquet and
+explicit legacy migration and source/wheel equivalence. OTC-T08 preserves date
+precision and actual capture first-seen; its full CI suite passed on 2026-12-01.
+OTC-T09 venue features is next. Real acquisition, derived Gold/Parquet and
 orchestration remain future work.
 Public API terms acceptance is user-attested; no new permission is inferred.
 Databricks workspace activation remains disabled. See the
