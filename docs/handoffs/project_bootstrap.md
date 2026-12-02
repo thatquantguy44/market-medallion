@@ -4,6 +4,64 @@ Last updated: 2026-12-01.
 
 ## Agent start here
 
+**Completed native follow-up: EGM-T03.** On the same
+`feat/elephant-goldfish-agent-guidance` branch, full EGM 0.1.1 is installed and
+enabled in Codex CLI 0.160.0 from the same upstream pin. The official marketplace
+HEAD and all 111 installed guidance hashes match. Both upstream native tests
+passed in 264.71 seconds with `gpt-6.1-terra`: actual parent-turn isolation and
+brainstorm/draft/review with 17/17 completed native reviewers, all required
+artifacts, final/draft byte identity and no implementation code. Interactive
+approvals are simulated fixture inputs; instruction-file exclusion and semantic
+quality are unverified. Temporary test registrations were removed.
+See [native setup](../development/egm_native_setup.md) and
+[sanitized evidence](../../specs/spec021/evidence/native_installation.json).
+
+Claude Code 2.1.296 also has the complete project-scoped plugin, matching 111
+hashes, eight visible skills and a valid manifest. Its inspector reports zero
+agents despite ten installed adapter files. Claude is signed out; the user
+selected Codex, so Claude live registration/workflow/isolation are NOT_RUN.
+Portable project settings and a repo-owned SHA-pinned catalog are added; no
+personal paths, credentials or new permission/global-hook settings are committed.
+Refreshed bounded policy review completed: two fresh native reviewers returned
+no findings, and the current record binds all 16 selected policy/setup inputs.
+Updated source/wheel packaging passed with the portable native catalog/settings
+included in source and absent from the runtime wheel; extracted source validates
+the 111-file pin and the current review record. Focused checks remain 45 passed.
+
+**Completed user-directed task: Spec021 / EGM-T01–T02 — uniform Elephant-Goldfish
+agent guidance.** Active branch: `feat/elephant-goldfish-agent-guidance`, based
+on verified main `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405`. The user authorized commit/push publication on 2026-12-01. The reviewed changes
+are prepared for the initial implementation commit; push is pending and no PR
+exists for this task. The portable pin has
+111 unchanged upstream guidance files at `8b1553f5c6dc84c60b7e065f0040199d72c54c54`.
+The [protocol](../development/elephant_goldfish.md), offline verifier, CI wiring
+and native JSON review record are implemented. Two fresh native reviewers
+completed the final bounded pass with no findings; this is not upstream full-loop
+convergence or a host-isolation probe. See [acceptance](../../specs/spec021/acceptance.md)
+and [review evidence](../../specs/spec021/evidence/review.json).
+
+**Verified locally:** 45 focused EGM/reference passes; full offline 2,332 passed /
+206 optional skips; Ruff lint/format; existing 188-entry agent-skills pin and Node
+skill/link validators; unchanged canonical Dagster inventory (8 jobs / 8 schedules /
+12 sensors). Source/wheel build passed; the extracted source bundle independently
+verifies all 111 files and both native returns. The wheel carries no agent-library
+runtime files. Staged handoff verification passed with FRESH metadata; re-run
+it after any further staged changes.
+
+**Exact pickup:** Spec021 EGM-T01–T03 are complete; no further EGM coding
+slice remains on this branch. The user authorized commit/push; finish publishing
+and verify the exact remote SHA and checks. Next branch step is PR review/merge,
+which this publication request does not itself authorize. Untracked `prompts/`
+is unrelated and preserved. After merge, use a separate source-work branch for
+**OTC-T09**: exact share/trade features only over complete matching populations,
+with coverage and zero-denominator nulls. ICI-T01 remains the separate unresolved
+rights gate below. Do not begin either source implementation in this EGM change.
+
+Re-run `python3 scripts/verify_elephant_goldfish.py --review
+specs/spec021/evidence/review.json` after any change to reviewed policy inputs;
+changes require fresh review. Follow staged handoff refresh/check before commits.
+No market-data provider access or runtime activation is authorized by this change.
+
 **Next implementation: ICI-T01 — complete the weekly flows source-rights
 decision.** The documentary review and pure admission guard are merged in
 [PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) as
@@ -23,13 +81,14 @@ schema/writer/root/config mappings. Spec019's work branch was
 [PR #30](https://github.com/thatquantguy44/market-medallion/pull/30) merged as
 `acaa75021cc405d86af8d1909c98329f63a3fa36` on 2026-11-18. The handoff/CI
 reconciliation is committed on `docs/handoff-ci-refresh` at `8ff5c66c47c7d578dec069255daabf6ca9e8707a`;
-the current OTC work branch starts from that commit. [PR #33](https://github.com/thatquantguy44/market-medallion/pull/33)
-is open and ready for review against `main` for the combined handoff and OTC clock work.
+the earlier OTC work branch started from that commit. [PR #33](https://github.com/thatquantguy44/market-medallion/pull/33)
+merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combined handoff and OTC clock work.
 
 ### Current work and highest priorities
 
 | Order | Work | Status and exact pickup | Owner |
 | --- | --- | --- | --- |
+| — | Spec021 Elephant-Goldfish guidance | Complete locally on `feat/elephant-goldfish-agent-guidance`: pinned bundle, protocol, 40 new failure cases, bounded review plus full Codex native installation/isolation/workflow tests; Claude installed/live unverified; commit/push authorized, publication pending/no PR. | [Acceptance](../../specs/spec021/acceptance.md) |
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
 | Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
 | — | Spec013 OTC-T08 reporting and availability clocks | Complete for six invented profiles on `feat/otc-reporting-availability-clocks`: date precision and actual capture first-seen preserved; holiday, null publication, date-only revision and malformed clock checks pass. PR #33 CI passed 2,381 tests with 117 optional skips, Ruff and package build. Real-source conformance remains open. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
@@ -51,10 +110,12 @@ is open and ready for review against `main` for the combined handoff and OTC clo
 | Final operating acceptance | Resolve with `git log -1 -- specs/spec019/acceptance.md`; never invent a self-referential SHA. |
 
 GitHub `main` was verified on 2026-12-01 at
-`e5d207aceccd3b56ad4fb83334233f7d3df58cb0`, the PR #32 merge commit.
+`6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405`, the PR #33 merge commit.
 PR #30 includes the preceding OTC T01–T07 work and Spec019 consolidation;
-PRs #30–#32 are merged and draft PR #33 is open.
-No local repository checkout was available for a runtime or deployment check.
+PRs #30–#33 are merged; local main was verified against GitHub at
+`6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` before this branch was created.
+This tooling review used the local checkout for offline checks; no new pipeline
+runtime or deployment check was performed.
 
 ### Accepted PostgreSQL operating state
 

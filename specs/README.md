@@ -1,5 +1,10 @@
 # Specification index
 
+**Current development-guidance task:** [Spec021](spec021/README.md) integrates
+pinned Elephant-Goldfish review alongside the existing agent libraries. Consult
+the [master handoff](../docs/handoffs/project_bootstrap.md#agent-start-here) for
+current source priorities; the dated queue descriptions below are historical.
+
 
 **Current user priority (2026-11-17):** [Spec019](spec019/README.md) makes the
 existing `additional_market_data` PostgreSQL database the primary warehouse for
@@ -32,6 +37,7 @@ see the [securities-finance program](../docs/securities_finance/README.md).
 | [017](spec017/README.md) | fomc-meeting-minutes | T01–T06 and listed 1990–released-2026 references accepted as of November 13: 1,081 captures, 522 text representations and 9,790 chunks (8,270 eligible, 1,520 review); 21 Dagster batches, restore/replay and Slack success verified. [Q01–Q03 offline quality workflow accepted](spec017/quality_remediation_acceptance.md): deterministic report, eight-case source review and bounded no-native-fix assessment; all flags stay explicit. Next: additional review, source reconciliation and explicit OCR policy. Deliberate recent refreshes; unavailable/not-listed claims and optional embeddings remain separate. |
 | [018](spec018/README.md) | pipeline-slack-alerts | Optional pipeline-owned alert YAML and stopped Dagster success/failure sensors for the five existing jobs. Credentials, live delivery and activation remain operator-configured. |
 | [020](spec020/README.md) | ici-weekly-etf-fund-flows | Draft requirements for separate ICI weekly estimated ETF net issuance and long-term mutual fund flows. T01 source review and pure offline admission implemented; real-data rights, artifact schema and history remain gates; no acquisition or priority change. |
+| [021](spec021/README.md) | elephant-goldfish-agent-guidance | Pinned offline guidance, uniform bounded independent-review protocol and tested integrity/native-record checks; development tooling, not a data connector. |
 
 ## Presidential pipeline integration planning
 

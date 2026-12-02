@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "docs/development/elephant_goldfish.md",
+    "specs/spec021/README.md",
+    "docs/development/egm_native_setup.md"
+  ],
+  "context": [
+    "AGENTS.md",
+    "agents/README.md",
+    "scripts/verify_elephant_goldfish.py",
+    "scripts/verify_agent_skills.py",
+    "tests/test_elephant_goldfish.py",
+    ".github/workflows/ci.yml",
+    "pyproject.toml",
+    "MANIFEST.in",
+    ".claude/settings.json",
+    "agents/egm-native-marketplace/.claude-plugin/marketplace.json",
+    "specs/spec021/evidence/native_installation.json"
+  ],
+  "inputs": {
+    ".claude/settings.json": "6b238e44c7f937eb6f58480d9186a4a889640937ab2f0fddef471e60b90ef718",
+    ".github/workflows/ci.yml": "2c3e953eafd194a1d086caae126986037993b9ae5fe34a9d424b66e20dde7190",
+    "AGENTS.md": "35bd58008a92abd0ac8fd789cc4117e293c473300b7eec145f4b2452fac9da57",
+    "MANIFEST.in": "5ead05635bbf8d4a8a964c89292994794a1200612b3d2c68c6167e20d54eb0d0",
+    "agents/README.md": "acaa354321965284ee7f69f8de23e8812537cdeab0eea55304fd1a3704570a6b",
+    "agents/egm-native-marketplace/.claude-plugin/marketplace.json": "c2b16de29fefea6636382d4284cd42a80c5521b6ccd6a85e15572c080574ea75",
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "docs/development/egm_native_setup.md": "71103a47238b4a8e859d0532008e369d836068ccf6f6d14dbd04498d180c73e8",
+    "docs/development/elephant_goldfish.md": "25f9255058b5058dccccaa0e00fbe4f42104b4b93fde4f98a1705c56afd9cf36",
+    "pyproject.toml": "6dcd3a7f2d6bf5c46be1894d6c8d23a3b1a21719052c2869dfa6ffb3c45cf5a3",
+    "scripts/verify_agent_skills.py": "b8d61759685b9266fe095317c636ace2534181332e422e1cadcc13d7aeb76218",
+    "scripts/verify_elephant_goldfish.py": "0411f4d3fe0168a947cce0847b8165a1697e35610e5170d652d4860ee953ca6c",
+    "specs/spec021/README.md": "19c6125f63fbbef45a7ac9bee8b4acff595b07d8814f7a338d046c07bda6ccfa",
+    "specs/spec021/evidence/native_installation.json": "8b6de9a57211659fa6771624fa3a0f2e1b92255aa238ffd397e5d91fe78daa56",
+    "tests/test_elephant_goldfish.py": "d796ace3754f480dbdfaa9031ee4785680f81fe654921ccf6e63864cff5f13db"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec021/README.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/egm_native_policy_codebase",
+      "report": "specs/spec021/evidence/native_policy_codebase_details_return.json",
+      "report_sha256": "6898f84959cc50641f7e76f3cce99350c83066d389418a094c71b5fc42bd725f",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec021/README.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/egm_native_policy_readiness",
+      "report": "specs/spec021/evidence/native_policy_implementation_readiness_return.json",
+      "report_sha256": "22bef4cc5ceb15a9469a3915cec96e758839ef9a4627ee73b401108bb11ee4b3",
+      "resolutions": {}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "market-medallion-egm",
+  "owner": {
+    "name": "MarketMedallion"
+  },
+  "plugins": [
+    {
+      "name": "egm",
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model",
+        "sha": "8b1553f5c6dc84c60b7e065f0040199d72c54c54"
+      },
+      "description": "Pinned upstream Elephant-Goldfish Model for MarketMedallion."
+    }
+  ]
+}

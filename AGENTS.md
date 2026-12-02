@@ -41,6 +41,24 @@ Read `agents/README.md` for the available agent libraries and task routing:
   work, also read its engineering principles, spec-driven workflow and agent
   catalog, then use the relevant pinned specialist instructions listed in
   `agents/README.md`. It should be leveraged where its expertise fits the task.
+- **Elephant-Goldfish Model (EGM)** is the pinned, offline guidance bundle at
+  `agents/elephant-goldfish-model/`, with pin
+  `agents/elephant-goldfish-model.lock.json`. For non-trivial engineering,
+  read `docs/development/elephant_goldfish.md` before implementation and run
+  `python3 scripts/verify_elephant_goldfish.py`. Follow its bounded design review:
+  delegate read-only `codebase_details` and `implementation_readiness` personas
+  with fresh conversation contexts, explicit targets/standards/reading lists and
+  no parent transcript. Record actual native JSON returns and finding decisions
+  under the owning spec. Validate with `--review <record.json>`. Missing fresh
+  delegation or incomplete reviewers are NOT_RUN; never simulate a Goldfish or
+  count an unfinished review as passed. Agent-skills still owns execution and
+  QuantSmith supplies domain guidance. The curated bundle itself is not plugin
+  installation. Native EGM is installed and live-tested in Codex separately;
+  see `docs/development/egm_native_setup.md` for the pinned setup, fresh-session
+  discovery, actual test evidence and host limits. Explicit native skill requests
+  use their upstream phase/approval rules under current user/root authority;
+  retain canonical numbered specs and the master handoff. Installation alone
+  does not establish native workflow or isolation support.
 
 User and repository instructions/specs take precedence over library guidance.
 Keep this repository's spec conventions, overlapping revision refreshes and

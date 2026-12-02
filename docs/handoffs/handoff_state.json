@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "06bfab06159b81f94fccd24ef5e8cdf1e4502aed12c03d82a181c03e89e5c223",
+  "document_fingerprint": "df22c97c019c5dd5739e779025bda95a64a883770de8e1f24ce352856bce015d",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "952001f71021c4032c60c72347d413a5b9eb3f3c4ff8ef79cd5f36ed0c7f64d1",
-  "review_summary": "Reviewed PR 33 successful handoff, Ruff, 2381-test regression and build checks; closed fixture-only OTC-T08, selected OTC-T09 as next source build, and preserved the ICI rights gate and NAAIM hold.",
-  "reviewed_at": "2026-12-01T01:37:14.664007+00:00",
-  "reviewed_commit": "ecdde609e3999a3fdc645ccb87ca2288d694fe20",
+  "panel_fingerprint": "d57f9d8a1b02681461bc82aa69d614af6bccdf591becccd7f30233f683c6a7ea",
+  "review_summary": "Reviewed all completed Spec021 EGM guidance/native slices, existing test and review evidence, user-authorized commit/push, pending publication, exact PR-review pickup and subsequent OTC-T09 source slice with ICI rights still gated.",
+  "reviewed_at": "2026-12-02T01:42:44.848933+00:00",
+  "reviewed_commit": "6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405",
   "schema_version": 1,
-  "source_fingerprint": "c2df1f1b311affd6cf6d2baaab9d7a38bb0702dcbb6b2478d44d8ce6b826ad6e",
+  "source_fingerprint": "2747d45d5d4516d151d5b02dfe97f082fa492da7f7a9129bb534c05f0b4a95da",
   "task_file": "specs/spec020/todo.md"
 }

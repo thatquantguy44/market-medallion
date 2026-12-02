@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "market-medallion-egm": {
+      "source": {
+        "source": "directory",
+        "path": "./agents/egm-native-marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "egm@market-medallion-egm": true
+  }
+}

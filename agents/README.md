@@ -1,9 +1,10 @@
 # Available agent libraries
 
 This is the discovery document for libraries available to MarketMedallion agents.
-Read the root [AGENTS.md](../AGENTS.md) first. Use both libraries where relevant:
+Read the root [AGENTS.md](../AGENTS.md) first. Use the libraries where relevant:
 agent-skills supplies engineering workflows; QuantSmith supplies quant/data
-standards, specialist roles and review prompts. These are development resources,
+standards, specialist roles and review prompts; EGM supplies independent design
+review. These are development resources,
 not pipeline data sources or automatic runtime dependencies.
 
 **Task routing starts with the [master handoff](../docs/handoffs/project_bootstrap.md#agent-start-here).**
@@ -16,6 +17,35 @@ the project. Keep the current panel updated under the root AGENTS.md rules.
 | --- | --- | --- | --- |
 | **agent-skills** | Complete repository-local snapshot at `agents/agent-skills/`; works offline on fresh clones | [`agent-skills.lock.json`](agent-skills.lock.json), revision `f63ec56a3cc936408d792956ae583c3c96a825bd` | [`skills/using-agent-skills/SKILL.md`](agent-skills/skills/using-agent-skills/SKILL.md) |
 | **QuantSmith** | Configurable reference to the existing local checkout; its files stay there | [`quantsmith.reference.json`](quantsmith.reference.json), revision `41c56458f476a6c32fa922f7b8c70bb92e4fd21e`, 61 pinned guidance-file hashes | Resolve/verify below, then read the listed standards and relevant agent role |
+| **Elephant-Goldfish Model** | Curated local guidance bundle; offline on fresh clones | [`elephant-goldfish-model.lock.json`](elephant-goldfish-model.lock.json), revision `8b1553f5c6dc84c60b7e065f0040199d72c54c54` | [Repository protocol](../docs/development/elephant_goldfish.md) |
+
+## Elephant-Goldfish Model: uniform design review
+
+The [repository protocol](../docs/development/elephant_goldfish.md) is the entry
+point for all coding agents, including hosts without skill auto-discovery.
+The curated, unchanged bundle is pinned at
+`8b1553f5c6dc84c60b7e065f0040199d72c54c54` from official Google EGM, with 111
+Apache-2.0 guidance files. The shared guidance requires no external checkout or plugin install. Complete
+native EGM is separately installed and tested in Codex; see [native setup and
+limits](../docs/development/egm_native_setup.md).
+
+For non-trivial engineering, use the owning numbered spec and master handoff,
+then dispatch the pinned `codebase_details` and `implementation_readiness`
+personas with fresh conversation contexts, explicit target/standard/context files,
+and no private reasoning or parent transcript. Both native returns must complete;
+failed/unread/missing reviewers remain NOT_RUN. Capture actual JSON findings,
+resolve every ID and validate the evidence. Exit design review before authorized
+implementation. See the protocol for small-edit exceptions and authority rules.
+
+```sh
+python3 scripts/verify_elephant_goldfish.py
+python3 scripts/verify_elephant_goldfish.py --review specs/spec021/evidence/review.json
+```
+
+This bounded persona adapter does not claim upstream multi-stage convergence or
+native support in every host. Full upstream skills retain their own gates when
+explicitly invoked. Do not replace global hooks, auto-refresh pins, create competing
+root drafts or substitute a personal plugin for the pinned guidance.
 
 ## QuantSmith location and verification
 
@@ -126,6 +156,7 @@ and continue work that does not depend on it; do not silently refresh the pin.
 
 ```bash
 python3 scripts/verify_agent_skills.py
+python3 scripts/verify_elephant_goldfish.py
 python3 scripts/verify_quantsmith.py
 ```
 
