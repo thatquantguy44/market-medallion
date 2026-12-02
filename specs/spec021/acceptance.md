@@ -1,8 +1,9 @@
 # Spec 021 acceptance
 
 Branch: `feat/elephant-goldfish-agent-guidance`, based on verified main
-`6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405`. The user authorized commit/push on 2026-12-01. Initial publication is
-pending; no PR or merge was performed. This is agent development tooling only.
+`6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405`. The user authorized commit/push on 2026-12-01. Implementation commit
+`ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0` is pushed to the same-named origin branch;
+publication metadata follows on that branch. No PR or merge was performed. This is agent development tooling only.
 
 ## Implemented
 
@@ -107,8 +108,15 @@ so the earlier 2,332-pass full offline regression is not represented as a new ru
 
 ## Publication and next slice
 
-EGM-T01–T03 are complete. The user authorized commit and push of this reviewed
-work; publication evidence will record the verified implementation SHA and remote
-branch after push. No PR or merge is implied. Next on this branch is review/merge;
+EGM-T01–T03 are complete. Implementation `ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0`
+is committed and pushed; local HEAD matched the live origin ref after push.
+The branch tracks `origin/feat/elephant-goldfish-agent-guidance`; publication
+metadata follows as a separate documentation commit. No PR or merge is implied. Next on this branch is review/merge;
 next source build after that is Spec013 OTC-T09 on a separate branch. ICI-T01's
 source-owner/operation-specific permission gate remains unresolved.
+
+
+Remote implementation CI observation: the push handoff-freshness workflow passed;
+Python/warehouse checks were still running when the publication note was prepared.
+Check the latest branch head separately. No PR, merge, or provider/runtime change
+was performed by the commit/push request.
