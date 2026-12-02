@@ -38,3 +38,14 @@ include scripts/verify_dagster_docs.py
 
 include scripts/provision_postgres_warehouses.py
 recursive-include specs/spec019/evidence *.json
+
+
+include scripts/verify_elephant_goldfish.py
+include scripts/verify_agent_skills.py
+include agents/README.md
+include agents/elephant-goldfish-model.lock.json
+graft agents/elephant-goldfish-model
+recursive-include specs/spec021/evidence *.json
+
+include .claude/settings.json
+recursive-include agents/egm-native-marketplace *.json

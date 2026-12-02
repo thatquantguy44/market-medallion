@@ -36,7 +36,7 @@ markers = [
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = ["agents/agent-skills"]
+extend-exclude = ["agents/agent-skills", "agents/elephant-goldfish-model"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

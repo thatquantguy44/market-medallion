@@ -1,7 +1,7 @@
 # Agent libraries and pin maintenance
 
 The discovery/routing document is [`agents/README.md`](../../agents/README.md).
-Both agent-skills and QuantSmith are available; project/user instructions take
+Agent-skills, QuantSmith and Elephant-Goldfish are available; project/user instructions take
 precedence. QuantSmith supplies relevant quant/data role guidance through a
 configurable external reference, while agent-skills is fully vendored here.
 
@@ -60,3 +60,52 @@ remain outside this project. Its agent-skills subset is not used to refresh our
 snapshot. Fresh clones include agent-skills but need a matching local QuantSmith
 checkout/path to resolve this optional external reference. Hosted CI verifies
 pin behavior using temporary fixture repositories, not this machine's SDK path.
+
+
+## Elephant-Goldfish guidance bundle
+
+`agents/elephant-goldfish-model/` contains 111 unchanged guidance files from
+[Google EGM commit 8b1553f](https://github.com/google/elephant-goldfish-model/commit/8b1553f5c6dc84c60b7e065f0040199d72c54c54),
+tree `74d0d2ae13751b241d4830060d4fe704e50674c2`. The official commit/tree was
+verified through GitHub; committed blobs were exported from the clean local
+reference checkout without copying Git metadata or its runtime configuration.
+
+The lock JSON declares the include paths (`README.md`, `LICENSE`, `TESTING.md`,
+`agents/`, `resources/`, `skills/`, `docs/`), revision/tree, Apache-2.0 license,
+each file's SHA-256/mode and the complete inventory digest/count. No website,
+installer, hook, native adapter or upstream test runtime is included. The source
+checkout is unnecessary on fresh clones. This is guidance, not plugin installation.
+
+```sh
+python3 scripts/verify_elephant_goldfish.py
+python3 scripts/verify_elephant_goldfish.py --review specs/spec021/evidence/review.json
+.venv/bin/python -m pytest -q tests/test_elephant_goldfish.py tests/test_agent_libraries.py
+```
+
+Use the [local protocol](elephant_goldfish.md) for routing and evidence semantics.
+Unlike the shared agent-skills digest helper, EGM rejects every symlink before
+hashing, including internal links. Checks are offline/read-only and reject mode,
+content, missing/extra-file and native-record drift. They cannot authenticate
+model execution, human authority or review quality from saved JSON alone.
+
+For a deliberate upgrade, choose/review an exact official revision, export only
+the declared include paths from committed Git objects into a temporary directory,
+check for unexpected modes/symlinks and preserve LICENSE. Replace the bundle and
+update revision/tree, individual hashes/modes and inventory digest/count together.
+Run the verifier and failure fixtures, re-review changed policy/standards with
+fresh native reviewers, replace the affected review record, and reconcile the
+handoff. Never edit individual vendored files during ordinary development or
+silently substitute another installed version. See [Spec021](../../specs/spec021/README.md)
+for this integration's acceptance evidence and host limits.
+
+
+### Native EGM follow-up
+
+The user authorized native plugin installation under EGM-T03. The installed
+Codex marketplace is pinned to the same commit and native EGM 0.1.1 passes
+upstream isolation/workflow tests. [Setup/evidence](egm_native_setup.md) keeps
+installation, native execution, artifact checks and host limits separate.
+The repository-owned Claude marketplace pins the official plugin source by SHA;
+portable project settings contain no personal paths. No vendored bytes or global
+Git hooks were changed. Native runtime updates require deliberate pin/content
+review; a personal cached plugin is not a substitute for the shared baseline.

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/google/elephant-goldfish-model",
+    "revision": "8b1553f5c6dc84c60b7e065f0040199d72c54c54",
+    "git_tree": "74d0d2ae13751b241d4830060d4fe704e50674c2",
+    "plugin_version": "0.1.1"
+  },
+  "codex": {
+    "cli_version": "0.160.0",
+    "installed": true,
+    "enabled": true,
+    "shared_guidance_hashes_matched": 111,
+    "native_skills": 8,
+    "marketplace_head_matches_pin": true,
+    "native_tests": {
+      "upstream_file": "tests/integration/test_codex.py",
+      "python": "3.12.0",
+      "pytest": "8.4.2",
+      "model": "gpt-6.1-terra",
+      "passed": 2,
+      "failed": 0,
+      "elapsed_seconds": 264.71,
+      "parent_turn_isolation": "PASS: actual child UNKNOWN, marker absent from child trace",
+      "workflow_reviewers_started": 17,
+      "workflow_reviewers_completed": 17,
+      "five_nontrivial_stage_reports": true,
+      "final_design_equals_reviewed_draft": true,
+      "implementation_files_written": 0,
+      "interactive_approvals": "SIMULATED upfront in synthetic fixture; not tested",
+      "instruction_file_isolation": "NOT_TESTED",
+      "raw_native_traces": "Retained privately in the CLI session store and /private/tmp/market-egm-native-75ziu7dr/codex-tests; not committed"
+    }
+  },
+  "claude": {
+    "cli_version": "2.1.296",
+    "installed": true,
+    "scope": "project",
+    "enabled": true,
+    "shared_guidance_hashes_matched": 111,
+    "native_skills": 8,
+    "adapter_files": 10,
+    "manifest_validation": "PASS",
+    "details_inventory_agents": 0,
+    "native_agent_registration": "NOT_VERIFIED: component inspector reports zero despite ten manifest adapter files",
+    "live_test": "NOT_RUN: signed out; user requested Codex instead"
+  },
+  "other_hosts": "NOT_INSTALLED_OR_TESTED",
+  "fixture_artifacts": {
+    "comprehension_report.md": {
+      "sha256": "d9afc338137a4f09a7227ea0fef973e99d902d5a8c687c180b3d9aeca931232c",
+      "bytes": 1188,
+      "copy": "specs/spec021/evidence/native_codex_fixture/comprehension_report.md"
+    },
+    "concepts_brief.md": {
+      "sha256": "cbf8f1870ed4289e921117e8310324149e52fd74bd1c92047495579526e215d9",
+      "bytes": 2254,
+      "copy": "specs/spec021/evidence/native_codex_fixture/concepts_brief.md"
+    },
+    "consolidated_review_report.md": {
+      "sha256": "e4d1fe8a0ff4c6f427812d01058dbb76545d3511424d3254f07e0aef2d2271c8",
+      "bytes": 1686,
+      "copy": "specs/spec021/evidence/native_codex_fixture/consolidated_review_report.md"
+    },
+    "critic_report.md": {
+      "sha256": "5f105eb0377d97a9b178cfc42bc1fc2602e78457c8e242fd25dd597217cf562d",
+      "bytes": 1015,
+      "copy": "specs/spec021/evidence/native_codex_fixture/critic_report.md"
+    },
+    "design_draft.md": {
+      "sha256": "b1404739f5326d389954ae53357296cb919c0587fcd16fff4946303845fe3040",
+      "bytes": 4132,
+      "copy": "specs/spec021/evidence/native_codex_fixture/design_draft.md"
+    },
+    "docs/designs/line-count.md": {
+      "sha256": "b1404739f5326d389954ae53357296cb919c0587fcd16fff4946303845fe3040",
+      "bytes": 4132,
+      "copy": "specs/spec021/evidence/native_codex_fixture/docs/designs/line-count.md"
+    },
+    "implementation_readiness_report.md": {
+      "sha256": "cc730f2a4a590c59a777b6432ec1dd5ec28fd3b185c1eb02b4de1121308adda3",
+      "bytes": 722,
+      "copy": "specs/spec021/evidence/native_codex_fixture/implementation_readiness_report.md"
+    },
+    "intermediate_zoom_out_report.md": {
+      "sha256": "af98823cf830c4821e3e107a248f7c148f8a411e39b33a98f9fb143eaa81dfcf",
+      "bytes": 518,
+      "copy": "specs/spec021/evidence/native_codex_fixture/intermediate_zoom_out_report.md"
+    },
+    "zoom_out_report.md": {
+      "sha256": "a60f8327cf4437f5445b37666313ea9cb997ea1d9adc4004b541aa8d496ef641",
+      "bytes": 472,
+      "copy": "specs/spec021/evidence/native_codex_fixture/zoom_out_report.md"
+    }
+  }
+}

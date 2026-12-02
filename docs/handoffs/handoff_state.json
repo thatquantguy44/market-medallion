@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "06bfab06159b81f94fccd24ef5e8cdf1e4502aed12c03d82a181c03e89e5c223",
+  "document_fingerprint": "6f0db81d6e3a490dcd033bdf29ac27263757f259e30fc948ebea24efb7ae05b9",
   "next_task": "ICI-T01",
-  "panel_fingerprint": "952001f71021c4032c60c72347d413a5b9eb3f3c4ff8ef79cd5f36ed0c7f64d1",
-  "review_summary": "Reviewed PR 33 successful handoff, Ruff, 2381-test regression and build checks; closed fixture-only OTC-T08, selected OTC-T09 as next source build, and preserved the ICI rights gate and NAAIM hold.",
-  "reviewed_at": "2026-12-01T01:37:14.664007+00:00",
-  "reviewed_commit": "ecdde609e3999a3fdc645ccb87ca2288d694fe20",
+  "panel_fingerprint": "3cc3c546b3ed189ceb641ce7a49889582e048ae637a577777301c0ec1353fda6",
+  "review_summary": "Verified pushed EGM implementation ea5d9a3 and remote tracking, successful push freshness check, Python CI still running, current policy evidence, completed EGM slices and exact review/merge then OTC-T09 pickup.",
+  "reviewed_at": "2026-12-02T01:44:25.330336+00:00",
+  "reviewed_commit": "ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0",
   "schema_version": 1,
-  "source_fingerprint": "c2df1f1b311affd6cf6d2baaab9d7a38bb0702dcbb6b2478d44d8ce6b826ad6e",
+  "source_fingerprint": "021c92b93863ca74f48d5ccb24918baa0aeca543dd0505f3eae1221e447ffcbe",
   "task_file": "specs/spec020/todo.md"
 }
