@@ -3,7 +3,8 @@
 Branch: `feat/elephant-goldfish-agent-guidance`, based on verified main
 `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405`. The user authorized commit/push on 2026-12-01. Implementation commit
 `ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0` is pushed to the same-named origin branch;
-publication metadata follows on that branch. No PR or merge was performed. This is agent development tooling only.
+publication head `9da502583541b0872677086f0ccf404d622c5fe9` was merged in [PR34](https://github.com/thatquantguy44/market-medallion/pull/34)
+as `6ba9b8815230a9af3fc7218259f598138ff5cf38`. The current checkout is main. This is agent development tooling only.
 
 ## Implemented
 
@@ -111,8 +112,10 @@ so the earlier 2,332-pass full offline regression is not represented as a new ru
 EGM-T01–T03 are complete. Implementation `ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0`
 is committed and pushed; local HEAD matched the live origin ref after push.
 The branch tracks `origin/feat/elephant-goldfish-agent-guidance`; publication
-metadata follows as a separate documentation commit. No PR or merge is implied. Next on this branch is review/merge;
-next source build after that is Spec013 OTC-T09 on a separate branch. ICI-T01's
+metadata was followed by PR34 merge `6ba9b8815230a9af3fc7218259f598138ff5cf38`.
+Independent root and fresh-agent PR review found no merge blockers; both push
+and PR CI checks passed at the reviewed head. The EGM branch is complete; next
+source build is Spec013 OTC-T09 on a separate branch from updated main. ICI-T01's
 source-owner/operation-specific permission gate remains unresolved.
 
 
@@ -120,3 +123,15 @@ Remote implementation CI observation: the push handoff-freshness workflow passed
 Python/warehouse checks were still running when the publication note was prepared.
 Check the latest branch head separately. No PR, merge, or provider/runtime change
 was performed by the commit/push request.
+
+
+## PR34 review and merge completion
+
+See [review closeout](evidence/pr34_review.md). GitHub recorded the owner merge
+while independent review was running; that review then completed without
+Critical/Required findings. The source pin, selected policy inputs/returns and
+all nine fixture-copy hashes/sizes match. Fixture-copy enforcement remains a
+manual evidence check rather than a claimed bounded-CI guarantee. No extra native
+workflow/model call or Claude verification was represented as run during review.
+Local main was synchronized; this documentation-only closeout records actual
+merge status and preserves OTC-T09/ICI/NAAIM pickup and holds.
