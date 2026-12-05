@@ -4,12 +4,14 @@ Last updated: 2026-12-04.
 
 ## Agent start here
 
-**Completed Spec022 / EXP-T01–T03 — publication authorized.**
+**Published Spec022 / EXP-T01–T03 and OTC-T09.**
 Branch `feat/otc-complete-population-features`; verified base main is
 `29ee77f579b5beef5d67559e5ea4389c46ef7220`. On 2026-12-04 the user authorized
-commit and push of both completed slices. Publication is in progress; no PR
-exists. Resolve the implementation commit from Git until the verified SHA is
-recorded in the publication closeout. All eight implemented pipelines own
+commit and push of both completed slices. Implementation commit
+`bb1c0d465b2d05e898b8adb4d06b2ee54627f5ad` is verified on origin at
+`refs/heads/feat/otc-complete-population-features`; upstream tracking is set.
+This documentation closeout follows that implementation. Resolve its final
+publication head from Git/origin; no PR was created and CI is not yet observed. All eight implemented pipelines own
 independent disabled-by-default export settings: one to sixteen directories,
 Parquet by default, CSV/JSONL alternatives, automatic after native success when
 enabled. Source-owned coherent selection and provenance/use gates are preserved.
@@ -37,7 +39,8 @@ This is bounded review, not upstream full-loop convergence.
 
 **Completed local user-directed slice: OTC-T09 / OTC-REQ09 / OTC-AC09.**
 Branch `feat/otc-complete-population-features`, from verified main
-`29ee77f579b5beef5d67559e5ea4389c46ef7220`; implementation is uncommitted, no PR.
+`29ee77f579b5beef5d67559e5ea4389c46ef7220`; implementation/push is verified at
+`bb1c0d465b2d05e898b8adb4d06b2ee54627f5ad`, no PR created.
 The read-only Gold API/CLI derives exact rational share/trade features from one
 selected v2 fixture membership, preserving security/week/product/tier scope,
 weighted attribution coverage, zero-denominator nulls and all value/membership
@@ -129,10 +132,10 @@ verifies all 111 files and both native returns. The wheel carries no agent-libra
 runtime files. Staged handoff verification passed with FRESH metadata; re-run
 it after any further staged changes.
 
-**Exact pickup:** Complete the authorized commit/push of OTC-T09 and Spec022,
-verify origin against the local head, then record the implementation SHA and
-publication status in this panel. All intended implementation work is staged;
-unrelated `prompts/` is excluded. No PR is requested or open for this branch. The
+**Exact pickup:** Both requested slices are implemented and pushed. Review
+`origin/feat/otc-complete-population-features` and its current-head CI before any
+separately requested PR/merge; no PR was created. Implementation SHA is recorded
+above; the handoff closeout follows it. Unrelated `prompts/` remains excluded. The
 canonical next task remains Spec013 OTC-T10. Re-run staged handoff refresh/check
 after any change; use `--task-file specs/spec013/todo.md` because Spec022 is
 complete at closeout. Begin T10 only as a separately bounded implementation
@@ -175,9 +178,9 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
 | Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
 | — | Spec013 OTC-T08 reporting and availability clocks | Complete for six invented profiles on `feat/otc-reporting-availability-clocks`: date precision and actual capture first-seen preserved; holiday, null publication, date-only revision and malformed clock checks pass. PR #33 CI passed 2,381 tests with 117 optional skips, Ruff and package build. Real-source conformance remains open. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
-| — | Spec013 OTC-T09 venue features | Complete locally on `feat/otc-complete-population-features`: exact current/as-of rational Gold, coverage withholding, zero-denominator nulls; 525 OTC / 2,422 full passes; no PR yet. | [Task](../../specs/spec013/todo.md#otc-t09--calculate-complete-population-venue-features) |
-| — | Spec022 additional exports | Complete locally: all eight independent automatic exports, clean final bounded review, 90 export / 2,512 full passes; no activation/PR. | [Acceptance](../../specs/spec022/acceptance.md) |
-| 0 | Spec013 OTC-T10 typed snapshots | Next bounded source build after T09 review/commit: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
+| — | Spec013 OTC-T09 venue features | Complete locally on `feat/otc-complete-population-features`: exact current/as-of rational Gold, coverage withholding, zero-denominator nulls; 525 OTC checkpoint / 2,512 current full passes; pushed as `bb1c0d4`, no PR created. | [Task](../../specs/spec013/todo.md#otc-t09--calculate-complete-population-venue-features) |
+| — | Spec022 additional exports | Complete locally: all eight independent automatic exports, clean final bounded review, 90 export / 2,512 full passes; pushed as `bb1c0d4`, no activation/PR. | [Acceptance](../../specs/spec022/acceptance.md) |
+| 0 | Spec013 OTC-T10 typed snapshots | Next bounded source build after reviewing the published T09/exports branch: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -185,7 +188,7 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 
 | Checkpoint | Verified local commit |
 | --- | --- |
-| OTC-T09 exact scoped Gold | Uncommitted on `feat/otc-complete-population-features`, verified base `29ee77f579b5beef5d67559e5ea4389c46ef7220`; [acceptance](../../specs/spec013/t09_acceptance.md). |
+| OTC-T09 exact Gold and Spec022 per-pipeline exports | `bb1c0d465b2d05e898b8adb4d06b2ee54627f5ad`, verified on origin `feat/otc-complete-population-features`; this handoff closeout follows. [T09 acceptance](../../specs/spec013/t09_acceptance.md), [exports acceptance](../../specs/spec022/acceptance.md). |
 | Spec021 pinned guidance, bounded review and native Codex installation/tests | Implementation `ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0`; PR34 merge `6ba9b8815230a9af3fc7218259f598138ff5cf38`; documentation closeout follows on main. |
 | OTC T07 implementation / closeout | `7935bd15d8e83dd06dce4b2e13b08a7c38130708` / `73780722c7aaa133408776bbf5a904913ed5929e` |
 | OTC T08 clock implementation / formatted checks | `2a2c16675b07dc67f08eacbff5ee5b856ed0f941` / `ecdde609e3999a3fdc645ccb87ca2288d694fe20` |
