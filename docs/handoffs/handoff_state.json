@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "7fd8571c5e75ac72fc424934c860167a81bc24a484829e22a76ecbab6d32d104",
-  "next_task": "SSV-T18",
-  "panel_fingerprint": "e2010d7310e802bbad39bddab99896cbc09ae4c18b08ad20c48060f443c187e5",
-  "review_summary": "Reconciled all canonical next-task pointers to SSV-T18; reviewed finite FINRA capacity, 2529-pass regression, actual resolved reviews and restore-verified backup; 17-day acquisition remains pending.",
-  "reviewed_at": "2026-12-05T04:19:58.258353+00:00",
-  "reviewed_commit": "a352fca081f24971d3d63a431b67f51bce687dff",
+  "document_fingerprint": "49fb826b35081534b15a2858868e848e99860032ac7f82e958c459afd023c69e",
+  "next_task": "OTC-T10",
+  "panel_fingerprint": "c04d3ba5c7f05a1a7fe85b8a46f2b9a91ef26acaae76c9eab864f63ace29150d",
+  "review_summary": "Verified selected FINRA backfill: 17 COMPLETE source runs, 18 dates/54 partitions/466514 exact raw-native observations, unchanged Nov9 baseline, final Dagster SUCCESS and typed state parity, health UNKNOWN only for API timing. Recorded restored backup, finite catalog-growth boundary, completed SSV-T17/T18 and returned next engineering pickup to OTC-T10.",
+  "reviewed_at": "2026-12-05T05:06:03.263010+00:00",
+  "reviewed_commit": "5a71889bb5f2403d3d88edcabd380565a9370f92",
   "schema_version": 1,
-  "source_fingerprint": "0916cc1d955a055174a660e976bb9577dc2d62d9126d1d9ab3044f3dedd74aba",
-  "task_file": "specs/spec012/todo.md"
+  "source_fingerprint": "9e61de9dcc9590450d91202a033bbc65b5033708bd0e717f0a255ac3679aa170",
+  "task_file": "specs/spec013/todo.md"
 }

@@ -10,9 +10,10 @@ integration remain separate. The original staged plan below retains design conte
 
 ## Current bounded extension
 
-SSV-T17/T18 on `manual_jobs_2026_12_04` follows the explicit
+SSV-T17/T18 on `manual_jobs_2026_12_04` completed the explicit
 [November 10–December 3 backfill plan](backfill_2026_11_10_12_03.md). Capacity
-preparation and independent review precede actual acquisition. The task list
+preparation and independent review preceded actual acquisition; the selected
+18-date/54-partition result is [accepted](backfill_acceptance.md). The task list
 and master handoff own current progress; prior one-day acceptance is preserved.
 
 ## Earlier implementation checkpoints (retained context)
