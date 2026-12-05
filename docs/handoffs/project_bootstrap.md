@@ -22,6 +22,21 @@ retries. Read [Spec022 acceptance](../../specs/spec022/acceptance.md) and the
 settings, live sources, databases, schedules or credentials were changed; ICI
 stays gated on permission evidence and NAAIM stays paused.
 
+**2026-12-04 follow-up: requested handoff prompt and job readiness.**
+The user requested committing `prompts/master_handoff.md`; it is retained as a
+reusable implementation prompt. The canonical project handoff remains this
+current panel; implementing the prompt's proposed workflow is a future scoped
+task. Existing source work, requirements and next priority OTC-T10 are unchanged.
+Read-only job verification imports eight explicit jobs/eight stopped schedule
+code defaults/twelve sensors. The configured local Dagster UI on port 3030 is
+unavailable, so current instance activation/runs cannot be confirmed. PostgreSQL
+port 55438 accepts TCP; database authentication/warehouse health was not checked.
+Manual job paths exist for AAII, SEC FTD, Reg SHO, FINRA short volume, FOMC and
+Presidential offline rebuild, subject to their own config/use gates. NAAIM stays
+paused; Presidential live/ICI remain gated; OTC has no job. No job, daemon,
+schedule or provider request was started. Publication of this documentation
+follow-up is authorized; resolve its enclosing commit from Git.
+
 **Verified 2026-12-03:** 90 export passes; full offline **2,512 passed /
 207 optional skips**; Ruff lint/format; canonical Dagster inventory **8 jobs /
 8 schedules / 12 sensors**; source/wheel build. Installed-wheel verification
