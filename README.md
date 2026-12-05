@@ -192,6 +192,16 @@ Always read `parquet/current.json` to select the committed snapshot. Glob-readin
 all snapshots duplicates history. [Architecture](docs/deployment/architecture.md)
 explains transaction boundaries and storage layout.
 
+## Additional export directories
+
+Each implemented pipeline can independently opt into automatic copies after its
+successful native run/publication. Set its `exports.enabled`, one or more
+`exports.directories`, and optional `exports.file_type` (Parquet by default;
+CSV/JSONL available). Copies preserve source coverage, exact values and lineage.
+[Configuration and examples](docs/development/additional_exports.md) explain
+per-pipeline paths, atomic destination generations and failure reporting.
+Examples remain disabled; ICI permission gates and NAAIM's pause still apply.
+
 ## Database configuration and bounded live runs
 
 Outbound HTTP has [run-scoped proxy/direct configuration](docs/development/outbound_http.md).

@@ -48,3 +48,10 @@ evidence. `gold/latest.json` is a derivative; a failed file publication can be
 retried while PG remains authoritative. Applied retention commits the PG retained
 state before removing expired files; a crash may leave extra held files.
 See [native contract](../../specs/spec007/postgres_primary_contract.md).
+
+## Additional directory exports
+
+Optional automatic copies are independently configured for this pipeline. See
+[the common setup guide](../../docs/development/additional_exports.md) and
+[disabled example](exports.example.yml). Parquet is the default; CSV and JSONL
+are available. Existing native publications and activation/use gates still apply.

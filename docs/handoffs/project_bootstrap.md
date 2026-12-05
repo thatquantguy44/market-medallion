@@ -1,8 +1,70 @@
 # Project bootstrap and master handoff
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-04.
 
 ## Agent start here
+
+**Completed Spec022 / EXP-T01–T03 — publication authorized.**
+Branch `feat/otc-complete-population-features`; verified base main is
+`29ee77f579b5beef5d67559e5ea4389c46ef7220`. On 2026-12-04 the user authorized
+commit and push of both completed slices. Publication is in progress; no PR
+exists. Resolve the implementation commit from Git until the verified SHA is
+recorded in the publication closeout. All eight implemented pipelines own
+independent disabled-by-default export settings: one to sixteen directories,
+Parquet by default, CSV/JSONL alternatives, automatic after native success when
+enabled. Source-owned coherent selection and provenance/use gates are preserved.
+Copy failures keep the committed native result/audit, report every destination,
+and surface nonzero CLI/additional_exports Dagster failures without provider
+retries. Read [Spec022 acceptance](../../specs/spec022/acceptance.md) and the
+[configuration guide](../development/additional_exports.md). No operational
+settings, live sources, databases, schedules or credentials were changed; ICI
+stays gated on permission evidence and NAAIM stays paused.
+
+**Verified 2026-12-03:** 90 export passes; full offline **2,512 passed /
+207 optional skips**; Ruff lint/format; canonical Dagster inventory **8 jobs /
+8 schedules / 12 sensors**; source/wheel build. Installed-wheel verification
+checks the imported runtime location, 71 matching OTC read/error results, six
+successful AAII/OTC automatic runs across three formats/two identical copies,
+and a SEC PARTIAL/exit-2 run preserving native SUCCEEDED/snapshot. Machine cases
+and wheel SHA live in [verification.json](../../specs/spec022/evidence/verification.json).
+No dedicated disposable PostgreSQL server is configured: native parity remains
+NOT_RUN/skipped; FOMC uses an isolated boundary/audit fixture, not a live PG proof.
+All prior findings and fixes are retained. Two fresh final native reviewers
+completed with no findings (56/44 full reads); the final bounded record verifies
+30 exact inputs. The policy/T09 records independently verify 16/21 current inputs,
+using actual completed whole-branch returns and explicit export finding fixes.
+This is bounded review, not upstream full-loop convergence.
+
+**Completed local user-directed slice: OTC-T09 / OTC-REQ09 / OTC-AC09.**
+Branch `feat/otc-complete-population-features`, from verified main
+`29ee77f579b5beef5d67559e5ea4389c46ef7220`; implementation is uncommitted, no PR.
+The read-only Gold API/CLI derives exact rational share/trade features from one
+selected v2 fixture membership, preserving security/week/product/tier scope,
+weighted attribution coverage, zero-denominator nulls and all value/membership
+lineage. Combined ATS fractions require both explicitly selected products to
+report that symbol; missing/empty/unreported counterparts withhold totals/ratios.
+See [design](../../specs/spec013/t09_design.md),
+[acceptance](../../specs/spec013/t09_acceptance.md) and
+[review evidence](../../specs/spec013/evidence/t09/). The original T09 review completed with no findings. Its current bounded record
+is refreshed from actual whole-branch reviews covering all 21 current inputs;
+export test/provenance findings are explicitly fixed and retained under Spec022.
+Prior T09 findings and nonconforming historical returns remain in its resolution
+log; no upstream full-loop convergence is claimed.
+
+**Verified 2026-12-02:** 90 focused passes / 1 optional skip; 525 OTC passes /
+51 optional skips; full offline 2,422 passes / 207 optional skips; Ruff lint/format;
+source/wheel build and 71 identical CLI read/error results from a wheel whose
+installed import path was checked. No dedicated disposable PostgreSQL server was
+configured, so the new native parity case is NOT_RUN/skipped. Existing native
+adapter is reused; this slice made no operational warehouse or runtime changes.
+ICI stays gated on source-owner/operation-specific permission evidence; NAAIM
+stays paused. No real-source requests, automation activation or ICI work occurred.
+
+QuantSmith's checkout still differs from its pin; all 61 pinned Git guidance
+objects were verified read-only and relevant modeling/quality/time instructions
+read from those objects. No library upgrade/repin is authorized. Agent-skills
+(188 entries) and EGM (111 guidance files) pins verify. Unrelated untracked
+`prompts/` is preserved and excluded.
 
 **Spec021 is merged and reviewed.** [PR #34](https://github.com/thatquantguy44/market-medallion/pull/34)
 merged as `6ba9b8815230a9af3fc7218259f598138ff5cf38`; the owner merged it while the agent's
@@ -12,10 +74,9 @@ merge blockers. Both push and PR freshness/Python checks passed for that head.
 All nine retained native artifact hashes/sizes were manually rechecked; enforcing
 those copies automatically remains an optional improvement, not a CI guarantee.
 See [PR review](../../specs/spec021/evidence/pr34_review.md).
-Local `main` was synchronized to the verified merge; this documentation closeout
-follows on main. Resolve the final main head with `git rev-parse HEAD` and compare
-its live remote ref. No EGM implementation remains; next source build is OTC-T09
-on a new branch, with ICI-T01 still gated and NAAIM paused.
+Local `main` was synchronized and its EGM documentation closeout committed at
+`29ee77f579b5beef5d67559e5ea4389c46ef7220`, the verified base of the current OTC
+branch above. No EGM implementation remains; ICI-T01 stays gated and NAAIM paused.
 
 
 **Completed native follow-up: EGM-T03.** On the same
@@ -36,8 +97,11 @@ agents despite ten installed adapter files. Claude is signed out; the user
 selected Codex, so Claude live registration/workflow/isolation are NOT_RUN.
 Portable project settings and a repo-owned SHA-pinned catalog are added; no
 personal paths, credentials or new permission/global-hook settings are committed.
-Refreshed bounded policy review completed: two fresh native reviewers returned
-no findings, and the current record binds all 16 selected policy/setup inputs.
+The original native setup policy review completed with no findings. The current
+16-input policy record is refreshed from actual whole-branch reviews because
+MANIFEST.in adds Spec022 evidence packaging. Their export-only findings are
+explicitly resolved with the retained tests and fresh corrective review; the
+policy itself and the 111-file guidance snapshot remain unchanged.
 Updated source/wheel packaging passed with the portable native catalog/settings
 included in source and absent from the runtime wheel; extracted source validates
 the 111-file pin and the current review record. Focused checks remain 45 passed.
@@ -48,8 +112,8 @@ on verified main `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405`. The user authorized
 commit `ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0` and publication head
 `9da502583541b0872677086f0ccf404d622c5fe9` were merged through PR34 as
 `6ba9b8815230a9af3fc7218259f598138ff5cf38`.
-The implementation branch is complete; local checkout is now on main. Resolve
-the current main head from Git rather than inventing a self-referential SHA. The portable pin has
+That implementation branch is complete; the current checkout is the OTC branch
+above. Resolve current heads from Git rather than inventing self-referential SHAs. The portable pin has
 111 unchanged upstream guidance files at `8b1553f5c6dc84c60b7e065f0040199d72c54c54`.
 The [protocol](../development/elephant_goldfish.md), offline verifier, CI wiring
 and native JSON review record are implemented. Two fresh native reviewers
@@ -65,27 +129,31 @@ verifies all 111 files and both native returns. The wheel carries no agent-libra
 runtime files. Staged handoff verification passed with FRESH metadata; re-run
 it after any further staged changes.
 
-**Exact pickup:** Spec021 EGM-T01–T03 and PR34 review/merge are complete.
-Start a separate source-work branch from updated main for **OTC-T09**: exact
-share/trade features only over complete matching populations, with coverage and
-zero-denominator nulls. Read the owning Spec013 contract/task before coding.
-ICI-T01 remains the separate unresolved rights gate below. Do not restart EGM
-implementation or infer broader provider/runtime activation from this merge.
-Untracked `prompts/` is unrelated and preserved.
+**Exact pickup:** Complete the authorized commit/push of OTC-T09 and Spec022,
+verify origin against the local head, then record the implementation SHA and
+publication status in this panel. All intended implementation work is staged;
+unrelated `prompts/` is excluded. No PR is requested or open for this branch. The
+canonical next task remains Spec013 OTC-T10. Re-run staged handoff refresh/check
+after any change; use `--task-file specs/spec013/todo.md` because Spec022 is
+complete at closeout. Begin T10 only as a separately bounded implementation
+after reviewing this branch's acceptance. Spec021/PR34 remains complete; do not restart EGM or infer provider/runtime
+activation. ICI-T01 remains an unresolved rights gate.
 
 Re-run `python3 scripts/verify_elephant_goldfish.py --review
 specs/spec021/evidence/review.json` after changing reviewed policy inputs;
 changes require fresh review. Follow staged handoff refresh/check before commits.
 
-**Next implementation: ICI-T01 — complete the weekly flows source-rights
-decision.** The documentary review and pure admission guard are merged in
+**Next implementation: OTC-T10 — publish atomic typed snapshots.** Preserve
+exact counts/ratios, scope, identity and lineage through typed Parquet round-trip;
+advance one current pointer only after all requested partition writes succeed.
+T09/Checkpoint C are complete locally on the current branch. Begin T10 only as a
+separate bounded implementation after reviewing this slice's acceptance.
+
+ICI-T01's documentary review and pure guard are merged in
 [PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) as
-`e5d207aceccd3b56ad4fb83334233f7d3df58cb0`; the approving source owner and
-ICI permission evidence remain unresolved, so real-data work and T02 are blocked.
-The user stated access covers both weekly series, without an agreement reference
-or operation-specific terms. The user selected OTC-T08 after the handoff/CI
-refresh; its clock validation and fixture tests passed CI on
-`feat/otc-reporting-availability-clocks`. OTC-T09 is the next source build.
+`e5d207aceccd3b56ad4fb83334233f7d3df58cb0`. Named source owner, agreement reference
+and operation-specific permission evidence remain unresolved; ICI T02 and all
+real-data operations remain gated. User-attested access does not supply that evidence.
 PostgreSQL primary consolidation is complete.
 The user authorized every existing pipeline to use `additional_market_data` as its
 primary warehouse. All Spec019 PG-T01–PG-T11 tasks are accepted locally. Read
@@ -107,7 +175,9 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 | — | Spec019 PostgreSQL primary consolidation | Complete: all eight primaries, retained migrations, exact restored backup and operating selectors verified. | [Acceptance](../../specs/spec019/acceptance.md) |
 | Gate | Spec020 ICI-T01 source/use admission | [Source review](../../specs/spec020/source_review.md) and pure guard merged in PR #32; 18 focused tests, Ruff lint/format and source/wheel build passed at that checkpoint. User-attested access to both series; source owner/agreement and allowed operations pending. No ICI request, file, parser or live-use profile. Continue at [T01](../../specs/spec020/todo.md#ici-t01--decide-source-rights-and-enforce-admission). | Source owner decision pending |
 | — | Spec013 OTC-T08 reporting and availability clocks | Complete for six invented profiles on `feat/otc-reporting-availability-clocks`: date precision and actual capture first-seen preserved; holiday, null publication, date-only revision and malformed clock checks pass. PR #33 CI passed 2,381 tests with 117 optional skips, Ruff and package build. Real-source conformance remains open. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
-| 0 | Spec013 OTC-T09 venue features | Next source build: exact share/trade features only over complete matching populations, with coverage and zero-denominator nulls. | [Task](../../specs/spec013/todo.md#otc-t09--calculate-complete-population-venue-features) |
+| — | Spec013 OTC-T09 venue features | Complete locally on `feat/otc-complete-population-features`: exact current/as-of rational Gold, coverage withholding, zero-denominator nulls; 525 OTC / 2,422 full passes; no PR yet. | [Task](../../specs/spec013/todo.md#otc-t09--calculate-complete-population-venue-features) |
+| — | Spec022 additional exports | Complete locally: all eight independent automatic exports, clean final bounded review, 90 export / 2,512 full passes; no activation/PR. | [Acceptance](../../specs/spec022/acceptance.md) |
+| 0 | Spec013 OTC-T10 typed snapshots | Next bounded source build after T09 review/commit: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -115,6 +185,7 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 
 | Checkpoint | Verified local commit |
 | --- | --- |
+| OTC-T09 exact scoped Gold | Uncommitted on `feat/otc-complete-population-features`, verified base `29ee77f579b5beef5d67559e5ea4389c46ef7220`; [acceptance](../../specs/spec013/t09_acceptance.md). |
 | Spec021 pinned guidance, bounded review and native Codex installation/tests | Implementation `ea5d9a38dffac860c17ceee06f4c3b19d5dfaac0`; PR34 merge `6ba9b8815230a9af3fc7218259f598138ff5cf38`; documentation closeout follows on main. |
 | OTC T07 implementation / closeout | `7935bd15d8e83dd06dce4b2e13b08a7c38130708` / `73780722c7aaa133408776bbf5a904913ed5929e` |
 | OTC T08 clock implementation / formatted checks | `2a2c16675b07dc67f08eacbff5ee5b856ed0f941` / `ecdde609e3999a3fdc645ccb87ca2288d694fe20` |
@@ -216,30 +287,26 @@ successful observation (2026-11-15 06:23 EST: eight stopped acquisition/import
 schedules; only two FOMC Slack sensors running) is historical. Consult
 [DAGSTER.md](../../DAGSTER.md#current-local-state) before runtime work.
 
-### Exact next slice: ICI-T01
+### Exact next slice: OTC-T10
 
-The remaining T01 gate is a named source owner and a nonsecret ICI agreement or
-permission reference that specifies permitted operations separately for ETF and
-mutual fund data. Keep the current fixture-only decision until this is supplied.
-The source review and pure admission guard are merged on `main`;
-T02 artifact conformance and every real-data operation remain blocked. No ICI
-request, credential, file import, export or schedule activation was performed.
+Read Spec013 README/data contract/todo, T09 design/acceptance, T07 acceptance and
+native PG contract. T01–T09 remain fixture-only across ATS/non-ATS × T1/T2/OTCE.
+Implement typed Parquet snapshots and atomic multi-partition/pointer recovery;
+use common-C07 failure boundaries from T10's task. Preserve exact rational wire
+values, original tokens, identity, immutable revisions/removals and capture-cutoff
+semantics. Do not introduce implicit source acquisition or replay service here.
+Real conformance stays NOT_CHECKED and Bronze membership UNVERIFIED. No actual
+source/provider vintages, operational database writes or activation is authorized.
 
-**Standing next source build: OTC-T09.**
+ICI remains independently gated on named source-owner and operation-specific
+permission evidence for each weekly series. Keep its current admission decision;
+T02 and every real-data operation stay blocked. NAAIM remains paused.
 
-Read Spec013 README/data contract/todo, T07 acceptance and native PG contract.
-T01–T08 remain fixture-only across ATS/non-ATS × T1/T2/OTCE. All real profile
-conformance stays NOT_CHECKED, Bronze membership UNVERIFIED, non-ATS grammar/
-completeness synthetic. Preserve legacy v1 readback/explicit migration, native PG
-identity, exact integer tokens, revisions/removals and equal-clock capture order.
-T08 separates reporting, documentary availability and capture first-seen;
-cutoffs never claim historical provider vintages or operator processing history.
-T09 features/Checkpoint C remain open. No new source access is authorized.
-
-At implementation start record bounded scope and branch/PR here. Reuse source-owned
-packages and offline fixtures. Do not restart Spec001's CFTC-first plan. QuantSmith
-checkout drift remains: all 61 pinned Git guidance objects verified read-only;
-agent-skills pin verifies 188 entries. Do not repin vendored guidance here.
+At the next implementation start, record bounded scope and branch/PR here. Reuse
+source-owned packages and offline fixtures; do not restart Spec001's CFTC plan.
+QuantSmith checkout drift remains; use the pinned Git objects read-only and do not
+repin vendor guidance as part of OTC work. The current T09 branch has no commit/PR;
+exclude unrelated `prompts/` from any publication.
 
 ### Operating holds and freshness
 

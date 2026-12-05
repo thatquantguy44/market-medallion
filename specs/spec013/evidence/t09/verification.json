@@ -1,0 +1,611 @@
+{
+  "date": "2026-12-02",
+  "checks": 71,
+  "results": [
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1",
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1",
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 1
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2",
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T2",
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:T2"
+      ],
+      "as_of_sequence": null,
+      "status": 1
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE",
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:OTCE",
+        "2026-10-19:NON_ATS_WEEKLY_DETAIL:OTCE"
+      ],
+      "as_of_sequence": null,
+      "status": 1
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 1
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": null,
+      "status": 2
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 2
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 2
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 1,
+      "status": 0
+    },
+    {
+      "command": "gold",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 2
+    },
+    {
+      "command": "inspect",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 2
+    },
+    {
+      "command": "history",
+      "partitions": [
+        "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+      ],
+      "as_of_sequence": 2,
+      "status": 0
+    }
+  ],
+  "wheel_sha256": "9f2558d1f8569addebecfe9bd73c3019da0a6d2b826b46b27ff892b0e55e6344",
+  "wheel_import_verified": true,
+  "isolated_dependencies": "fresh venv with existing system site packages; installed runtime package path verified",
+  "postgres": "NOT_RUN: no dedicated disposable server configured",
+  "fixture_only": true,
+  "branch": "feat/otc-complete-population-features",
+  "base_sha": "29ee77f579b5beef5d67559e5ea4389c46ef7220",
+  "focused": {
+    "passed": 90,
+    "skipped": 1
+  },
+  "otc": {
+    "passed": 525,
+    "skipped": 51
+  },
+  "full": {
+    "passed": 2422,
+    "skipped": 207
+  },
+  "lint": "PASS",
+  "format": "PASS",
+  "build": "PASS",
+  "bounded_review": {
+    "status": "PASS",
+    "reviewers": 2,
+    "bound_inputs": 21,
+    "record": "specs/spec013/evidence/t09/review.json"
+  },
+  "runtime_changes": false,
+  "ici": "GATED_PERMISSION_EVIDENCE",
+  "naaim": "PAUSED"
+}

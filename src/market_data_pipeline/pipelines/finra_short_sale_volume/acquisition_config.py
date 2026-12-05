@@ -9,6 +9,7 @@ import yaml
 from market_data_pipeline.pipelines.finra_short_sale_volume.data.acquisition import Limits
 from market_data_pipeline.pipelines.finra_short_sale_volume.io.bronze import _admit
 from market_data_pipeline.pipelines.finra_short_sale_volume.manifest import Manifest, load_manifest
+from market_data_pipeline.shared.exports import ExportSettings, parse_exports
 from market_data_pipeline.shared.http import NetworkConfig, parse_network
 from market_data_pipeline.shared.yaml import UniqueLoader
 
@@ -24,6 +25,7 @@ class AcquisitionConfig:
     client_secret_env: str = "FINRA_PASSWORD_SECRET"
     network: NetworkConfig = NetworkConfig()
     limits: Limits = Limits()
+    exports: ExportSettings = ExportSettings()
 
     def validate(self):
         _admit(self.manifest, self.approved_use, self.operation, {"acquire", "fixture"})
@@ -72,7 +74,7 @@ def load_config(path):
         }
         if (
             not isinstance(value, dict)
-            or set(value) != required
+            or (set(value) - {"exports"}) != required
             or value["schema_id"] != "finra-ssv-acquisition-config/1"
         ):
             raise ValueError
@@ -96,6 +98,7 @@ def load_config(path):
             **credentials,
             limits=Limits(**value["limits"]),
             network=parse_network(value["network"], base=path.parent.resolve()),
+            exports=parse_exports(value.get("exports", {}), base_dir=path.parent.resolve()),
         )
         result.validate()
         return result

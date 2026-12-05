@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "tests/test_otc_gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "tests/test_otc_pipeline.py"
+  ],
+  "findings": [
+    {
+      "id": "CD2-T09-001",
+      "severity": "Blocker",
+      "scope": "specs/spec013/t09_design.md — Exact wire schema and validation boundary; src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py — inspect/snapshot/history",
+      "message": "The design assigns the existing warehouse reader authority for 'full immutable-history consistency', but Gold calls inspect once, and inspect validates selected snapshot membership and referenced version seals without traversing complete revision chains or validating unselected historical occurrences. The separate history function performs chain checks. Narrow the stated Gold assurance to the selected snapshot and referenced versions, distinguishing the separate history reader's checks; otherwise the document asserts a guarantee that this read path does not provide."
+    }
+  ]
+}

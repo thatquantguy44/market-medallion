@@ -199,3 +199,10 @@ their contracts; the internal native attempt ordinal is excluded from logical
 replay state. Health stays DEGRADED as before migration and PRESERVE_ALL deletion
 is disabled. Explicit replay can still build a separate SQLite recovery artifact;
 select PG for that rebuilt root only through a separate verified migration.
+
+## Additional directory exports
+
+Optional automatic copies are independently configured for this pipeline. See
+[the common setup guide](../../docs/development/additional_exports.md) and
+[disabled example](exports.example.yml). Parquet is the default; CSV and JSONL
+are available. Existing native publications and activation/use gates still apply.

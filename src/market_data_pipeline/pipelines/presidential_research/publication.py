@@ -308,7 +308,9 @@ def build_baseline(root, capture_id, review_id, *, profile_id):
     return dataset, manifest, capture, review, config
 
 
-def publish_baseline(root, capture_id, review_id, *, profile_id, created_at: datetime, fault=None):
+def publish_baseline(
+    root, capture_id, review_id, *, profile_id, created_at: datetime, fault=None, exports=None
+):
     """Validate explicit archived inputs and publish one baseline generation."""
     dataset, manifest, capture, review, config = build_baseline(
         root, capture_id, review_id, profile_id=profile_id
@@ -376,7 +378,14 @@ def publish_baseline(root, capture_id, review_id, *, profile_id, created_at: dat
         **semantic,
         "semanticInventory": semantic,
     }
-    return _publish(root, catalog, {_DATA: data_bytes, _MANIFEST: manifest_bytes}, {}, fault=fault)
+    return _publish(
+        root,
+        catalog,
+        {_DATA: data_bytes, _MANIFEST: manifest_bytes},
+        {},
+        fault=fault,
+        exports=exports,
+    )
 
 
 def _warehouse_journal(root, snapshot_id, status, *, only_existing=False):
@@ -409,7 +418,16 @@ def _warehouse_journal(root, snapshot_id, status, *, only_existing=False):
         connection.close()
 
 
-def _publish(root, catalog, dataset_files, evidence_files, *, fault=None, warehouse_journal=False):
+def _publish(
+    root,
+    catalog,
+    dataset_files,
+    evidence_files,
+    *,
+    fault=None,
+    warehouse_journal=False,
+    exports=None,
+):
     """Stage, verify and atomically select one immutable generation."""
     snapshot_id = catalog["snapshotId"]
     root = Path(root)
@@ -470,11 +488,20 @@ def _publish(root, catalog, dataset_files, evidence_files, *, fault=None, wareho
         finally:
             if staging.exists():
                 shutil.rmtree(staging)
-    return {"snapshotId": snapshot_id, "catalogSha256": catalog_sha}
+    from market_data_pipeline.pipelines.presidential_research.exports import after_run
+
+    return after_run({"snapshotId": snapshot_id, "catalogSha256": catalog_sha}, exports, root=root)
 
 
 def publish_full_bundle(
-    root, selected_captures, review_id, *, profile_id, created_at: datetime, fault=None
+    root,
+    selected_captures,
+    review_id,
+    *,
+    profile_id,
+    created_at: datetime,
+    fault=None,
+    exports=None,
 ):
     """Publish all five datasets and their required evidence as one generation."""
     built = build_full_bundle(root, selected_captures, review_id, profile_id=profile_id)
@@ -591,7 +618,13 @@ def publish_full_bundle(
         "semanticInventory": semantic,
     }
     return _publish(
-        root, catalog, dataset_files, built["artifacts"], fault=fault, warehouse_journal=True
+        root,
+        catalog,
+        dataset_files,
+        built["artifacts"],
+        fault=fault,
+        warehouse_journal=True,
+        exports=exports,
     )
 
 

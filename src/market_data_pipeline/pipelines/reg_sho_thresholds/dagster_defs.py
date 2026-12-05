@@ -7,6 +7,7 @@ import dagster as dg
 
 from market_data_pipeline.orchestration.slack_alerts import slack_alert_sensors
 from market_data_pipeline.pipelines.reg_sho_thresholds.pipeline import acquire_and_run
+from market_data_pipeline.shared.exports import failed_exports
 
 
 class ThresholdConfig(dg.Config):
@@ -26,6 +27,12 @@ def reg_sho_threshold_list(
         result = acquire_and_run(Path(config.config_path), config.partition)
     except ValueError as exc:
         raise dg.Failure(str(exc), allow_retries=False) from exc
+    if failed_exports(result):
+        raise dg.Failure(
+            "Additional exports failed; primary data remains committed",
+            allow_retries=False,
+            metadata={"phase": "additional_exports"},
+        )
     if result["status"] != "SUCCEEDED":
         raise dg.Failure(
             f"threshold capture ended {result['status']}: {result['error_code']}",
@@ -39,6 +46,11 @@ def reg_sho_threshold_list(
     )
     return dg.MaterializeResult(
         metadata={
+            **(
+                {"additional_exports": dg.MetadataValue.json(result["additional_exports"])}
+                if "additional_exports" in result
+                else {}
+            ),
             "provider": result["provider"],
             "market": result["market"],
             "list_date": result["list_date"],

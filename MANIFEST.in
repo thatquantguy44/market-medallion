@@ -49,3 +49,5 @@ recursive-include specs/spec021/evidence *.json
 
 include .claude/settings.json
 recursive-include agents/egm-native-marketplace *.json
+
+recursive-include specs/spec022/evidence *.json

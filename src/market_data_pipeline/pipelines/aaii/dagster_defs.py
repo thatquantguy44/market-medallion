@@ -13,6 +13,7 @@ from market_data_pipeline.orchestration.slack_alerts import slack_alert_sensors
 from market_data_pipeline.pipelines.aaii.config import load_config, resolve_runtime
 from market_data_pipeline.pipelines.aaii.operations import weekly_window
 from market_data_pipeline.pipelines.aaii.pipeline import run
+from market_data_pipeline.shared.exports import failed_exports
 
 
 class AaiiConfig(dg.Config):
@@ -48,6 +49,7 @@ def aaii_sentiment(context: dg.AssetExecutionContext, config: AaiiConfig) -> dg.
                 start=config.start,
                 end=config.end,
                 dsn=dsn,
+                exports=runtime.exports if runtime else None,
                 max_attempts=runtime.operations.http_attempts if runtime else 3,
                 network=runtime.network if runtime else None,
             )
@@ -57,16 +59,28 @@ def aaii_sentiment(context: dg.AssetExecutionContext, config: AaiiConfig) -> dg.
                 Path(config.manifest_path),
                 root,
                 dsn=dsn,
+                exports=runtime.exports if runtime else None,
                 start=config.start,
                 end=config.end,
             )
     except ValueError as exc:
         raise dg.Failure(str(exc), allow_retries=False) from exc
+    if failed_exports(result):
+        raise dg.Failure(
+            "AAII additional exports failed; native snapshot remains committed",
+            allow_retries=False,
+            metadata={"phase": "additional_exports"},
+        )
     context.log.info(
         "AAII capture %s committed %s versions", result["run_id"], result["inserted_versions"]
     )
     return dg.MaterializeResult(
         metadata={
+            **(
+                {"additional_exports": dg.MetadataValue.json(result["additional_exports"])}
+                if "additional_exports" in result
+                else {}
+            ),
             "run_id": result["run_id"],
             "rows": result["row_count"],
             "new_versions": result["inserted_versions"],

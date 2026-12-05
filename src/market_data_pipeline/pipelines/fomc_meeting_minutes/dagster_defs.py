@@ -18,6 +18,7 @@ from market_data_pipeline.pipelines.fomc_meeting_minutes.operations import (
     run_operation,
     validate_run,
 )
+from market_data_pipeline.shared.exports import failed_exports
 
 
 class FomcConfig(dg.Config):
@@ -88,7 +89,7 @@ def fomc_meeting_minutes_refresh(
         phase = "operation"
         with PostgresInventoryStore(cfg.postgres) as store:
             result = run_operation(cfg, settings, inventory_store=store, **options)
-            if result["status"] == "completed":
+            if result["status"] == "completed" and not failed_exports(result):
                 phase = "health"
                 report = health(cfg, settings, inventory_store=store)
     except Exception:
@@ -112,6 +113,14 @@ def fomc_meeting_minutes_refresh(
             "FOMC bounded acquisition did not complete",
             metadata={**metadata, "phase": "operation", "error_code": result["error_code"]},
             allow_retries=False,
+        )
+    if "additional_exports" in result:
+        metadata["additional_exports"] = dg.MetadataValue.json(result["additional_exports"])
+    if failed_exports(result):
+        raise dg.Failure(
+            "FOMC additional exports failed; completed primary audit remains unchanged",
+            allow_retries=False,
+            metadata={**metadata, "phase": "additional_exports"},
         )
     metadata.update(
         start_year=start,

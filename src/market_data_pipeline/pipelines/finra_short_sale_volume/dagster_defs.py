@@ -17,6 +17,7 @@ from market_data_pipeline.pipelines.finra_short_sale_volume.data.release import 
 )
 from market_data_pipeline.pipelines.finra_short_sale_volume.registry import select_scopes
 from market_data_pipeline.pipelines.finra_short_sale_volume.source import acquire
+from market_data_pipeline.shared.exports import failed_exports
 
 
 class SsvConfig(dg.Config):
@@ -75,9 +76,13 @@ def finra_short_sale_volume(
             **shared,
             trade_date=config.end_date,
             scopes=config.scopes,
+            exports=settings.exports,
         )
         if published["state"] != "PUBLISHED" or published["recovery_required"]:
             raise ValueError("FINRA publication requires recovery")
+        if failed_exports(published):
+            phase = "additional_exports"
+            raise ValueError("additional exports failed")
         exported = None
         if config.export_destination:
             _enabled(config)
@@ -102,6 +107,11 @@ def finra_short_sale_volume(
         )
     return dg.MaterializeResult(
         metadata={
+            **(
+                {"additional_exports": dg.MetadataValue.json(published["additional_exports"])}
+                if "additional_exports" in published
+                else {}
+            ),
             "acquisition_status": result["status"],
             "complete_partitions": result["complete_partitions"],
             "request_budget_used": result["request_budget_used"],

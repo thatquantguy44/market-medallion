@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "tests/test_otc_gold.py",
+    "tests/test_otc_gold_postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/receipts.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/migration.py",
+    "tests/test_otc_migration.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/legacy.py"
+  ],
+  "findings": [
+    {
+      "id": "IR4-T09-001",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py::_attempt; specs/spec013/t09_design.md latest-attempt composition; tests/test_otc_gold.py",
+      "message": "The latest-attempt whitelist excludes valid warehouse statuses REPLACEMENT_DEFERRED and OUT_OF_ORDER. history_read._latest deliberately includes preserved legacy attempts after migration, so an as-of cutoff at the deferred capture in the existing migration fixture yields a valid v2 DEGRADED_FIXTURE panel that Gold rejects. Likewise, history.append_snapshot records OUT_OF_ORDER for an older capture processed after a newer publication; a historical cutoff can expose that attempt while selecting an earlier complete snapshot or no publication, and Gold rejects that valid panel. Preserve these nonpublished statuses with the existing scope, clock and sequence checks, document their treatment, and add migrated-deferred and out-of-order cutoff regressions."
+    }
+  ]
+}

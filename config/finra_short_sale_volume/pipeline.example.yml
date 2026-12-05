@@ -12,3 +12,11 @@ approved_use:
 limits:
   max_bytes: 20971520
   max_rows: 5000
+
+# Optional additional local copies; disabled until paths and source use are configured.
+exports:
+  enabled: false
+  directories:
+    - ../../exports/research
+    - ../../exports/secondary
+  file_type: parquet  # parquet (default), csv, or jsonl

@@ -237,3 +237,18 @@ def inspect(root, *, partitions, max_rows=MAX_ROWS, as_of=None, as_of_sequence=N
                 raise ValueError("OTC historical inspection requires explicit migration")
             return legacy.inspect(db, selected, max_rows)
         return history_read.inspect(db, selected, max_rows, cutoff)
+
+
+def gold(root, *, partitions, max_rows=MAX_ROWS, as_of=None, as_of_sequence=None):
+    """Read one coherent selected panel, then derive pure exact features."""
+    from market_data_pipeline.pipelines.finra_otc_transparency.data.gold import derive_features
+
+    return derive_features(
+        inspect(
+            root,
+            partitions=partitions,
+            max_rows=max_rows,
+            as_of=as_of,
+            as_of_sequence=as_of_sequence,
+        )
+    )

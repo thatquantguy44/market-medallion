@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from market_data_pipeline.shared.exports import ExportSettings, parse_exports
 from market_data_pipeline.shared.http import NetworkConfig, parse_network
 from market_data_pipeline.shared.yaml import UniqueLoader
 
@@ -62,6 +63,7 @@ class RuntimeConfig:
     postgres: PostgresConfig | None = None
     operations: AaiiOperations = field(default_factory=AaiiOperations)
     network: NetworkConfig = field(default_factory=NetworkConfig)
+    exports: ExportSettings = field(default_factory=ExportSettings)
 
 
 def load_config(path: Path) -> RuntimeConfig:
@@ -75,6 +77,7 @@ def load_config(path: Path) -> RuntimeConfig:
         "postgres",
         "operations",
         "network",
+        "exports",
     }:
         raise ValueError(
             "runtime config fields must be warehouse, root, postgres, operations, network"
@@ -146,6 +149,7 @@ def load_config(path: Path) -> RuntimeConfig:
         postgres,
         operations,
         parse_network(value.get("network", {}), base=path.resolve().parent),
+        parse_exports(value.get("exports", {}), base_dir=path.resolve().parent),
     )
 
 

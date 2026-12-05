@@ -10,6 +10,7 @@ from market_data_pipeline.pipelines.naaim_exposure_public_delayed.operations imp
     retain_captures,
 )
 from market_data_pipeline.pipelines.naaim_exposure_public_delayed.pipeline import run_live
+from market_data_pipeline.shared.exports import failed_exports, load_exports
 from market_data_pipeline.shared.http import load_network_config
 
 RETENTION_DAYS = 365
@@ -19,6 +20,7 @@ class NaaimDelayedConfig(dg.Config):
     root: str
     permission_reference: str
     network_config_path: str | None = None
+    exports_config_path: str | None = None
 
 
 @dg.asset(
@@ -37,9 +39,23 @@ def naaim_delayed_capture(
             if config.network_config_path
             else None
         )
-        result = run_live(
-            Path(config.root), permission_reference=config.permission_reference, network=network
+        exports = (
+            load_exports(config.exports_config_path, pipeline="naaim-exposure-index-public-delayed")
+            if config.exports_config_path
+            else None
         )
+        result = run_live(
+            Path(config.root),
+            permission_reference=config.permission_reference,
+            network=network,
+            exports=exports,
+        )
+        if failed_exports(result):
+            raise dg.Failure(
+                "NAAIM additional exports failed; native capture remains committed",
+                allow_retries=False,
+                metadata={"phase": "additional_exports"},
+            )
         retention = retain_captures(Path(config.root), retention_days=RETENTION_DAYS, apply=True)
     except ValueError as exc:
         raise dg.Failure(str(exc), allow_retries=False) from exc
@@ -50,6 +66,11 @@ def naaim_delayed_capture(
     )
     return dg.MaterializeResult(
         metadata={
+            **(
+                {"additional_exports": dg.MetadataValue.json(result["additional_exports"])}
+                if "additional_exports" in result
+                else {}
+            ),
             "display_name": result["display_name"],
             "delayed_public_display": result["delayed_public_display"],
             "provider_delay_months": result["provider_delay_months"],

@@ -114,8 +114,15 @@ def ingest(
     captured_at: str,
     network_route: str = "local-file",
     network_fallback_used: bool = False,
+    exports=None,
 ) -> dict[str, str | int]:
     """Archive a permitted capture and publish a local, delayed research snapshot."""
+    from market_data_pipeline.pipelines.naaim_exposure_public_delayed.exports import (
+        after_run,
+        validate,
+    )
+
+    validate(exports)
     if not isinstance(permission_reference, str) or not permission_reference.strip():
         raise ValueError("permission_reference is required for a NAAIM capture")
     if (
@@ -205,14 +212,15 @@ def ingest(
         gold.mkdir(parents=True, exist_ok=True)
         atomic_json(gold / "latest.json", gold_value)
 
-    return {
-        **DELAY_METADATA,
-        "latest_as_of_date": latest.as_of_date,
-        "capture_id": capture_id,
-        "inserted_versions": inserted_versions,
-        "row_count": len(observations),
-        "run_id": run_id,
-    }
+        result = {
+            **DELAY_METADATA,
+            "latest_as_of_date": latest.as_of_date,
+            "capture_id": capture_id,
+            "inserted_versions": inserted_versions,
+            "row_count": len(observations),
+            "run_id": run_id,
+        }
+        return after_run(result, exports, root=root)
 
 
 def run_live(
@@ -222,8 +230,12 @@ def run_live(
     transport=None,
     captured_at: str | None = None,
     network: NetworkConfig | None = None,
+    exports=None,
 ) -> dict[str, str | int]:
     """Perform one explicitly permission-gated table fetch and local ingestion."""
+    from market_data_pipeline.pipelines.naaim_exposure_public_delayed.exports import validate
+
+    validate(exports)
     response = fetch_table(
         permission_reference=permission_reference, transport=transport, network=network
     )
@@ -234,4 +246,5 @@ def run_live(
         captured_at=captured_at or utc_timestamp(datetime.now(UTC)),
         network_route=response.network_route,
         network_fallback_used=response.network_fallback_used,
+        exports=exports,
     )

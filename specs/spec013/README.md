@@ -1,9 +1,9 @@
 # Spec 013 — FINRA ATS and non-ATS transparency
 
-**Status:** OTC-T01–T08 implemented offline; T08 clock validation and focused
-fixture checks passed full CI verification. Six invented
-profiles, identity, immutable Bronze, versioned SQLite membership and local CLI.
-**Reviewed:** 2026-11-25. **Delivery order:** 3 of 5.
+**Status:** OTC-T01–T09 implemented offline. Six invented profiles, identity,
+immutable Bronze, versioned membership, current/as-of CLI and exact scoped Gold
+features. T08 passed full CI; T09 is local work on its separate branch.
+**Reviewed:** 2026-12-02. **Delivery order:** 3 of 5.
 **Pipeline ID:** `finra-otc-transparency`.
 **Package:** `src/market_data_pipeline/pipelines/finra_otc_transparency/`.
 
@@ -41,8 +41,15 @@ replace membership. Catalog/schema versions and warehouse versions are independe
 The [OTC-T08 clock work](todo.md#otc-t08--separate-reporting-and-availability-clocks)
 keeps date-only provider evidence, documentary tier delay and actual capture
 first-seen separate in normalized values and immutable readback. Focused offline
-smoke checks and the 2026-12-01 full CI suite pass. T09 venue features is next.
-Real acquisition, provider vintages, venue-ratio features, Parquet, replay service
+smoke checks and the 2026-12-01 full CI suite pass.
+
+[T09 Gold](t09_design.md) adds exact rational average trade size and participant
+share/trade fractions, weighted attribution coverage and combined ATS fractions
+only for complete matching security/week/tier populations. Missing counterparts
+withhold combined totals/ratios; zero denominators yield null with an explicit
+reason. The read-only `gold` API/CLI uses one selected v2 membership and preserves
+all value/membership lineage. See [acceptance](t09_acceptance.md). T10 typed
+snapshots are next. Real acquisition, provider vintages, Parquet, replay service
 and Dagster jobs remain pending. Cutoffs describe observed capture knowledge under
 the current transform; they do not reconstruct historical provider publication.
 
@@ -154,17 +161,27 @@ pipelines/finra_otc_transparency/
 tests/fixtures/finra_otc_transparency/  # invented data only
 ```
 
-An illustrative pure transform preserves count semantics. This is a proposed
-style example, not implemented runtime:
+The implemented pure transform uses exact numerator/denominator strings:
 
 ```python
-from decimal import Decimal
+from market_data_pipeline.pipelines.finra_otc_transparency.data.gold import exact_ratio
 
-def average_trade_size(shares: int, trades: int) -> Decimal | None:
-    if trades == 0:
-        return None
-    return Decimal(shares) / Decimal(trades)
+assert exact_ratio(1, 3) == {"numerator": "1", "denominator": "3"}
+assert exact_ratio(1, 0) is None
 ```
+
+Read Gold from an existing invented v2 root (repeat explicit partitions to select
+both products; an absent counterpart remains unavailable):
+
+```bash
+.venv/bin/python -m market_data_pipeline.pipelines.finra_otc_transparency gold \
+  --root /path/to/invented-otc-root --invented-fixture \
+  --partition 2026-10-19:ATS_WEEKLY_DETAIL:T1 \
+  --partition 2026-10-19:NON_ATS_WEEKLY_DETAIL:T1
+```
+
+Gold also accepts `--as-of`, `--as-of-sequence` and `--max-rows`. It requires
+explicit v1 migration, while legacy `inspect` remains available.
 
 ## Verification commands and proposed local usage
 

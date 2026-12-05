@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "tests/test_otc_gold.py",
+    "tests/test_otc_gold_postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/receipts.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history.py",
+    "tests/test_otc_migration.py",
+    "tests/test_postgres_primary.py",
+    "tests/test_otc_postgres.py",
+    "tests/test_otc_pipeline.py",
+    "tests/test_otc_versions.py",
+    "tests/test_otc_cli.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/legacy.py"
+  ],
+  "findings": [
+    {
+      "id": "CD4-T09-001",
+      "severity": "Blocker",
+      "scope": "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py:85-98; specs/spec013/t09_design.md current/as-of panel compatibility",
+      "message": "The latest-attempt whitelist rejects valid existing fixture states OUT_OF_ORDER and legacy REPLACEMENT_DEFERRED, contradicting the design's acceptance of existing v2 current/as-of panels. history.append_snapshot emits OUT_OF_ORDER, and history_read._latest can select it at a historical cutoff; the existing late-processing regression in tests/test_otc_versions.py already constructs an inspectable as-of panel with that status and no selected publication. Gold raises ValueError instead of returning UNAVAILABLE_FIXTURE. After explicit legacy migration, a cutoff selecting the retained deferred attempt similarly makes Gold fail despite valid prior complete membership. Recognize both existing nonpublished statuses while preserving ordering checks, and add Gold regressions for these historical selections."
+    }
+  ]
+}

@@ -23,7 +23,7 @@
     ".claude/settings.json": "6b238e44c7f937eb6f58480d9186a4a889640937ab2f0fddef471e60b90ef718",
     ".github/workflows/ci.yml": "2c3e953eafd194a1d086caae126986037993b9ae5fe34a9d424b66e20dde7190",
     "AGENTS.md": "35bd58008a92abd0ac8fd789cc4117e293c473300b7eec145f4b2452fac9da57",
-    "MANIFEST.in": "5ead05635bbf8d4a8a964c89292994794a1200612b3d2c68c6167e20d54eb0d0",
+    "MANIFEST.in": "d6297ca04382abccba901436e8b59cd927b3433a7995bd1bf20bd48cefbcc2ec",
     "agents/README.md": "acaa354321965284ee7f69f8de23e8812537cdeab0eea55304fd1a3704570a6b",
     "agents/egm-native-marketplace/.claude-plugin/marketplace.json": "c2b16de29fefea6636382d4284cd42a80c5521b6ccd6a85e15572c080574ea75",
     "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
@@ -47,9 +47,9 @@
       "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
       "standard": "specs/spec021/README.md",
       "fresh_context": true,
-      "native_agent_id": "/root/egm_native_policy_codebase",
-      "report": "specs/spec021/evidence/native_policy_codebase_details_return.json",
-      "report_sha256": "6898f84959cc50641f7e76f3cce99350c83066d389418a094c71b5fc42bd725f",
+      "native_agent_id": "/root/exports_implementation_codebase",
+      "report": "specs/spec022/evidence/implementation_codebase_details_return.json",
+      "report_sha256": "0ca1fcaf67abcf789981303145d3238e2c701ac67c27ba3e7cd211bf9fdc1fcd",
       "resolutions": {}
     },
     {
@@ -57,10 +57,23 @@
       "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
       "standard": "specs/spec021/README.md",
       "fresh_context": true,
-      "native_agent_id": "/root/egm_native_policy_readiness",
-      "report": "specs/spec021/evidence/native_policy_implementation_readiness_return.json",
-      "report_sha256": "22bef4cc5ceb15a9469a3915cec96e758839ef9a4627ee73b401108bb11ee4b3",
-      "resolutions": {}
+      "native_agent_id": "/root/exports_implementation_readiness",
+      "report": "specs/spec022/evidence/implementation_implementation_readiness_return.json",
+      "report_sha256": "607469f663f4bc12727fba647a93102caf107e66908bcb920fc04e362ff13b25",
+      "resolutions": {
+        "EXP-IIR1-001": {
+          "disposition": "fixed",
+          "rationale": "Added disabled/source/destination boundary checks for every producer, remaining entrypoint forwarding and Dagster failure checks; fixed the exposed SEC early return. None changes the policy or OTC inputs read by these reviewers.",
+          "authority": "within_authorized_scope",
+          "evidence": "tests/test_additional_exports_boundaries.py; tests/test_additional_exports_entrypoints.py; tests/test_additional_exports_dagster.py; specs/spec022/evidence/review.json; 90 focused/2512 full passes recorded in specs/spec022/acceptance.md"
+        },
+        "EXP-IIR1-002": {
+          "disposition": "fixed",
+          "rationale": "Threshold additional-export metadata now retains official source_page alongside provider/market, asserted by its fixture. These producer metadata inputs are outside this unchanged policy/T09 scope and receive fresh corrected review.",
+          "authority": "within_authorized_scope",
+          "evidence": "src/market_data_pipeline/pipelines/reg_sho_thresholds/exports.py; tests/test_pipeline_additional_exports.py; specs/spec022/evidence/review.json"
+        }
+      }
     }
   ]
 }

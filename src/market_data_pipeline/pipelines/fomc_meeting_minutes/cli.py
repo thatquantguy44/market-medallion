@@ -42,6 +42,7 @@ from market_data_pipeline.pipelines.fomc_meeting_minutes.operations import (
     run_operation,
     validate_run,
 )
+from market_data_pipeline.shared.exports import failed_exports
 
 
 def _local_review(cfg, args):
@@ -220,6 +221,8 @@ def main(argv=None):
                         "request_performed": False,
                     }
         print(json.dumps(result, sort_keys=True, ensure_ascii=False))
+        if failed_exports(result):
+            return 2
         return (
             2
             if result.get("status")

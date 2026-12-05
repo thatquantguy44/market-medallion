@@ -32,7 +32,12 @@ def _fixture(approved_use):
 
 
 def publish_capture(
-    root: Path | str, capture_id: str, *, approved_use: object, max_bytes: int = DEFAULT_BYTES
+    root: Path | str,
+    capture_id: str,
+    *,
+    approved_use: object,
+    max_bytes: int = DEFAULT_BYTES,
+    exports=None,
 ) -> dict:
     from market_data_pipeline.pipelines.finra_otc_transparency.io.warehouse import (
         persist,
@@ -44,7 +49,10 @@ def publish_capture(
     result = validate_capture(root, capture_id, approved_use=approved_use, max_bytes=max_bytes)
     capture = read_capture(root, capture_id, approved_use=approved_use, max_bytes=max_bytes)
     status, reason, coverage, rows = prepare(capture, result)
-    return persist(root, result, status=status, reason=reason, coverage=coverage, rows=rows)
+    committed = persist(root, result, status=status, reason=reason, coverage=coverage, rows=rows)
+    from market_data_pipeline.pipelines.finra_otc_transparency.exports import after_run
+
+    return after_run(committed, exports, root=root, approved_use=approved_use)
 
 
 def run_fixture(
@@ -60,6 +68,7 @@ def run_fixture(
     body_complete: bool = True,
     max_bytes: int = DEFAULT_BYTES,
     max_rows: int = 10000,
+    exports=None,
 ) -> dict:
     """Import explicitly invented bytes; expected_rows is a synthetic assertion.
 
@@ -98,7 +107,7 @@ def run_fixture(
         max_rows=max_rows,
     )
     return publish_capture(
-        root, receipt["capture_id"], approved_use=approved_use, max_bytes=max_bytes
+        root, receipt["capture_id"], approved_use=approved_use, max_bytes=max_bytes, exports=exports
     )
 
 
@@ -115,6 +124,15 @@ def inspect_panel(
 
     _fixture(approved_use)
     return inspect(
+        root, partitions=partitions, max_rows=max_rows, as_of=as_of, as_of_sequence=as_of_sequence
+    )
+
+
+def gold_panel(root, *, partitions, approved_use, max_rows=10000, as_of=None, as_of_sequence=None):
+    from market_data_pipeline.pipelines.finra_otc_transparency.io.warehouse import gold
+
+    _fixture(approved_use)
+    return gold(
         root, partitions=partitions, max_rows=max_rows, as_of=as_of, as_of_sequence=as_of_sequence
     )
 

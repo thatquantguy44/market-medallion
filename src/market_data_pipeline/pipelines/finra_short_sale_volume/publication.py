@@ -255,7 +255,7 @@ def _recover(root, db, max_rows, max_bytes, clock, fault):
     return head
 
 
-def publish(
+def _publish(
     root,
     manifest,
     *,
@@ -414,3 +414,19 @@ def recover(
                 if head
                 else dict(state="NO_PUBLICATION", recovery_required=False)
             )
+
+
+def publish(root, manifest, *, approved_use, operation, exports=None, **options):
+    """Native publication followed by optional independently admitted delivery."""
+    from market_data_pipeline.pipelines.finra_short_sale_volume.exports import after_run, validate
+
+    validate(exports, manifest, approved_use, operation)
+    result = _publish(root, manifest, approved_use=approved_use, operation=operation, **options)
+    return after_run(
+        result,
+        exports,
+        root=root,
+        manifest=manifest,
+        approved_use=approved_use,
+        operation=operation,
+    )

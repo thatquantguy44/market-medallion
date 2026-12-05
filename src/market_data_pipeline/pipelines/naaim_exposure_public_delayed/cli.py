@@ -9,6 +9,7 @@ from market_data_pipeline.pipelines.naaim_exposure_public_delayed.pipeline impor
 from market_data_pipeline.pipelines.naaim_exposure_public_delayed.research_export import (
     export_research_artifact,
 )
+from market_data_pipeline.shared.exports import failed_exports, load_exports
 from market_data_pipeline.shared.http import load_network_config
 
 
@@ -47,9 +48,15 @@ def main(argv=None) -> int:
         metavar="CONFIG",
         help="offline explicit PG primary migration",
     )
+    parser.add_argument("--exports-config", type=Path)
     arguments = parser.parse_args(argv)
     if arguments.migrate_postgres:
-        if arguments.check or arguments.export_research or arguments.permission_reference:
+        if (
+            arguments.check
+            or arguments.export_research
+            or arguments.permission_reference
+            or arguments.exports_config
+        ):
             parser.error("--migrate-postgres cannot be combined with capture/check/export")
         from market_data_pipeline.shared.postgres import load_settings
 
@@ -61,6 +68,8 @@ def main(argv=None) -> int:
             )
         )
         return 0
+    if arguments.exports_config and (arguments.check or arguments.export_research):
+        parser.error("--exports-config applies only to successful captures")
     if arguments.check and arguments.export_research:
         parser.error("--check and --export-research cannot be combined")
     if arguments.check:
@@ -83,8 +92,16 @@ def main(argv=None) -> int:
     if not arguments.permission_reference:
         parser.error("--permission-reference is required unless --check is used")
     network = load_network_config(arguments.network_config) if arguments.network_config else None
+    exports = (
+        load_exports(arguments.exports_config, pipeline="naaim-exposure-index-public-delayed")
+        if arguments.exports_config
+        else None
+    )
     result = run_live(
-        arguments.root, permission_reference=arguments.permission_reference, network=network
+        arguments.root,
+        permission_reference=arguments.permission_reference,
+        network=network,
+        exports=exports,
     )
     print(json.dumps(result, sort_keys=True))
-    return 0
+    return 2 if failed_exports(result) else 0

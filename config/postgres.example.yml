@@ -28,3 +28,11 @@ operations:
   # Set true only after verifying your permission for recurring acquisition.
   # Dagster's live schedule also remains STOPPED until explicitly enabled.
   scheduled_live_access: false
+
+# Optional additional local copies; disabled until paths and source use are configured.
+exports:
+  enabled: false
+  directories:
+    - ../../exports/research
+    - ../../exports/secondary
+  file_type: parquet  # parquet (default), csv, or jsonl

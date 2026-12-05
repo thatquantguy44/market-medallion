@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "tests/test_otc_pipeline.py",
+    "tests/test_otc_versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py"
+  ],
+  "findings": [
+    {
+      "id": "CD-T09-001",
+      "severity": "Major",
+      "scope": "specs/spec013/t09_design.md — Acceptance and tests items 6–7",
+      "message": "Item 6 requires 'no sockets', while item 7 requires native PostgreSQL through the existing reader. warehouse._connection delegates a bound root to io.postgres.connection, which opens the configured PostgreSQL connection through shared.postgres.connect; that requires a database socket even for read-only inspection. Scope the socket prohibition to provider/outbound-source access and the SQLite path, explicitly permitting the selected PostgreSQL storage connection in isolated parity tests. The literal current acceptance criteria cannot both pass."
+    }
+  ]
+}

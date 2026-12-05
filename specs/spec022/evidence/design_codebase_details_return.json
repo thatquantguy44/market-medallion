@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec022/README.md",
+    "specs/spec022/todo.md",
+    "docs/development/pipeline_layout.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/aaii/io/parquet.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/research_export.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/research_export.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/research_export.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/research_export.py",
+    "specs/spec013/t09_design.md",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/pipeline.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/config.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/warehouse.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/storage.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/operations.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/cli.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/pipeline.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/pipeline.py",
+    "src/market_data_pipeline/pipelines/aaii/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/batch.py"
+  ],
+  "findings": [
+    {
+      "id": "EXP-CD1-001",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 Producer integration, Reg SHO thresholds boundary",
+      "message": "Reg SHO has no native immutable research generation selected automatically by run(). The native run commits membership, coverage and audit through warehouse.promote_partition() and returns status; research_export.export_research_artifact() separately reads the warehouse and creates a destination generation. The proposed 'successful committed publication' boundary and default 'selected native research generation' therefore do not identify an existing automatic run boundary for this producer. Specify export after the SUCCEEDED promotion return, identify the run/capture cutoff, and require membership and coverage to be materialized coherently before deriving episodes. Otherwise an implementation could export only after the manual export command or combine warehouse states while claiming this run's output."
+    },
+    {
+      "id": "EXP-CD1-002",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 Shared API and Producer integration",
+      "message": "The plan names an optional exports.py or an existing publication module but provides no explicit Create/Modify/Delete file map. This leaves the shared helper location, eight pipeline adapters, config loaders, CLI entrypoints and applicable Dagster hooks unresolved. Add one concrete file-action inventory that preserves pipeline ownership and identifies the existing source-owned success hook for each producer. This also makes it reviewable that shared code imports no pipeline internals and that ingestion-only FINRA commands remain outside publication-triggered exports."
+    }
+  ]
+}

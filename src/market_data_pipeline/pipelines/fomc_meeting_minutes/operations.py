@@ -144,7 +144,6 @@ def run_operation(
                 audit.append(run_id, completed, root=cfg.root, kind="result")
 
             batch.publish(before, finalize)
-            return completed
         except Exception as exc:
             code = (
                 str(exc)
@@ -162,6 +161,9 @@ def run_operation(
             except Exception:
                 failed["audit_recovery_required"] = True
             return failed
+        from market_data_pipeline.pipelines.fomc_meeting_minutes.exports import after_run
+
+        return after_run(completed, getattr(cfg, "exports", None), batch=batch, manifest=manifest)
     finally:
         try:
             store.connection.execute("SELECT pg_advisory_unlock(hashtextextended(%s,0))", (lock,))

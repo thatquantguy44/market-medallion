@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec022/README.md",
+    "specs/spec022/todo.md",
+    "docs/development/pipeline_layout.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/aaii/io/parquet.py",
+    "src/market_data_pipeline/pipelines/aaii/pipeline.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/research_export.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/research_export.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/research_export.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/pipeline.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/research_export.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "specs/spec013/t09_design.md",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/config.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/data/chunks.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/data/chunk_catalog.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/data/catalog.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/catalog.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/chunk_catalog.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/chunks.py"
+  ],
+  "findings": [
+    {
+      "id": "EXP-IR2-001",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md: Shared API table-name restriction and resolved Presidential producer contract",
+      "message": "The Presidential contract specifies one table per dataset selectionKey without defining a valid export-name mapping. Every native selectionKey contains hyphens, such as crsp-market-proxy-annual, while shared delivery accepts only [a-z][a-z0-9_]{0,63}. Using the native keys directly therefore rejects every baseline and full-bundle export; choosing replacement names requires an undocumented wire-contract decision. Specify the exact stable mapping, such as replacing hyphens with underscores for these validated native keys, retain the original selectionKey in provenance, and require baseline/full-bundle tests to assert the resulting table names and bindings."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from market_data_pipeline.pipelines.aaii.io.warehouse import Warehouse
 from market_data_pipeline.pipelines.aaii.manifest import load_manifest
 from market_data_pipeline.pipelines.aaii.pipeline import export, run
 from market_data_pipeline.pipelines.aaii.replay import replay
+from market_data_pipeline.shared.exports import failed_exports
 from market_data_pipeline.shared.files import utc_timestamp
 
 
@@ -95,10 +96,17 @@ def main(argv=None) -> int:
                         dsn=dsn,
                         max_attempts=runtime.operations.http_attempts,
                         network=runtime.network,
+                        exports=runtime.exports,
                     )
                 else:
                     result = run(
-                        args.input, args.manifest, root, dsn=dsn, start=args.start, end=args.end
+                        args.input,
+                        args.manifest,
+                        root,
+                        dsn=dsn,
+                        start=args.start,
+                        end=args.end,
+                        exports=runtime.exports,
                     )
             elif args.command == "weekly":
                 from market_data_pipeline.pipelines.aaii.operations import weekly_window
@@ -118,6 +126,7 @@ def main(argv=None) -> int:
                     dsn=dsn,
                     max_attempts=runtime.operations.http_attempts,
                     network=runtime.network,
+                    exports=runtime.exports,
                 )
             elif args.command == "backfill":
                 from market_data_pipeline.pipelines.aaii.backfill import backfill
@@ -130,6 +139,7 @@ def main(argv=None) -> int:
                     end=args.end,
                     quarantine=args.quarantine_invalid,
                     dsn=dsn,
+                    exports=runtime.exports,
                 )
             elif args.command == "replay":
                 result = replay(args.source_root, root, dsn=dsn)
@@ -171,6 +181,8 @@ def main(argv=None) -> int:
                     with Warehouse(root, dsn) as warehouse:
                         result = warehouse.gold(cutoff)
         print(json.dumps(result, indent=2))
+        if failed_exports(result):
+            return 2
         if args.command == "replay" and (result["rejected"] or result.get("partial")):
             return 1
         if args.command == "check" and not result["healthy"]:

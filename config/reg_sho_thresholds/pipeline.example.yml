@@ -48,3 +48,11 @@ partitions:
     manifest: ../../manifests/reg-sho-nyse.yml
     input: ../../data/reg_sho_thresholds/NYSEAMEXth20261103.txt
     source_url: https://www.nyse.com/api/regulatory/threshold-securities/download?selectedDate=2026-11-03&market=NYSE%20American
+
+# Optional additional local copies; disabled until paths and source use are configured.
+exports:
+  enabled: false
+  directories:
+    - ../../exports/research
+    - ../../exports/secondary
+  file_type: parquet  # parquet (default), csv, or jsonl

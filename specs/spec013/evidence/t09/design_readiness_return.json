@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "tests/test_otc_pipeline.py",
+    "tests/test_otc_versions.py"
+  ],
+  "findings": [
+    {
+      "id": "IR-T09-001",
+      "severity": "Major",
+      "scope": "specs/spec013/t09_design.md:24–71,80–89",
+      "message": "The mathematics is actionable, but the new versioned public output contract still requires implementation-time design decisions. Specify the exact top-level, population, participant, attribution and combined-object fields; integer-total encoding; deterministic ordering; and the per-product/per-metric availability and reason enums. In particular, define where ZERO_DENOMINATOR is represented when only one metric denominator is zero, while other metrics remain available. Include complete and missing-counterpart JSON examples so API, CLI and wheel assertions can target one agreed schema."
+    },
+    {
+      "id": "IR-T09-002",
+      "severity": "Major",
+      "scope": "specs/spec013/t09_design.md:38–42,80–82,103–104",
+      "message": "The public pure derive_features(panel) boundary promises malformed/mixed/coverage-tampered rejection without specifying the validation contract. Existing inspect supplies a coherent panel, but direct callers can submit arbitrary dictionaries. Document which fields are required and checked, including row-to-requested-partition and selected-publication membership lineage, scope/schema compatibility, normalized counts versus original tokens, duplicate grain, and recomputed partition row/attribution coverage. State whether seals are reverified or trusted, exact_ratio's accepted argument types, and the exception type. These choices determine which tampered inputs acceptance test 5 must reject."
+    },
+    {
+      "id": "IR-T09-003",
+      "severity": "Nit",
+      "scope": "specs/spec013/t09_design.md:105–108",
+      "message": "Acceptance 6 prohibits sockets without qualification, while acceptance 7 requires native PostgreSQL reads, which use a database socket. Limit the socket prohibition to pure/SQLite offline paths, and explicitly allow the selected PostgreSQL database connection while prohibiting provider calls and network-selection probes on every backend."
+    }
+  ]
+}

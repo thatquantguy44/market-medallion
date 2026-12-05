@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "f323e501973f91aa64856a724c1d93c4ab5734b985c1accd7ab4ab5e9b95755f",
-  "next_task": "ICI-T01",
-  "panel_fingerprint": "2b066c993f77b66ab7ed36e549c8c2346643b9dec17dab55b6791d037555cc66",
-  "review_summary": "Reconciled verified PR34 merge 6ba9b88 and synchronized main; completed root/two-agent review without merge blockers, passed reviewed-head push/PR CI, manually verified nine artifacts, documented the optional CI boundary and preserved OTC-T09/ICI/NAAIM pickup.",
-  "reviewed_at": "2026-12-02T01:54:14.991720+00:00",
-  "reviewed_commit": "6ba9b8815230a9af3fc7218259f598138ff5cf38",
+  "document_fingerprint": "3ff079971d078416d03cf1c64ae46930f83b38470405c7e5b877de0bfa71c83c",
+  "next_task": "OTC-T10",
+  "panel_fingerprint": "5f9fe2425a8fdff2c4b00d40125e86ba7000fc2ab1f2431a4cea63c909c504d3",
+  "review_summary": "Reviewed the unchanged tested OTC-T09 and Spec022 index for user-authorized commit/push; lint, all three bounded review records and Dagster inventory pass. Retained 2512 full/90 export passes with 207 optional skips, source/wheel proof and existing source holds; unrelated prompts excluded.",
+  "reviewed_at": "2026-12-05T01:39:13.702195+00:00",
+  "reviewed_commit": "29ee77f579b5beef5d67559e5ea4389c46ef7220",
   "schema_version": 1,
-  "source_fingerprint": "a9e2a480d3fa832c5f74ac6fd0229998cd4e35bde02a2fa5a192625070059c03",
-  "task_file": "specs/spec020/todo.md"
+  "source_fingerprint": "011d1cb95a32375163a5b40e9dd9fe8f6603e06ab98f915c569641081e7687cb",
+  "task_file": "specs/spec013/todo.md"
 }

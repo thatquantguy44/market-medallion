@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "specs/spec013/t09_design.md"
+  ],
+  "context": [
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "tests/test_otc_gold.py",
+    "tests/test_otc_gold_postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/receipts.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/legacy.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/migration.py",
+    "tests/test_otc_versions.py",
+    "tests/test_otc_migration.py"
+  ],
+  "inputs": {
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "specs/spec013/data_contract.md": "487c054ab1668eb5039e5b17905736d8e2da7e381c6bb83f9c943d9d15e3ef95",
+    "specs/spec013/t09_design.md": "d95299f1547a23025a351ca3dd9b8a1bae93e0d5a724ba0a714e914bac6d5a9d",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py": "c4e505be0425fe34884083e13d1fd756f1d76dca870b624e7a0dcf9b892ce07f",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py": "5a9277b67f8570f088d7b658eb9e941cebe0fea47672fe1bac06772ffa28a5bd",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py": "1734568454c97ed0b265f047f2263e1e57a9fad6c8be648d7920614055787864",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py": "d9f9de90c5a17d8f95edfd2db0db54e0dda6cf92869ee4deb93f9097f858e333",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py": "900a3248de9214fb9209510d8924a32fea1a9b1727733c1b9ed0048341c37238",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py": "2a38bb5b949b377b947ed8067008d34358deaa061b994d084a19895414727ecd",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history.py": "fdb5106cea47eb9d5a3c4513a8095889110a2619664361dfe71aefd1c69d90e5",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py": "91bd396ba3ead0b6fab7fad73472a640796964919a9a7bfe96d63db8036b054b",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/legacy.py": "5555b93aa392a0244b5a7578825bca03213ffa2a69c58226e791eb49eb62a3b0",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/migration.py": "59683f6598db6d9d2631edb52ce4d1329a5a69a30b9c294126137ef5db66da51",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/receipts.py": "68eb92ec80a4596fe00d26a349241717e979d61d438f577dc273252729fdbd5f",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py": "55c39a0cd320de470598e8391dd3a9eb9b05adae9f2da2b73d153f51128a9020",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py": "cd8f7ae0770e77508908ec57febf95853a69f3557f9bbee95e71b3931ddd9c70",
+    "tests/test_otc_gold.py": "5b62e4b03968ce8ec31d46b7c96a06d613ac7b1a0e1ab2f6632a11adcddc8df0",
+    "tests/test_otc_gold_postgres.py": "1421a0e5f603fc6eba5a665e133ae6ed452303addef6fab85c5b03aa43d3aff2",
+    "tests/test_otc_migration.py": "a98bd4039be7dca1e20deeb209c4e3921e8506416770cb54d5eae9f7fb26c31d",
+    "tests/test_otc_versions.py": "bb95b2f2ec01491820d6e3908f0606aaa2ccdad78126b0ea85bc92fa68c3350a"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec013/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/exports_implementation_codebase",
+      "report": "specs/spec022/evidence/implementation_codebase_details_return.json",
+      "report_sha256": "0ca1fcaf67abcf789981303145d3238e2c701ac67c27ba3e7cd211bf9fdc1fcd",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec013/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/exports_implementation_readiness",
+      "report": "specs/spec022/evidence/implementation_implementation_readiness_return.json",
+      "report_sha256": "607469f663f4bc12727fba647a93102caf107e66908bcb920fc04e362ff13b25",
+      "resolutions": {
+        "EXP-IIR1-001": {
+          "disposition": "fixed",
+          "rationale": "Added disabled/source/destination boundary checks for every producer, remaining entrypoint forwarding and Dagster failure checks; fixed the exposed SEC early return. None changes the policy or OTC inputs read by these reviewers.",
+          "authority": "within_authorized_scope",
+          "evidence": "tests/test_additional_exports_boundaries.py; tests/test_additional_exports_entrypoints.py; tests/test_additional_exports_dagster.py; specs/spec022/evidence/review.json; 90 focused/2512 full passes recorded in specs/spec022/acceptance.md"
+        },
+        "EXP-IIR1-002": {
+          "disposition": "fixed",
+          "rationale": "Threshold additional-export metadata now retains official source_page alongside provider/market, asserted by its fixture. These producer metadata inputs are outside this unchanged policy/T09 scope and receive fresh corrected review.",
+          "authority": "within_authorized_scope",
+          "evidence": "src/market_data_pipeline/pipelines/reg_sho_thresholds/exports.py; tests/test_pipeline_additional_exports.py; specs/spec022/evidence/review.json"
+        }
+      }
+    }
+  ]
+}

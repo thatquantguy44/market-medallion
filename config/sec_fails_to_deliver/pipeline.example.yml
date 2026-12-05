@@ -55,3 +55,11 @@ partitions:
     input: ../../data/sec_ftd/cnsfails202609b.zip
     coverage_evidence: null
     source_url: https://www.sec.gov/files/data/other/fails-deliver-data/cnsfails202609b.zip
+
+# Optional additional local copies; disabled until paths and source use are configured.
+exports:
+  enabled: false
+  directories:
+    - ../../exports/research
+    - ../../exports/secondary
+  file_type: parquet  # parquet (default), csv, or jsonl

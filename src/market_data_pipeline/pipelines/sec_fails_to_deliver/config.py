@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from market_data_pipeline.shared.exports import ExportSettings, parse_exports
 from market_data_pipeline.shared.http import NetworkConfig, parse_network
 from market_data_pipeline.shared.yaml import UniqueLoader
 
@@ -152,6 +153,7 @@ class RuntimeConfig:
     storage: StorageConfig
     partitions: Mapping[str, PartitionConfig]
     network: NetworkConfig = field(default_factory=NetworkConfig)
+    exports: ExportSettings = field(default_factory=ExportSettings)
 
 
 def load_config(path: Path) -> RuntimeConfig:
@@ -170,8 +172,13 @@ def load_config(path: Path) -> RuntimeConfig:
         if isinstance(value, dict)
         else NetworkConfig()
     )
+    exports = (
+        parse_exports(value.get("exports", {}), base_dir=path.parent)
+        if isinstance(value, dict)
+        else ExportSettings()
+    )
     if isinstance(value, dict):
-        value = {key: item for key, item in value.items() if key != "network"}
+        value = {key: item for key, item in value.items() if key not in ("network", "exports")}
     value = _object(
         value,
         {
@@ -282,4 +289,5 @@ def load_config(path: Path) -> RuntimeConfig:
         StorageConfig(**storage),
         MappingProxyType(partitions),
         network,
+        exports,
     )
