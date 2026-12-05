@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec022/README.md",
+    "specs/spec022/todo.md",
+    "docs/development/pipeline_layout.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/aaii/io/parquet.py",
+    "src/market_data_pipeline/pipelines/aaii/pipeline.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/research_export.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/pipeline.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/research_export.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/pipeline.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/research_export.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/pipeline.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/research_export.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/config.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/acquisition_config.py",
+    "specs/spec013/t09_design.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/config.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/catalog.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/chunk_catalog.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/io/chunks.py"
+  ],
+  "findings": [
+    {
+      "id": "EXP-CD2-001",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 Shared API table-name constraint and resolved Presidential projection",
+      "message": "The resolved Presidential projection specifies one table per native dataset selectionKey, but it does not resolve those identities to allowed export table names. publication._read_generation validates hyphenated selection keys such as crsp-market-proxy-annual and crsp-market-proxy-inherited-conditions-annual, whereas the shared contract accepts only [a-z][a-z0-9_]{0,63}. Using the native keys as table names would reject every Presidential publication. Specify the exact safe table-name mapping and retain each original selectionKey in source metadata so consumers can recover the binding."
+    }
+  ]
+}

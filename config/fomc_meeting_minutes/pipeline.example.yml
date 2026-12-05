@@ -17,3 +17,11 @@ network:
   mode: auto
   preferred_route: proxy
   fallback: true
+
+# Optional additional local copies; disabled until paths and source use are configured.
+exports:
+  enabled: false
+  directories:
+    - ../../exports/research
+    - ../../exports/secondary
+  file_type: parquet  # parquet (default), csv, or jsonl

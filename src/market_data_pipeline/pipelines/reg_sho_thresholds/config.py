@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 import yaml
 
+from market_data_pipeline.shared.exports import ExportSettings, parse_exports
 from market_data_pipeline.shared.http import NetworkConfig, parse_network
 from market_data_pipeline.shared.yaml import UniqueLoader
 
@@ -126,6 +127,7 @@ class RuntimeConfig:
     partitions: MappingProxyType
     network: NetworkConfig = field(default_factory=NetworkConfig)
     databricks: DatabricksConfig = field(default_factory=DatabricksConfig)
+    exports: ExportSettings = field(default_factory=ExportSettings)
 
 
 def _source_url(value, provider, market, list_date):
@@ -162,7 +164,7 @@ def load_config(path: Path) -> RuntimeConfig:
         value = yaml.load(path.read_text(), Loader=UniqueLoader)
     except (OSError, UnicodeError, yaml.YAMLError) as exc:
         raise ValueError("invalid threshold runtime YAML") from exc
-    if not isinstance(value, dict) or set(value) - {"databricks"} != {
+    if not isinstance(value, dict) or set(value) - {"databricks", "exports"} != {
         "config_version",
         "pipeline",
         "root",
@@ -266,4 +268,5 @@ def load_config(path: Path) -> RuntimeConfig:
         MappingProxyType(partitions),
         parse_network(value["network"], base=path.parent),
         databricks,
+        parse_exports(value.get("exports", {}), base_dir=path.parent),
     )

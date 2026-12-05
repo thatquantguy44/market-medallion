@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "docs/development/elephant_goldfish.md",
+    "specs/spec012/backfill_2026_11_10_12_03.md",
+    "specs/spec012/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/acquisition_config.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "tests/test_ssv_acquisition_config.py",
+    "tests/test_ssv_dagster.py",
+    "tests/test_ssv_pipeline.py",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/replay.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/acquisition.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/source.py"
+  ],
+  "findings": [
+    {
+      "id": "IR-1",
+      "severity": "Major",
+      "scope": "specs/spec012/backfill_2026_11_10_12_03.md \u2014 implementation items 2, 3 and 7; operational health/readback budgets",
+      "message": "The proposed aggregate 2147483648-byte operations budget is incompatible with the retained 1073741824-byte snapshot ceiling. operations_snapshot._publications passes max_total_bytes directly to publication._verify, which passes it to catalog.rows and parquet.read_table; both invoke data.snapshot.limits. Consequently the explicitly prescribed health/readback invocation will reject any store containing a publication, regardless of actual publication size. Specify a separate per-generation verification budget capped at 1073741824 bytes while preserving the independent 2147483648-byte aggregate inventory/state budget. Add an offline fixture that publishes a small generation and then successfully reads the actual operations snapshot using the prescribed aggregate budget; validation-only boundary tests would not expose this integration failure."
+    }
+  ]
+}

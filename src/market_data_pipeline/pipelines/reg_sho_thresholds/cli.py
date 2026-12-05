@@ -9,6 +9,7 @@ from pathlib import Path
 
 from market_data_pipeline.pipelines.reg_sho_thresholds.config import load_config
 from market_data_pipeline.pipelines.reg_sho_thresholds.pipeline import acquire_and_run, gold, run
+from market_data_pipeline.shared.exports import failed_exports
 
 
 def _date(value):
@@ -137,6 +138,8 @@ def main(argv=None):
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 1
     print(json.dumps(result, sort_keys=True, default=_json))
+    if failed_exports(result):
+        return 2
     if arguments.command in ("run", "acquire-run"):
         return 0 if result["status"] == "SUCCEEDED" else 1
     return 0

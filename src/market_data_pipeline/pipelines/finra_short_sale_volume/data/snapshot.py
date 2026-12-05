@@ -20,7 +20,7 @@ DEFAULT_BYTES = 128 * 1024 * 1024
 def limits(max_rows, max_bytes):
     if (
         type(max_rows) is not int
-        or not 1 <= max_rows <= 1000000
+        or not 1 <= max_rows <= 2000000
         or type(max_bytes) is not int
         or not 1 <= max_bytes <= 1024**3
     ):

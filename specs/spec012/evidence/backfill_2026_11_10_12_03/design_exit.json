@@ -1,0 +1,34 @@
+{
+  "kind": "design_phase_exit",
+  "status": "completed",
+  "source_context_commit": "a352fca081f24971d3d63a431b67f51bce687dff",
+  "reviewed_before_source_changes": true,
+  "target_sha256": "71c0331d0ff2ebdc369c1ed3abca56b5371a646db3e960201fc4276719d68a34",
+  "source_context_sha256": {
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/acquisition_config.py": "08385a34c260426d854f4a06aa1d823863e5cb1c4a6986788a3b41ea884b57ec",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py": "f9c41812dbccf96b272cf2fae88e2196cb487ec2256a886e2d12bc9ad34bbc60",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py": "19ab6152102d2fabd930f028e29b8665f699380571c2ce2aaca343f3887cd237",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py": "2524151f4a63033d513639269b762d5f850e412b01a3f7bcb8f554f8ff83231f",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py": "96d24e2e2cfdbf650982a34cbff88cdaf0d77c2bf25903fd89c74f0d454fa8d6",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/snapshot.py": "99396fa555de6d4782c5e041f51a0aea0ce17cd5f7fb0ef34d0c6451fc85268b",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py": "a1da8957622d03c3de715301326a4360d3e911ef710305de4e86d5494cb92048",
+    "tests/test_ssv_acquisition_config.py": "8b78def139e7a75e8cb270b25a7994f4dc9b53f66cf31d7958e054a476296435",
+    "tests/test_ssv_dagster.py": "5647e3d47f176573e2dfc0a3c688d1e90fa73b22b1b4a387d3f7c1b749b5b998",
+    "tests/test_ssv_pipeline.py": "9fe32b6bb628ae23bd5a12b53430d30e268a18436c97dbdfad29e075476f8c43"
+  },
+  "reviewers": [
+    {
+      "native_agent_id": "/root/ssv_backfill_design_fixed_codebase",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/design_fixed_codebase_details_return.json"
+    },
+    {
+      "native_agent_id": "/root/ssv_backfill_design_fixed_readiness",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/design_fixed_implementation_readiness_return.json"
+    }
+  ],
+  "original_findings": [
+    "CBD-1",
+    "IR-1"
+  ],
+  "resolution": "Amended explicit aggregate/per-generation clamp and published-store test; two fresh reviewers read amended design and returned no findings. Exit design review for user-authorized implementation. Final record will bind implemented bytes."
+}

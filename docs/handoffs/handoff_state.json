@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "f323e501973f91aa64856a724c1d93c4ab5734b985c1accd7ab4ab5e9b95755f",
-  "next_task": "ICI-T01",
-  "panel_fingerprint": "2b066c993f77b66ab7ed36e549c8c2346643b9dec17dab55b6791d037555cc66",
-  "review_summary": "Reconciled verified PR34 merge 6ba9b88 and synchronized main; completed root/two-agent review without merge blockers, passed reviewed-head push/PR CI, manually verified nine artifacts, documented the optional CI boundary and preserved OTC-T09/ICI/NAAIM pickup.",
-  "reviewed_at": "2026-12-02T01:54:14.991720+00:00",
-  "reviewed_commit": "6ba9b8815230a9af3fc7218259f598138ff5cf38",
+  "document_fingerprint": "a864e4be2cda4ed75bfc498c07fe67e4f3a94dff18541f15341cea6690e37778",
+  "next_task": "OTC-T10",
+  "panel_fingerprint": "ac00c56d29cf5e30b79386cd87160791369fb9d3f84fa273c06996e3a7f27e38",
+  "review_summary": "Verified branch 78732fb on origin and created PR35 against main for all unmerged OTC/export/FINRA work. Recorded passed push/PR handoff checks, in-progress Python checks, source/backfill evidence and unchanged next task/operating holds.",
+  "reviewed_at": "2026-12-05T16:11:31.812605+00:00",
+  "reviewed_commit": "78732fbc71aac37f2cdc42976267e742c474f3c0",
   "schema_version": 1,
-  "source_fingerprint": "a9e2a480d3fa832c5f74ac6fd0229998cd4e35bde02a2fa5a192625070059c03",
-  "task_file": "specs/spec020/todo.md"
+  "source_fingerprint": "9e61de9dcc9590450d91202a033bbc65b5033708bd0e717f0a255ac3679aa170",
+  "task_file": "specs/spec013/todo.md"
 }

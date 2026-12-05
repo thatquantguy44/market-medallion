@@ -183,7 +183,7 @@ def run(config_path: Path, partition: str, *, clock=None, acquired=None):
             "error_code": error_code,
         }
         inserted = warehouse.promote_partition(members, coverage, audit)
-        return {
+        result = {
             "pipeline": "reg-sho-thresholds",
             "provider": selected.provider,
             "market": selected.market,
@@ -198,6 +198,9 @@ def run(config_path: Path, partition: str, *, clock=None, acquired=None):
             "error_code": error_code,
             "transport": receipt["transport"],
         }
+        from market_data_pipeline.pipelines.reg_sho_thresholds.exports import after_run
+
+        return after_run(result, config, warehouse=warehouse, captured_at=captured_at)
 
 
 def acquire_and_run(config_path: Path, partition: str, *, transport=None, clock=None):

@@ -16,3 +16,10 @@ Migration is explicit, locked, transactional and retryable. Backup/restore build
 a verified separate SQLite recovery artifact from admitted captures; it never
 copies stale recovery data as current primary state. The command activates no
 provider access, job or schedule. See the [native contract](../../specs/spec016/postgres_primary_contract.md).
+
+## Additional directory exports
+
+Optional automatic copies are independently configured for this pipeline. See
+[the common setup guide](../../docs/development/additional_exports.md) and
+[disabled example](exports.example.yml). Parquet is the default; CSV and JSONL
+are available. Existing native publications and activation/use gates still apply.

@@ -255,7 +255,7 @@ def run(config_path: Path, partition: str, *, clock=None, acquired=None) -> dict
                 ),
             )
         publication = publish_new(config.root, warehouse)
-        return {
+        result = {
             "pipeline": "sec-fails-to-deliver",
             "run_id": run_id,
             "capture_sequence": sequence,
@@ -270,6 +270,9 @@ def run(config_path: Path, partition: str, *, clock=None, acquired=None) -> dict
             "snapshot_id": publication["snapshot_id"],
             "transport": receipt["transport"] if receipt is not None else None,
         }
+        from market_data_pipeline.pipelines.sec_fails_to_deliver.exports import after_run
+
+        return after_run(result, config)
 
 
 def acquire_and_run(config_path: Path, partition: str, *, transport=None, clock=None) -> dict:

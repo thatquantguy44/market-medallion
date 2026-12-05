@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 MAX_INPUT_BYTES = 20 * 1024 * 1024
 
 
-def promote_capture(root, envelope, payload, manifest, bronze_path, dsn=None):
+def promote_capture(root, envelope, payload, manifest, bronze_path, dsn=None, exports=None):
     run_id = envelope["run_id"]
     with Warehouse(root, dsn) as warehouse:
         warehouse.record_run(envelope, str(bronze_path))
@@ -121,7 +121,9 @@ def promote_capture(root, envelope, payload, manifest, bronze_path, dsn=None):
         len(rows),
         inserted,
     )
-    return result
+    from market_data_pipeline.pipelines.aaii.exports import after_run
+
+    return after_run(result, exports, root=root)
 
 
 def run(
@@ -133,6 +135,7 @@ def run(
     captured_at: datetime | None = None,
     start: str | None = None,
     end: str | None = None,
+    exports=None,
 ) -> dict:
     manifest = load_manifest(manifest_path)
     if manifest.format == "xls":
@@ -153,7 +156,7 @@ def run(
             captured_at or datetime.now(UTC),
             date_selection={"start": start, "end": end} if start else None,
         )
-        return promote_capture(root, envelope, payload, manifest, directory, dsn)
+        return promote_capture(root, envelope, payload, manifest, directory, dsn, exports=exports)
 
 
 def export(root: Path, *, dsn: str | None = None) -> str:

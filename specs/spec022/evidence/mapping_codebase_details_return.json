@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec022/README.md",
+    "docs/development/pipeline_layout.md",
+    "specs/spec022/todo.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py"
+  ],
+  "findings": [
+    {
+      "id": "EXP-CD3-001",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 Shared API and wire contract; Resolved producer contracts and file actions",
+      "message": "The wire contract defines producer table names and exact file descriptor fields, but does not define the mapping from table name to data-file path. Descriptors contain no separate table identity, so independently conforming implementations could choose filenames that make research/silver, membership/coverage, or presidential selection bindings impossible to identify consistently. Specify a deterministic mapping such as <table_name>.<file_type>, including the jsonl extension, and require descriptor paths to follow it. This is a static contract finding; no runtime verification was performed."
+    }
+  ]
+}

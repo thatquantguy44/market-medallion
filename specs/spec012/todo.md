@@ -1,15 +1,24 @@
 # Tasks — FINRA daily short-sale volume
 
-SSV-T01 is **complete for the selected Public API route**, with source-review,
-user-attested terms, pure admission tests and bounded authentication/metadata
-evidence. SSV-T02 is **complete for the selected three-TRF API profile**;
-SSV-T03–T12 are **implemented**; SSV-T13–SSV-T16 are **not started**. Prefix paths below with
-`src/market_data_pipeline/pipelines/finra_short_sale_volume/` unless a repository
-path is shown. Each task is S/M (at most five likely files); split if it grows.
-Tests below are future targets except the implemented SSV-T01–T12 suites.
-[README.md](README.md) defines their acceptance IDs.
-The [next-agent handoff](README.md#next-agent-handoff) records the exact T13 pickup
-scope, implementation checkpoint and verification commands.
+SSV-T01–T16 are implemented and the original one-day delivery is locally
+accepted. SSV-T17/T18 are also complete on `manual_jobs_2026_12_04`; the selected November 10–December 3
+backfill is [independently accepted](backfill_acceptance.md). Current engineering
+priority returns to Spec013 OTC-T10.
+See [backfill design](backfill_2026_11_10_12_03.md); dated task evidence below is
+historical. Original tests/files refer to that delivery, not current runtime health.
+
+## SSV-T17 — Prepare bounded historical capacity
+
+- [x] Review and implement finite warehouse/publication/health capacity and
+  strict per-acquisition publication budgets; prove boundary failures offline.
+- [x] Verify focused/full tests, canonical job docs and fresh EGM reviews.
+
+## SSV-T18 — Backfill November 10–December 3 across three TRFs
+
+- [x] Verify/restore-test scoped backup and serially acquire 17 dates with
+  source-owned bounded sessions; preserve all raw captures and original clocks.
+- [x] Verify 18 dates / 54 complete heads, unchanged November 9 and final typed
+  publication; record exact live evidence and update current handoff.
 
 ## SSV-T01 — Resolve rights and approved acquisition route
 

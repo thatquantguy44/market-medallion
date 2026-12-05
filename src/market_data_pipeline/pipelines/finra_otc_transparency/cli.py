@@ -14,6 +14,7 @@ from market_data_pipeline.pipelines.finra_otc_transparency.catalog import (
 from market_data_pipeline.pipelines.finra_otc_transparency.io.bronze import _read
 from market_data_pipeline.pipelines.finra_otc_transparency.io.receipts import DEFAULT_BYTES, limits
 from market_data_pipeline.pipelines.finra_otc_transparency.manifest import load_manifest
+from market_data_pipeline.shared.exports import failed_exports, load_exports
 
 
 def fixture_use():
@@ -46,6 +47,7 @@ def main(argv=None):
         "run",
         "ingest-capture",
         "inspect",
+        "gold",
         "history",
         "migrate-warehouse",
         "migrate-postgres",
@@ -58,6 +60,8 @@ def main(argv=None):
             required=True,
             help="Acknowledge invented data only; this cannot admit real observations",
         )
+        if name in ("run", "ingest-capture"):
+            command.add_argument("--exports-config", type=Path)
         if name == "run":
             command.add_argument("--manifest", type=Path, required=True)
             command.add_argument("--input", type=Path, required=True)
@@ -97,6 +101,11 @@ def main(argv=None):
             command.add_argument("--as-of-sequence", type=int)
     args = parser.parse_args(argv)
     try:
+        exports = (
+            load_exports(args.exports_config, pipeline="finra-otc-transparency")
+            if getattr(args, "exports_config", None)
+            else None
+        )
         if args.command == "validate":
             manifest = load_manifest(args.manifest)
             value = {
@@ -136,10 +145,15 @@ def main(argv=None):
                 capture_id=args.capture_id,
                 max_bytes=args.max_bytes,
                 max_rows=args.max_rows,
+                exports=exports,
             )
         elif args.command == "ingest-capture":
             value = pipeline.publish_capture(
-                args.root, args.capture_id, approved_use=fixture_use(), max_bytes=args.max_bytes
+                args.root,
+                args.capture_id,
+                approved_use=fixture_use(),
+                max_bytes=args.max_bytes,
+                exports=exports,
             )
         elif args.command == "migrate-warehouse":
             value = pipeline.migrate_warehouse(
@@ -166,7 +180,8 @@ def main(argv=None):
                 )
                 value["status"] = "HISTORY"
             else:
-                value = pipeline.inspect_panel(
+                read = pipeline.gold_panel if args.command == "gold" else pipeline.inspect_panel
+                value = read(
                     args.root,
                     partitions=selected,
                     approved_use=fixture_use(),
@@ -180,6 +195,8 @@ def main(argv=None):
         )
         return 1
     print(json.dumps(value, ensure_ascii=False, sort_keys=True))
+    if failed_exports(value):
+        return 2
     return (
         0
         if value["status"]

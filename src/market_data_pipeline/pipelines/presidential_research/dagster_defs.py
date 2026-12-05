@@ -6,6 +6,7 @@ from pathlib import Path
 
 import dagster as dg
 
+from market_data_pipeline.shared.exports import failed_exports, load_exports
 from market_data_pipeline.shared.http import load_network_config
 
 from .config import load_config
@@ -22,6 +23,7 @@ class PresidentialRebuildConfig(dg.Config):
     fedfunds_capture_id: str
     review_id: str
     profile_id: str
+    exports_config_path: str | None = None
 
 
 class PresidentialFetchConfig(dg.Config):
@@ -30,27 +32,45 @@ class PresidentialFetchConfig(dg.Config):
     source_ids: list[str]
     review_id: str
     profile_id: str
+    exports_config_path: str | None = None
     network_config: str | None = None
+
+
+def _published(result):
+    if failed_exports(result):
+        raise dg.Failure(
+            "Presidential additional exports failed; reviewed native generation remains committed",
+            allow_retries=False,
+            metadata={"phase": "additional_exports"},
+        )
+    return result
 
 
 @dg.op
 def presidential_offline_rebuild(config: PresidentialRebuildConfig):
     """Rebuild solely from selected captures and reviewed controls; no network."""
-    return publish_full_bundle(
-        Path(config.workspace),
-        {
-            "FF_MKT_001": config.ff_capture_id,
-            "SHILLER_001": config.shiller_capture_id,
-            "FEDFUNDS_001": config.fedfunds_capture_id,
-        },
-        config.review_id,
-        profile_id=config.profile_id,
-        created_at=datetime.now(UTC),
+    return _published(
+        publish_full_bundle(
+            Path(config.workspace),
+            {
+                "FF_MKT_001": config.ff_capture_id,
+                "SHILLER_001": config.shiller_capture_id,
+                "FEDFUNDS_001": config.fedfunds_capture_id,
+            },
+            config.review_id,
+            profile_id=config.profile_id,
+            created_at=datetime.now(UTC),
+            exports=load_exports(config.exports_config_path, pipeline="presidential-research")
+            if config.exports_config_path
+            else None,
+        )
     )
 
 
 @dg.op
 def presidential_live_fetch(config: PresidentialFetchConfig):
+    if config.exports_config_path:
+        load_exports(config.exports_config_path, pipeline="presidential-research")
     required = {"FF_MKT_001", "FEDFUNDS_001", "SHILLER_001"}
     if set(config.source_ids) != required or len(config.source_ids) != len(required):
         raise dg.Failure("Select exactly the three required market sources.", allow_retries=False)
@@ -73,11 +93,17 @@ def presidential_live_fetch(config: PresidentialFetchConfig):
         "workspace": config.workspace,
         "review_id": config.review_id,
         "profile_id": config.profile_id,
+        "exports_config_path": config.exports_config_path,
     }
 
 
 @dg.op
 def presidential_live_publish(selection: dict):
+    exports = (
+        load_exports(selection["exports_config_path"], pipeline="presidential-research")
+        if selection.get("exports_config_path")
+        else None
+    )
     sources = selection["fetch"]["sources"]
     required = {"FF_MKT_001", "FEDFUNDS_001", "SHILLER_001"}
     if (
@@ -96,12 +122,15 @@ def presidential_live_publish(selection: dict):
             raise dg.Failure(
                 "Source normalization failed; publication was not advanced.", allow_retries=False
             )
-    return publish_full_bundle(
-        Path(selection["workspace"]),
-        captures,
-        selection["review_id"],
-        profile_id=selection["profile_id"],
-        created_at=datetime.now(UTC),
+    return _published(
+        publish_full_bundle(
+            Path(selection["workspace"]),
+            captures,
+            selection["review_id"],
+            profile_id=selection["profile_id"],
+            created_at=datetime.now(UTC),
+            exports=exports,
+        )
     )
 
 

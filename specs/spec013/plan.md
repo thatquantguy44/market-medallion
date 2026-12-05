@@ -30,7 +30,7 @@ rights + route evidence -> product/tier/schema inventory -> invented detail pars
 | --- | --- | --- |
 | A: admitted shape | OTC-T01–OTC-T03 | Implemented: [route/use review](source_review.md), six-profile catalog and one invented ATS/T1 parser; [Checkpoint A](checkpoint_a.md). Live conformance pending. |
 | B: local panel | OTC-T04–OTC-T06 | Implemented: identity, [immutable Bronze](t05_bronze_acceptance.md), and [six-profile transactional local panel/CLI](t06_local_panel_acceptance.md). |
-| C: historical truth | OTC-T07–OTC-T09 | T07 fixture revisions/removals and capture-cutoff membership implemented; T08 clock refinement and T09 features remain pending. |
+| C: historical truth | OTC-T07–OTC-T09 | Implemented offline: T07 revisions/removals, T08 clocks and T09 exact scoped current/as-of Gold with coverage withholding and zero-denominator nulls. [T09 design](t09_design.md) and [acceptance](t09_acceptance.md). |
 | D: reproduction | OTC-T10–OTC-T11 | Committed typed snapshot and equivalent archived replay. |
 | E: bounded refresh | OTC-T12–OTC-T13 | Finite correction refresh and release-aware coverage health. |
 | F: handoff | OTC-T14–OTC-T16 | Admitted research artifact, stopped job, runbook and AC evidence. |

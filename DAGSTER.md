@@ -58,6 +58,32 @@ status is separate from these job definitions and stored activation states. A FI
 explicitly bound to PostgreSQL requires its configured password environment
 variable in the worker and fails closed rather than using retained SQLite/JSON files.
 
+## Optional additional directory exports
+
+Each pipeline can opt into automatic copies after a successful native run or
+research publication. [Setup and format contract](docs/development/additional_exports.md)
+cover independent `exports.enabled`, multiple directories and `file_type`
+(default parquet; csv/jsonl also supported). AAII, SEC, Reg SHO, FINRA short
+volume and FOMC use the `exports` block in their existing runtime YAML. NAAIM and
+both Presidential jobs accept optional `exports_config_path` pointing to that
+pipeline's exports-only YAML. OTC exposes its fixture CLI option and has no job.
+FINRA acquisition-only commands remain ingestion-only; the job exports after
+its verified publication. Its acquisition YAML also accepts independent
+`publication_max_rows` (default250000; ceiling2000000) and
+`publication_max_bytes` (default134217728; ceiling1073741824), forwarded to the
+end-date publication and both downstream export selections. Independent
+`exports` delivery bounds remain enforced. HTTP acquisition limits are separate; growing-history
+reads/recovery require matching explicit budgets. No stopped schedule or
+live/access gate is changed.
+
+Each destination has an independent atomic current pointer and immutable export
+generations. A failed copy is reported as the additional_exports phase, with
+Dagster retries disabled for that failure; native committed data and audit remain
+successful. Inspect the returned export report before retrying delivery. Missing
+or disabled settings preserve the current job behavior. Examples stay disabled;
+NAAIM remains paused and ICI remains permission-gated. No private runtime config
+or instance activation state was changed to implement this option.
+
 ## Schedules
 
 These are **code defaults**, checked against the definitions. Cron uses the

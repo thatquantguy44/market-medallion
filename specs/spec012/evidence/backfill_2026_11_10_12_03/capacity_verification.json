@@ -1,0 +1,23 @@
+{
+  "status": "CAPACITY_VERIFIED",
+  "full_offline": {
+    "passed": 2529,
+    "skipped": 207
+  },
+  "focused_finra_and_dagster_docs": {
+    "passed": 823,
+    "skipped": 24
+  },
+  "new_capacity_tests": 17,
+  "lint": "PASS",
+  "format": "PASS",
+  "dagster_inventory": {
+    "jobs": 8,
+    "schedules": 8,
+    "sensors": 12
+  },
+  "native_restore": "VERIFIED",
+  "baseline_health": "READ_VERIFIED_UNKNOWN_API_TIMING",
+  "live_backfill": "NOT_RUN",
+  "review_scope": "Unchanged source/export bytes bound in review.json; changed runbook bound separately in documentation_review.json. Actual findings retained and fixed; no full-loop convergence."
+}

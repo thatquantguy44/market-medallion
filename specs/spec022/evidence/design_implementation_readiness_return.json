@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec022/README.md",
+    "specs/spec022/todo.md",
+    "docs/development/pipeline_layout.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/aaii/io/parquet.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/research_export.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/research_export.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/research_export.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/research_export.py",
+    "specs/spec013/t09_design.md",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py"
+  ],
+  "findings": [
+    {
+      "id": "EXP-IR1-001",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 Producer integration; specs/spec022/todo.md \u2014 EXP-T02",
+      "message": "The producer inventory identifies conceptual content but leaves record granularity, table names and Arrow projection schemas undecided for JSON-native producers. For example, presidential publications contain datasets with nested windows, manifests and required evidence artifacts, while OTC contains populations with adjacent participants and coverage. The implementer must choose whether these become whole-document records, window records or multiple related tables, and which nested fields become canonical JSON text. Add a per-producer table/schema mapping, including provenance placement, empty-table schemas and the treatment of presidential artifact inventory. Specify adapter signatures and owning files so offline integration tests can assert one concrete exported contract."
+    },
+    {
+      "id": "EXP-IR1-002",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 EXP-REQ06 and automatic boundaries; src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py \u2014 run_operation",
+      "message": "The plan does not specify where additional delivery and CLI/Dagster failure enforcement sit relative to native exception handlers. FOMC currently encloses publication and its return in a catch that appends a failed/partial native result for any exception; inserting export enforcement there would rewrite a completed operation after publication. Define the call boundary explicitly: capture the committed native result and selected references, exit the native failure-catching phase, perform additional delivery, then let CLI/Dagster report export failure without another primary audit append. Add an offline fault test asserting the completed audit and pointers remain unchanged when delivery fails."
+    },
+    {
+      "id": "EXP-IR1-003",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 EXP-REQ04 and Shared API and wire contract",
+      "message": "CSV/JSONL require schema sidecars and lossless documented projections, but their filenames, schema structure and exact relationship to manifest files/arrow_schema are unspecified. The encoding object also has no concrete keys, and max_bytes does not state whether it includes data, sidecars, manifest or source metadata. These choices affect interoperability and whether large metadata can bypass the finite export budget. Define the sidecar and encoding wire contracts, CSV header/quoting/newline rules, JSONL numeric representation, and exact aggregate byte accounting; acceptance tests should reconstruct typed values using only the delivered files."
+    },
+    {
+      "id": "EXP-IR1-004",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 EXP-REQ02/04 and Producer integration",
+      "message": "The plan requires a coherent generation but does not consistently bind automatic export reads to the generation committed by the triggering run. Reading a mutable current pointer after releasing the producer lock can select a later concurrent run instead. FINRA short-sale volume explicitly mentions expected generation, but the other producers lack an equivalent identity/lock policy; Reg SHO's existing manual exporter also independently reads membership and coverage. Specify for each producer the returned publication identity or transaction/lock held during materialization, and reject a changed selection rather than exporting another run as this run's result. Add a concurrent-pointer-change or injected-selection-change test."
+    }
+  ]
+}

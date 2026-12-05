@@ -19,6 +19,7 @@ from market_data_pipeline.pipelines.finra_short_sale_volume.acquisition_config i
     load_config as load_acquisition_config,
 )
 from market_data_pipeline.pipelines.finra_short_sale_volume.config import load_config
+from market_data_pipeline.shared.exports import failed_exports
 
 
 def _read(path, limit):
@@ -224,6 +225,7 @@ def main(argv=None):
                     lookback_days=args.lookback_days,
                     max_symbols=args.max_symbols,
                     generation_id=args.generation_id,
+                    exports=config.exports,
                 )
             elif args.command == "published":
                 result = publication.read(
@@ -287,6 +289,8 @@ def main(argv=None):
         else:
             result = pipeline.audit(config.root, config.manifest, **shared, limit=args.limit)
         print(json.dumps(result, sort_keys=True, allow_nan=False))
+        if failed_exports(result):
+            return 2
         return (
             2
             if isinstance(result, dict)

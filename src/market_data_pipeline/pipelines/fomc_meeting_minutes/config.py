@@ -1,11 +1,12 @@
 """FOMC-owned runtime configuration; loading reads no secrets and opens no service."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
+from market_data_pipeline.shared.exports import ExportSettings, parse_exports
 from market_data_pipeline.shared.http import NetworkConfig, parse_network
 from market_data_pipeline.shared.yaml import UniqueLoader
 
@@ -30,6 +31,7 @@ class Config:
     postgres: PostgresConfig
     network: NetworkConfig
     start_year: int = 1990
+    exports: ExportSettings = field(default_factory=ExportSettings)
 
 
 def _text(value: object) -> str:
@@ -66,7 +68,7 @@ def config_from_dict(value: object, *, base_dir: Path) -> Config:
     if (
         not isinstance(value, dict)
         or not required.issubset(value)
-        or set(value) - required - {"start_year"}
+        or set(value) - required - {"start_year", "exports"}
     ):
         raise ValueError(
             "FOMC config requires root, manifest, warehouse, postgres, network "
@@ -82,6 +84,7 @@ def config_from_dict(value: object, *, base_dir: Path) -> Config:
         settings,
         parse_network(value["network"], base=base_dir),
         start_year,
+        parse_exports(value.get("exports", {}), base_dir=base_dir),
     )
 
 

@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec022/README.md",
+    "docs/development/pipeline_layout.md",
+    "specs/spec022/todo.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py"
+  ],
+  "findings": [
+    {
+      "id": "EXP-IR3-001",
+      "severity": "Major",
+      "scope": "specs/spec022/README.md \u2014 Shared API and wire contract; Resolved producer contracts and file actions",
+      "message": "Producer table names are specified, but their mapping to exported filenames is not. Each manifest file descriptor contains only path, rows, bytes, sha256 and arrow_schema, so no explicit table identifier compensates for an unspecified filename. The implementer must choose filenames, file multiplicity and ordering, and consumers cannot reliably associate a file with its producer table. Define one file per table at a generation-relative path such as <table_name>.<file_type>, state that the filename stem identifies the tables mapping key, specify deterministic descriptor ordering, and include this mapping in the format/readback assertions. This is a contract finding; no runtime verification was performed."
+    }
+  ]
+}

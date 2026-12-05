@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "tests/test_otc_gold.py",
+    "tests/test_otc_gold_postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/receipts.py"
+  ],
+  "findings": [
+    {
+      "id": "CD3-T09-001",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py:_validate; specs/spec013/t09_design.md#exact-wire-schema-and-validation-boundary",
+      "message": "The public pure transform does not validate latest_attempt composition sufficiently to support the documented malformed-panel rejection boundary. It checks only relative sequence/time for published partitions and derives degradation solely from capture-ID inequality. Starting with a valid complete panel, changing latest_attempt.status to FAILED while leaving its capture_id equal to the publication is accepted: Gold retains COMPLETE_FIXTURE and emits FAILED in combined coverage for that same selected publication. A latest attempt from another partition or a noncanonical later clock is also accepted. This is a consistency-validation gap, distinct from authenticating dictionaries or verifying historical chains. Validate latest-attempt scope, canonical clock/integer sequence and consistency with the selected publication, or explicitly narrow the documented pure-transform guarantee."
+    }
+  ]
+}

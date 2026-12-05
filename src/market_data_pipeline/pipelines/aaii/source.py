@@ -46,6 +46,7 @@ def run_live(
     sleeper=None,
     max_attempts=1,
     network: NetworkConfig | None = None,
+    exports=None,
 ):
     clock, sleeper = clock or utc_now, sleeper or time.sleep
     network = network or NetworkConfig()
@@ -131,7 +132,9 @@ def run_live(
             )
             if status in {429, 500, 502, 503, 504}:
                 try:
-                    promote_capture(root, envelope, payload, manifest, directory, dsn)
+                    promote_capture(
+                        root, envelope, payload, manifest, directory, dsn, exports=exports
+                    )
                 except ValueError:
                     pass
                 delay = _retry_delay(headers, attempt, clock())
@@ -139,5 +142,7 @@ def run_live(
                     sleeper(delay)
                     continue
                 raise ValueError(f"AAII download returned HTTP {status}; retry limit reached")
-            return promote_capture(root, envelope, payload, manifest, directory, dsn)
+            return promote_capture(
+                root, envelope, payload, manifest, directory, dsn, exports=exports
+            )
     raise ValueError("AAII retry limit reached")

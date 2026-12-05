@@ -1,12 +1,12 @@
 # Tasks — FINRA OTC transparency
 
-**OTC-T01–T08 and fixture Checkpoints A/B are implemented offline.** T08 clock
-validation and focused fixture checks passed the full CI regression on
-`feat/otc-reporting-availability-clocks`. T09–T16 remain not started.
+**OTC-T01–T09 and fixture Checkpoints A/B/C are implemented offline.** T08 passed
+full CI; T09 exact Gold has local verification on its separate branch.
+T10–T16 remain not started.
 See [Checkpoint A](checkpoint_a.md) and [source review](source_review.md). Code paths are relative to
 `src/market_data_pipeline/pipelines/finra_otc_transparency/`. Each is S/M and
 limited to five likely files; split growing tasks before implementation. Commands
-under T01–T07 identify actual tests; T08+ commands remain future targets.
+under T01–T09 identify actual tests; T10+ commands remain future targets.
 
 ## OTC-T01 — Resolve source route and reuse contract
 
@@ -101,16 +101,21 @@ and Dagster documentation checks, the full `pytest -q` suite (**2,381 passed,
 ## OTC-T09 — Calculate complete-population venue features
 
 **Depends:** OTC-T08; **traces:** OTC-REQ09 / OTC-AC09.
-- [ ] Compute exact share/trade-based features with zero-denominator nulls.
-- [ ] Publish matching population and attribution coverage alongside every ratio.
-- [ ] Withhold combined features when required products/tiers are incomplete.
-**Verify:** independent expected arithmetic plus mixed-scope and partial-population tests.
-**Files:** `data/gold.py`, `tests/test_otc_gold.py`, `io/warehouse.py`.
+- [x] Compute exact share/trade-based features with zero-denominator nulls.
+- [x] Publish matching population and attribution coverage alongside every ratio.
+- [x] Withhold combined features when required products/tiers are incomplete.
+**Verify:** `tests/test_otc_gold.py` covers exact independent arithmetic, all six
+profiles, scoped coverage, revisions/removals, equal-clock cutoffs, admission,
+legacy readback, CLI and bounds; `tests/test_otc_gold_postgres.py` adds optional
+disposable native parity. [Design](t09_design.md), [acceptance](t09_acceptance.md)
+and [bounded EGM record](evidence/t09/review.json) record the implementation.
+**Files:** `data/gold.py`, `io/warehouse.py`, `pipeline.py`, `cli.py`,
+`tests/test_otc_gold.py`, `tests/test_otc_gold_postgres.py`.
 
 ### Checkpoint C — Honest historical research values
 
-- [ ] Current/as-of features select correct versions and complete population membership.
-- [ ] Grouped/unknown participants remain visible; concentration methodology stays deferred.
+- [x] Current/as-of features select correct versions and complete population membership.
+- [x] Grouped/unknown participants remain visible; concentration methodology stays deferred.
 
 ## OTC-T10 — Publish atomic typed snapshots
 

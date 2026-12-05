@@ -12,6 +12,7 @@ from datetime import UTC, datetime, timedelta
 from importlib.resources import files
 from pathlib import Path
 
+from market_data_pipeline.shared.exports import failed_exports, load_exports
 from market_data_pipeline.shared.http import load_network_config
 
 from .backup import backup_selected_snapshot, restore_backup
@@ -163,11 +164,13 @@ def _parser():
     single.add_argument("--capture-id", required=True)
     single.add_argument("--review-id", required=True)
     single.add_argument("--profile", required=True)
+    single.add_argument("--exports-config", type=Path)
     publish = commands.add_parser("publish", help="atomically select a complete validated bundle")
     workspace(publish)
     publish.add_argument("--capture", action="append", required=True)
     publish.add_argument("--review-id", required=True)
     publish.add_argument("--profile", required=True)
+    publish.add_argument("--exports-config", type=Path)
     check = commands.add_parser("check", help="verify the selected snapshot")
     workspace(check)
     for name in ("replay", "backup", "restore"):
@@ -414,26 +417,33 @@ def main(argv=None):
                     "datasets": len(built["datasets"]),
                 }
             )
-        elif command == "publish-baseline":
-            _print(
-                publish_baseline(
+        elif command in ("publish-baseline", "publish"):
+            exports = (
+                load_exports(args.exports_config, pipeline="presidential-research")
+                if args.exports_config
+                else None
+            )
+            if command == "publish-baseline":
+                result = publish_baseline(
                     args.workspace,
                     args.capture_id,
                     args.review_id,
                     profile_id=args.profile,
                     created_at=_now(),
+                    exports=exports,
                 )
-            )
-        elif command == "publish":
-            _print(
-                publish_full_bundle(
+            else:
+                result = publish_full_bundle(
                     args.workspace,
                     _selection(args.capture),
                     args.review_id,
                     profile_id=args.profile,
                     created_at=_now(),
+                    exports=exports,
                 )
-            )
+            _print(result)
+            if failed_exports(result):
+                return 2
         elif command == "check":
             current = read_current(args.workspace)
             _print(

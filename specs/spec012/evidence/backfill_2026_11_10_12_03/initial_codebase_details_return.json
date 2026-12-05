@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "docs/development/elephant_goldfish.md",
+    "specs/spec012/backfill_2026_11_10_12_03.md",
+    "specs/spec012/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/acquisition_config.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "tests/test_ssv_acquisition_config.py",
+    "tests/test_ssv_dagster.py",
+    "tests/test_ssv_pipeline.py",
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "agents/README.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md"
+  ],
+  "findings": [
+    {
+      "id": "CBD-1",
+      "severity": "Major",
+      "scope": "specs/spec012/backfill_2026_11_10_12_03.md \u2014 proposed implementation item 3 and health/readback operational settings; io/operations_snapshot.py::_publications",
+      "message": "The prescribed max_total_bytes=2147483648 cannot verify an existing publication under the proposed changes. _publications forwards max_total_bytes unchanged to publication._verify, which passes it to catalog.rows and parquet.read_table. Both call data.snapshot.limits, whose 1073741824-byte ceiling the design explicitly retains. Thus health/readback with the documented 2 GiB aggregate setting fails even for a tiny valid published generation. Specify a separate or clamped per-generation publication verification budget no larger than 1 GiB while retaining the independent 2 GiB aggregate inventory/state budget, and require a small-fixture health/readback test with an existing publication at these exact configured bounds."
+    }
+  ]
+}

@@ -26,7 +26,19 @@ Read the [common contract](../../docs/securities_finance/contract.md),
 [runbook](../../docs/deployment/ssv_runbook.md) and
 [conformance evidence](evidence/t16_delivery_conformance.json).
 
-## Next agent handoff
+## Selected historical extension — accepted December 5,2026
+
+SSV-T17/T18 are complete on `manual_jobs_2026_12_04`, source commit
+`5a71889bb5f2403d3d88edcabd380565a9370f92`. The user-selected November 10–December 3 backfill
+added17 dates/51 partitions/441,284 observations. Including November 9:18 dates/54
+partitions/466,514 observations. Raw/native/typed parity, unchanged baseline and
+final publication are verified. Health timing remains explicitly UNKNOWN; no
+recurring automation is activated. Read [acceptance and capacity boundary](backfill_acceptance.md)
+and [machine conformance](evidence/backfill_2026_11_10_12_03/conformance.json).
+The original one-day delivery remains separate. Next engineering: Spec013 OTC-T10;
+further FINRA publications require a catalog-growth capacity review first.
+
+## Historical delivery handoff
 
 T14 → T15 → T16 were completed in order on `feat/finra-research-orchestration`,
 from merged main `1daf6b5`. T14 `2b6fc3b` implements the export; T15 `c6b025a`

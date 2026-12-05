@@ -1,9 +1,9 @@
 # FINRA OTC transparency data contract
 
-**Version:** v3 local fixture revisions. **Reviewed:** 2026-11-17.
-**Runtime status:** T01–T07 offline, including Bronze, immutable SQLite versions,
-complete replacement membership, explicit migration and bounded history/cutoffs.
-T08 clock refinement, real acquisition, derived Gold/Parquet and jobs remain pending.
+**Version:** v4 exact fixture Gold. **Reviewed:** 2026-12-02.
+**Runtime status:** T01–T09 offline, including Bronze, immutable versions,
+complete replacement membership, explicit migration, clocks and current/as-of
+Gold. Real acquisition, Parquet and jobs remain pending.
 Read [Spec013](README.md) and the
 [program contract](../../docs/securities_finance/contract.md). Normalized names
 and broader schema below remain design decisions; current endpoint conformance is pending.
@@ -360,10 +360,29 @@ detail to separately documented totals only when definitions and populations
 match. Tolerances for published rounded percentages must be separately recorded;
 integer volume sums use exact arithmetic. Never repair mismatches by scaling.
 
-Proposed safe features: participant reported shares/trades, average trade size
-`shares / trades` when trades > 0, within-product share of a fully observed
-security/tier/week population, prior available matching period and date gap.
-Show attribution coverage and grouped-bucket share next to such measures.
+T09 implements participant reported shares/trades, average trade size, and
+within-product share/trade fractions over a complete security/tier/week fixture
+population. It reports exact weighted attribution coverage adjacent to the
+metrics, retaining grouped buckets. Prior-period comparisons/date gaps remain
+planned. The authoritative [Gold wire contract](t09_design.md#exact-wire-schema-and-validation-boundary)
+defines `finra-otc-gold/1` / `finra-otc-exact-features/1`, exact unreduced
+numerator/denominator strings, ZERO_DENOMINATOR nulls and deterministic ordering.
+
+Combined ATS fractions use ATS / (ATS + non-ATS) reported fixture detail for
+one security/week/tier. Both explicitly selected complete products must contain
+that symbol. Not requested, unavailable, complete-empty or absent-symbol
+counterparts withhold all combined totals/ratios as WITHHELD_COVERAGE, never zero.
+Both complete-empty products emit no invented symbols. Failed refreshes retain
+prior complete features with DEGRADED_FIXTURE/latest-attempt evidence. Every
+participant retains original count tokens, identity, first-seen and separate
+membership/version provenance. The reader verifies selected snapshot/referenced
+version seals; complete history checks remain the separate history API.
+
+`pipeline.gold_panel` admits fixture use before reading. It and CLI `gold` reuse
+one current/as-of v2 selection, existing 312-partition/10,000-row bounds and a
+64 MiB Gold output ceiling. No writes or source probes occur; only a configured
+native PostgreSQL storage connection is permitted. Legacy Gold rejects until
+explicit migration, without changing legacy inspection. See [acceptance](t09_acceptance.md).
 
 An ATS/non-ATS ratio requires both complete same-period/same-tier populations
 and an explicitly reviewed denominator definition. It is not share of all-market

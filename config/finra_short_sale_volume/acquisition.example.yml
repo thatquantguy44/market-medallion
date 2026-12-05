@@ -3,6 +3,9 @@ root: ../../data/finra_short_sale_volume/acquired
 manifest: ../../manifests/finra-short-sale-volume.yml
 operation: acquire
 live: false
+# Independent total projection limits for the job's verified publication.
+publication_max_rows: 250000
+publication_max_bytes: 134217728
 approved_use:
   purpose: personal_noncommercial_internal_research
   route: finra_query_api
@@ -28,3 +31,11 @@ limits:
   max_attempts: 3
   max_wait_seconds: 60
   max_duration_seconds: 300
+
+# Optional additional local copies; disabled until paths and source use are configured.
+exports:
+  enabled: false
+  directories:
+    - ../../exports/research
+    - ../../exports/secondary
+  file_type: parquet  # parquet (default), csv, or jsonl

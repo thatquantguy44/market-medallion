@@ -1,0 +1,232 @@
+{
+  "schema_id": "finra-ssv-selected-backfill-conformance/1",
+  "status": "VERIFIED",
+  "checked_at": "2026-12-05T05:03:46.327549+00:00",
+  "branch": "manual_jobs_2026_12_04",
+  "source_commit": "5a71889bb5f2403d3d88edcabd380565a9370f92",
+  "authorized_scope": {
+    "new_start": "2026-11-10",
+    "end": "2026-12-03",
+    "facilities": [
+      "nasdaq_carteret_trf",
+      "nasdaq_chicago_trf",
+      "nyse_trf"
+    ],
+    "new_dates": 17,
+    "new_partitions": 51,
+    "new_observations": 441284
+  },
+  "final_coverage": {
+    "start": "2026-11-09",
+    "end": "2026-12-03",
+    "dates": 18,
+    "partitions": 54,
+    "observations": 466514,
+    "missing_partitions": 0,
+    "rows_by_date": {
+      "2026-11-09": 25230,
+      "2026-11-10": 25614,
+      "2026-11-11": 25495,
+      "2026-11-12": 25586,
+      "2026-11-13": 25767,
+      "2026-11-16": 26070,
+      "2026-11-17": 25660,
+      "2026-11-18": 25644,
+      "2026-11-19": 25927,
+      "2026-11-20": 29134,
+      "2026-11-23": 26195,
+      "2026-11-24": 25518,
+      "2026-11-25": 25815,
+      "2026-11-27": 24698,
+      "2026-11-30": 26202,
+      "2026-12-01": 26187,
+      "2026-12-02": 26162,
+      "2026-12-03": 25610
+    },
+    "rows_by_facility": {
+      "nasdaq_carteret_trf": 221387,
+      "nasdaq_chicago_trf": 104525,
+      "nyse_trf": 140602
+    }
+  },
+  "source_runs": [
+    "14ce5bae-7242-40e7-a9c0-0b0dc2338f69",
+    "14db9bff-983c-4f28-90c7-a8e8b49e90cf",
+    "1fad4870-94d1-45ae-b432-4316a2c46e47",
+    "4d6511a2-a310-4073-87eb-c19f3f87e82f",
+    "54a7f3df-e698-4fdb-9021-30b1c460bd36",
+    "73515c57-f6a5-42ee-aab4-73993e4b9902",
+    "74abce44-12cf-41ad-abf3-9440542f68f1",
+    "7cdf179d-d9d3-4561-87a2-4ce4aa108c5c",
+    "89455d79-e8ce-45f4-8bb6-2f8b6f4f7039",
+    "8b0a5917-60dc-48e0-97c8-8e7a57b0d9b7",
+    "8ec6dd68-997b-4f54-ae81-938d40868a4d",
+    "aa5f51fa-ee38-4c95-886f-c4f2f9b244dc",
+    "c9411311-e100-498b-8a9a-392e4c7c0044",
+    "e3634bb1-32b0-4165-b3e7-f6eb37cc8fd7",
+    "f9287123-2ca2-468a-8b10-c1c6ece4e284",
+    "fbd678ca-5d09-4899-b958-e7f0d7863b02",
+    "fd4b286d-403a-4c6f-9409-6028f861ba87"
+  ],
+  "request_accounting": {
+    "charged_request_budget_units": 303,
+    "http_attempts_excluding_reserved_probes": 269,
+    "response_bytes": 193406721,
+    "retry_wait_seconds": 0.0
+  },
+  "dagster": {
+    "run_id": "480484e5-2741-4010-8cf9-19bd403c96b4",
+    "status": "SUCCESS",
+    "final_step_elapsed": "14m55s",
+    "active_runs_after_operation": 0
+  },
+  "publication": {
+    "state": "PUBLISHED",
+    "generation_id": "66c5611f-8148-4e74-b06b-01182266cc17",
+    "previous_generation_id": "34017103-9b2e-43aa-be6b-3ce60a1dba9d",
+    "ordinal": 3,
+    "row_counts": {
+      "silver": 466514,
+      "gold": 25610,
+      "research": 12365,
+      "coverage": 54,
+      "captures": 319,
+      "audit": 319,
+      "membership": 491744
+    },
+    "total_rows": 996925,
+    "arrow_bytes": 863109616,
+    "file_bytes": 144685009,
+    "source_state_sha256": "1b5417622f6bf8aaba57cd9f3760913f01282d4936bf7c1bb7bef5d7eac14e55",
+    "files": {
+      "audit": {
+        "rows": 319,
+        "bytes": 49313,
+        "arrow_bytes": 234191,
+        "file_sha256": "24276c0874a04adaf33dd4527bf01121fde45eb410b17b94d4adb2651fd57eba"
+      },
+      "captures": {
+        "rows": 319,
+        "bytes": 79026,
+        "arrow_bytes": 346435,
+        "file_sha256": "ecd5e3e164e777f9756219f72f0a8a9c5eff15e6abe161ea316e56e029faa803"
+      },
+      "coverage": {
+        "rows": 54,
+        "bytes": 8751,
+        "arrow_bytes": 19573,
+        "file_sha256": "f2c72846340eb5c5fd7903106e066ac4b4122161a3457ae3afc5561c8da3c41e"
+      },
+      "gold": {
+        "rows": 25610,
+        "bytes": 5104867,
+        "arrow_bytes": 37948227,
+        "file_sha256": "852e06beddc3e95da529f7badf2c28bf913878498176357d04fbae28591b91e3"
+      },
+      "membership": {
+        "rows": 491744,
+        "bytes": 41558213,
+        "arrow_bytes": 146738840,
+        "file_sha256": "720471957f7c5306d0fdd5f77a270a8cecf3b282cbdae79a2f3af06a70bc7875"
+      },
+      "research": {
+        "rows": 12365,
+        "bytes": 7577223,
+        "arrow_bytes": 49886891,
+        "file_sha256": "f604dd07dc6ce7ea23160dc1aa1b57812a0b9616694c8760759e5f9579c583c7"
+      },
+      "silver": {
+        "rows": 466514,
+        "bytes": 90307616,
+        "arrow_bytes": 627935459,
+        "file_sha256": "42d10d8d468f28d0ee9a689ae0eb1e739b0c0a01b26d7acbb99224ad58a95dab"
+      }
+    },
+    "recovery_required": false
+  },
+  "raw_exactness": {
+    "verified_partitions": 54,
+    "verified_observations": 466514,
+    "head_types": {
+      "finra-ssv-page-collection/1": 53,
+      "finra-ssv-bronze/1": 1
+    },
+    "new_capture_times": {
+      "first_seen_min": "2026-12-05T04:20:18.264407Z",
+      "first_seen_max": "2026-12-05T04:36:25.788614Z",
+      "non_null_provider_publication": 0
+    },
+    "baseline_fingerprints": {
+      "versions": {
+        "rows": 25230,
+        "sha256": "40ec7d04e4cdf1867a2566a756d382e076d4f6a2ae8c71d2543e640d0cbcfc84"
+      },
+      "captures": {
+        "rows": 34,
+        "sha256": "79711f7ef79ffae34832df935d1e4c2f2d8bb7743cb4699e45f4fa9848e656f3"
+      },
+      "attempts": {
+        "rows": 34,
+        "sha256": "94cc807abafe67730d6c222374d56dd60cfd6a8536b8b4ac79953a2cc484b7fd"
+      },
+      "partitions": {
+        "rows": 3,
+        "sha256": "069d622ecc2dbc9902c2fcfa359845dbe12958c489e66d0a73942f11ec038a08"
+      }
+    },
+    "baseline_immutable_files_verified": 172
+  },
+  "health": {
+    "status": "UNKNOWN",
+    "eligible_partitions": 54,
+    "coverage_complete": 54,
+    "refresh_success": 54,
+    "api_timing_unknown": 54,
+    "closed_calendar_partitions": 21,
+    "pending_generations": [],
+    "evidence_sha256": "9e1c352653be0cc36ce9f1d0f1ea6501e044bef31169426de546a92d6d03764f"
+  },
+  "warehouse_counts": {
+    "versions": 466514,
+    "capture_rows": 491744,
+    "captures": 319,
+    "attempts": 319,
+    "gold": 466514,
+    "partitions": 54,
+    "publication_generations": 3,
+    "publication_snapshot_rows": 1198353
+  },
+  "backup": {
+    "source_file_count": 218,
+    "source_file_bytes": 205437776,
+    "dump_sha256": "e5cd13c73b27813c9829b292db29d66835c838d0d4652b53f4d796a2aaceaedf",
+    "dump_bytes": 28730091,
+    "restore_verified": true,
+    "disposable_database_removed": true
+  },
+  "operational_config_update": {
+    "status": "VALIDATED",
+    "changed_fields": [
+      "publication_max_rows",
+      "publication_max_bytes"
+    ],
+    "old_sha256": "8b603a3567f87f607fa2d108381e82c614cf6ed33da52e85f672b0ebec4efb54",
+    "new_sha256": "5f8a57feb9e8b6b882970427ff14e47dfbca1013212f719b88ba3fe6bd1c5343",
+    "publication_max_rows": 2000000,
+    "publication_max_bytes": 1073741824,
+    "other_settings_unchanged": true,
+    "reason": "Existing manual job config must admit the newly published growing-history generation on read/recovery; no live gates, exports, schedules or .env activation changed."
+  },
+  "private_evidence_directory": "data/operations/finra-backfill-2026-11-10_12-03",
+  "evidence_sha256": {
+    "run_backfill.py": "d5671cba1c79835e1c32d4f2ef1c0d97172e394bf5e1bc271451a3ab684f6cc9",
+    "verify_backfill.py": "1bf27fae8de77caacee1ac5af942d8d67c297d838f533268b37c6f08a381c370",
+    "check_health.py": "1e15effd4131ceb42da77b79d9ba6f1057a68cc51efcc47d3d925f7fe729dbcd",
+    "verification.json": "e3633e0482a64591e7f7e6782a7963167123ac777f5e5379b30c45b44fb66c3c",
+    "final_health.json": "595efc9334a43d52e8cf83598ea3ebf54182414128e3119930ce9344fd115f91",
+    "final_dagster_result.json": "fdcf67aee0179f1e3e6ead56e92ea4e60a7a101732a1002a5771ba9da418f09e",
+    "acquisition_summary.json": "b1a42eb1bc337b723ec8e101fdd8e6c9aa65f8da880bb09ebb969048ff936d27"
+  },
+  "limits": "Selected short backfill only; no full rolling-year or recurring-operation acceptance. Frozen catalog has 1198353 rows; another comparable full-history publication would exceed the current 2000000-row aggregate health allowance. Review catalog/snapshot growth before further publications.",
+  "holds": "NAAIM paused; ICI/Presidential live gated; no schedule, sensor, daemon or Slack activation; .env activation and export settings unchanged."
+}

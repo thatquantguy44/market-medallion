@@ -17,6 +17,7 @@ from market_data_pipeline.pipelines.sec_fails_to_deliver.manifest import (
 )
 from market_data_pipeline.pipelines.sec_fails_to_deliver.pipeline import acquire_and_run, gold, run
 from market_data_pipeline.pipelines.sec_fails_to_deliver.warehouse import is_database_error
+from market_data_pipeline.shared.exports import failed_exports
 
 
 def _json_value(value):
@@ -131,6 +132,8 @@ def main(argv: list[str] | None = None) -> int:
                     include_withdrawn=arguments.include_withdrawn,
                 )
             print(json.dumps(result, sort_keys=True, default=_json_value))
+            if failed_exports(result):
+                return 2
             return (
                 0
                 if arguments.command in ("gold", "publish", "health", "export-research")
@@ -209,4 +212,6 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"error": "configured SEC FTD warehouse is unavailable"}), file=sys.stderr)
         return 1
     print(json.dumps(result, sort_keys=True))
+    if failed_exports(result):
+        return 2
     return 0

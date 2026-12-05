@@ -8,6 +8,7 @@ import yaml
 from market_data_pipeline.pipelines.finra_short_sale_volume.data.capture import settings
 from market_data_pipeline.pipelines.finra_short_sale_volume.manifest import Manifest, load_manifest
 from market_data_pipeline.pipelines.finra_short_sale_volume.pipeline import _operation
+from market_data_pipeline.shared.exports import ExportSettings, parse_exports
 from market_data_pipeline.shared.yaml import UniqueLoader
 
 
@@ -19,6 +20,7 @@ class LocalConfig:
     approved_use: dict
     max_bytes: int
     max_rows: int
+    exports: ExportSettings = ExportSettings()
 
     @property
     def transform_operation(self):
@@ -35,7 +37,7 @@ def load_config(path):
         value = yaml.load(raw, Loader=UniqueLoader)
         if (
             not isinstance(value, dict)
-            or set(value)
+            or (set(value) - {"exports"})
             != {"schema_id", "root", "manifest", "operation", "approved_use", "limits"}
             or value["schema_id"] != "finra-ssv-local-config/1"
         ):
@@ -55,6 +57,7 @@ def load_config(path):
             value["operation"],
             value["approved_use"],
             **limits,
+            exports=parse_exports(value.get("exports", {}), base_dir=path.resolve().parent),
         )
     except (
         OSError,

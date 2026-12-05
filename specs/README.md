@@ -1,5 +1,9 @@
 # Specification index
 
+[Spec022](spec022/README.md) owns optional per-pipeline automatic multi-directory
+exports (default Parquet). Existing source/native publication contracts remain
+with their owning specs; current status is in the master handoff.
+
 **Current development-guidance task:** [Spec021](spec021/README.md) integrates
 pinned Elephant-Goldfish review alongside the existing agent libraries. Consult
 the [master handoff](../docs/handoffs/project_bootstrap.md#agent-start-here) for

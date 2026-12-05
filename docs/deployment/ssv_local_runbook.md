@@ -1,11 +1,17 @@
 # FINRA short-sale-volume — local SQLite and Parquet runbook
 
-Delivered by [SSV-T06–T08](../../specs/spec012/t06_t08_acceptance.md).
-This is an offline local source-owned pipeline with strict configuration, immutable
-Bronze, audited SQLite Silver/Gold, observed revisions/removals and explicit typed
-Parquet publication with a frozen catalog. G1/G2,
-real-source conformance and recurring operation remain open. No FINRA Dagster job
-or Slack alert sensor exists yet.
+The source-owned pipeline implements SSV-T01–T16: immutable Bronze, exact
+versions/membership, bounded two-pass API acquisition, cutoff Gold/research,
+verified Parquet, replay, health, admitted exports and stopped Dagster/Slack
+definitions. [Delivery acceptance](../../specs/spec012/acceptance.md) is limited
+to the original three-TRF November9 conformance; the selected November10–December3
+backfill is separate work. Recurring activation remains unapproved. See
+[DAGSTER.md](../../DAGSTER.md) for canonical job/sensor defaults and gates.
+
+The examples below use a new SQLite fixture root. The operational FINRA root has
+an explicitly bound native PostgreSQL primary; its SQLite files are recovery
+evidence only. Use source-owned APIs to respect the binding, never edit or read
+the retained SQLite files as current operational data.
 
 ## Setup and invented local run
 
@@ -53,8 +59,8 @@ text; only ratios use the fixed 34-digit half-even method.
 
 A complete response starts at offset zero and has all Record-Total rows. A valid
 complete empty array/204 can retract prior membership. Partial pages publish no
-rows; failed/invalid refreshes preserve the last committed partition. Cross-page
-assembly is not implemented. As-of membership selects the last complete capture
+rows; failed/invalid refreshes preserve the last committed partition. T12 acquisition assembles multi-page
+partitions only after two complete agreeing passes, retaining all original pages. As-of membership selects the last complete capture
 at/before the local time/sequence cutoff, including valid empty replacements.
 
 Coverage exposes latest local attempt independently of committed membership:
@@ -94,12 +100,14 @@ sidecars reject symlinks. Missing/damaged stores or bindings refuse recreation;
 initialization damage requires explicit investigation, not deleting identity files.
 Do not move/copy a bound warehouse to a new root as a restore procedure.
 
-New versions are bounded at 250,000; raw reservations at T05's 100,000. Audit/history
+New versions are bounded at 1,000,000; raw reservations at T05's 100,000. Audit/history
 queries accept limits 1–1,000. Database changes and the partition pointer commit in
 one transaction. T10 separately publishes immutable database/file generations;
 see the recovery protocol below.
-T11 adds replay below; database-free backup/restore tooling remains absent. Existing operational databases,
-source samples, services and schedules were not used for local acceptance.
+T11 adds replay below; it requires both the verified warehouse and raw archive.
+The original T06–T08 local acceptance used invented inputs without operational
+services. Native-primary operations require a scoped database backup plus source
+files; the current bounded backfill design specifies restore verification.
 
 ## T09 research Gold
 
@@ -130,7 +138,7 @@ has no prior date, so prior values and changes are null with an explicit reason.
 weekends without claiming missing trading sessions. Row fields include current/
 prior ratios, ratio changes, missing-row facilities and component version/capture/
 source-row lineage. Ratios are ratio-of-summed-quantities using the fixed method.
-Current/prior selections share one SQLite snapshot, including while another
+Current/prior selections share one source-owned database snapshot, including while another
 writer commits. `evidence_known_at` describes the latest local capture used by
 the report, not provider publication. Operational freshness remains separately
 inspectable with `coverage` and `audit`.
@@ -157,7 +165,8 @@ population refuses; empty/removal and partial-refresh evidence remain distinct.
 Resume any STARTED source attempt with `ingest-capture` before publishing.
 
 The operational warehouse can advance after publication. Published consumers use
-`parquet/current.json` and the frozen `parquet/catalog.sqlite` facts; they must
+`parquet/current.json` and the frozen source-owned publication catalog (SQLite
+for fixture roots, native PostgreSQL when explicitly bound); they must
 not glob `snapshots/` or combine published files with newer operational Gold.
 `published` verifies the whole selected generation even with `--table` filtering.
 It checks root/source/catalog identity, schema, row/file hashes, typed fields and
@@ -187,10 +196,11 @@ A fresh catalog with no committed generation returns NO_PUBLICATION on recovery;
 
 Default publication/read budgets are250000 rows and 128MiB total logical/Arrow/file
 bytes. Flags `--max-rows`/`--max-bytes` are separate from input YAML limits; bounded
-overrides are documented in the config guide. Publication history caps at10000
+overrides allow up to2000000 rows /1073741824 bytes, as documented in the
+config guide. Publication history caps at10000
 generations. A root-bound catalog cannot be moved to another root as a restore.
-This is local POSIX publication; backup tooling, research exchange and
-orchestration remain later tasks. [T10 acceptance](../../specs/spec012/t10_acceptance.md)
+Files use local POSIX publication; T14 research exchange and T15 stopped
+orchestration are implemented. Native bound roots use the native frozen catalog. [T10 acceptance](../../specs/spec012/t10_acceptance.md)
 records the seven injected failure boundaries, numeric parity and CLI evidence.
 
 ## T11 offline replay
@@ -248,8 +258,8 @@ with an explicit date/scope on the destination to create its own verified event;
 its logical tables should match the corresponding source publication. Compare
 warehouse facts/cutoff answers, not warehouse/publication UUIDs or replay wall time.
 [Acceptance](../../specs/spec012/t11_acceptance.md) records actual script and failure
-checks. T12 bounded acquisition, source-aware health, interchange and jobs remain
-later work; G1/G2 and real-source coverage stay open.
+checks. T12 acquisition, T13 health, T14 interchange and T15 jobs are implemented;
+T16's original G1/G2 acceptance remains limited to the documented Nov9 delivery.
 
 ## T12 bounded admitted acquisition
 
@@ -319,8 +329,9 @@ refusal. Acquisition history caps at10000 runs; source storage bounds still appl
 Parquet publication stays explicit. [T12 acceptance](../../specs/spec012/t12_acceptance.md)
 records one real Chicago date with 5849 rows, two-pass agreement, offline replay
 and typed publication. It does not certify all facilities/history or advance
-G1/G2. No recurring FINRA job, Slack alert or schedule is activated. T13 health/
-retention, T14 interchange and T15 stopped orchestration remain later work.
+G1/G2 by itself. T13 health/retention, T14 interchange and T15 stopped
+orchestration are implemented. The original delivery did not activate recurring
+FINRA jobs, Slack alerts or schedules.
 
 ## T13 offline health and retention accounting
 
@@ -371,4 +382,20 @@ transactions; they make no network call or filesystem mutation. Defaults and
 bounded CLI overrides are documented in [configuration](../../config/finra_short_sale_volume/README.md).
 The [T13 acceptance](../../specs/spec012/t13_acceptance.md) records four actual
 script checks against the isolated T12 real source/replay stores,5849 versions in
-each and93 files unchanged. Jobs/Slack remain absent; NAAIM remains paused.
+each and93 files unchanged. At that original T13 checkpoint jobs/Slack were
+absent; T15 subsequently added the stopped definitions listed in DAGSTER.md.
+This historical acceptance does not establish current instance activation.
+NAAIM remains paused.
+
+
+## Bounded historical growth
+
+The warehouse has a finite1000000-version cap. The acquisition YAML's optional
+`publication_max_rows` / `publication_max_bytes` control the Dagster publication;
+defaults remain250000 rows /128MiB, ceilings2000000 rows /1GiB. CLI publication,
+read and recovery take their explicit `--max-rows` / `--max-bytes` budgets.
+Health/retention keep their defaults and allow aggregate2000000 rows /2GiB via
+`--max-state-rows` / `--max-total-bytes`; each generation's verification is
+independently capped at1GiB. Offline replay limits remain unchanged.
+See the [bounded November backfill](../../specs/spec012/backfill_2026_11_10_12_03.md)
+for the serial acquisition, verified backup and publication acceptance sequence.

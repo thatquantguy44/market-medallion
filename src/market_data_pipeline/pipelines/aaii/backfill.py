@@ -20,6 +20,7 @@ def backfill(
     quarantine=False,
     dsn=None,
     captured_at=None,
+    exports=None,
 ) -> dict:
     manifest = load_manifest(manifest_path)
     if manifest.format != "xls":
@@ -46,4 +47,4 @@ def backfill(
                 "on_invalid": "quarantine" if quarantine else "error",
             },
         )
-        return promote_capture(root, envelope, payload, manifest, directory, dsn)
+        return promote_capture(root, envelope, payload, manifest, directory, dsn, exports=exports)

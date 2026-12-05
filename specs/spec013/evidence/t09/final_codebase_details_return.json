@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/pipeline.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "tests/test_otc_gold.py",
+    "tests/test_otc_gold_postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/identity.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/receipts.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/legacy.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/migration.py",
+    "tests/test_otc_versions.py",
+    "tests/test_otc_migration.py"
+  ],
+  "findings": []
+}

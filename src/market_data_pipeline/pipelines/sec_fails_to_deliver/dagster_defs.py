@@ -7,6 +7,7 @@ import dagster as dg
 
 from market_data_pipeline.orchestration.slack_alerts import slack_alert_sensors
 from market_data_pipeline.pipelines.sec_fails_to_deliver.pipeline import acquire_and_run
+from market_data_pipeline.shared.exports import failed_exports
 
 
 class SecFtdConfig(dg.Config):
@@ -26,6 +27,12 @@ def sec_fails_to_deliver(
         result = acquire_and_run(Path(config.config_path), config.partition)
     except ValueError as exc:
         raise dg.Failure(str(exc), allow_retries=False) from exc
+    if failed_exports(result):
+        raise dg.Failure(
+            "Additional exports failed; primary data remains committed",
+            allow_retries=False,
+            metadata={"phase": "additional_exports"},
+        )
     if result["status"] != "SUCCEEDED":
         raise dg.Failure(
             f"SEC FTD capture ended {result['status']}: {result['error_code']}",
@@ -34,6 +41,11 @@ def sec_fails_to_deliver(
     context.log.info("SEC FTD capture %s published %s rows", result["run_id"], result["row_count"])
     return dg.MaterializeResult(
         metadata={
+            **(
+                {"additional_exports": dg.MetadataValue.json(result["additional_exports"])}
+                if "additional_exports" in result
+                else {}
+            ),
             "run_id": result["run_id"],
             "capture_sequence": result["capture_sequence"],
             "rows": result["row_count"],

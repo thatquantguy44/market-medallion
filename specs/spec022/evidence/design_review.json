@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "specs/spec022/README.md"
+  ],
+  "context": [
+    "docs/development/pipeline_layout.md",
+    "specs/spec022/todo.md",
+    "src/market_data_pipeline/shared/files.py",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py"
+  ],
+  "inputs": {
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "docs/development/pipeline_layout.md": "855a1676cc1cabed5f9b98d370205fec1a313d061014acb587cc7384f448c1c1",
+    "specs/spec022/README.md": "eb558897fc146b5adea08b153e037e0ad862771b32be9c8d2036e5cc166f1a5e",
+    "specs/spec022/todo.md": "75bfa63c0764437af1479013291573d6a145cc2f924ea958512476d70fd865f0",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py": "c537b5b9b68e508a05a12f08ec4e72234678ef0ee9b74c5d5ab5124a330cc82a",
+    "src/market_data_pipeline/pipelines/presidential_research/publication.py": "f6f9c36341d99a767c9b895746e5c8b3447404ea62926a783236014baa247e39",
+    "src/market_data_pipeline/shared/files.py": "2bfb97377a551fb5a842fa5f5017a2e64957e3b2d6db3128b76fe668e73d80dd"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "docs/development/pipeline_layout.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/exports_design_final_codebase",
+      "report": "specs/spec022/evidence/accepted_design_codebase_details_return.json",
+      "report_sha256": "b37dc7f218b76fe7a5756cf03e8e327d3ffa26e769333a1d37333ad97de45090",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "docs/development/pipeline_layout.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/exports_design_final_readiness",
+      "report": "specs/spec022/evidence/accepted_design_implementation_readiness_return.json",
+      "report_sha256": "5d3ed853c17a757f463f0befff75ed82c7ed3f5fc9507368eaec534d0ca774f4",
+      "resolutions": {}
+    }
+  ]
+}
