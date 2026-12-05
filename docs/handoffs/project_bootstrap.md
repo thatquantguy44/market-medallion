@@ -4,9 +4,27 @@ Last updated: 2026-12-05.
 
 ## Agent start here
 
+**Published 2026-12-05: [PR #35](https://github.com/thatquantguy44/market-medallion/pull/35) is open against main.**
+The user requested commit, push and PR creation. Branch `manual_jobs_2026_12_04`
+was verified on origin at `78732fbc71aac37f2cdc42976267e742c474f3c0`; this
+publication closeout follows. The PR covers all unmerged branch work: OTC-T09
+exact coverage-aware features, Spec022 independent automatic exports, the master
+handoff prompt/manual-run notes, and SSV-T17/T18 capacity plus selected backfill
+acceptance. Main/base is verified as `29ee77f579b5beef5d67559e5ea4389c46ef7220`.
+No merge is requested. Source implementation remains `5a71889`; local validation
+is 2,529 full passes / 207 optional skips, with actual backfill/restore evidence
+below. No new acquisition or automation activation occurred during publication.
+
+For exact head `78732fb`, both [push handoff](https://github.com/thatquantguy44/market-medallion/actions/runs/47540347617)
+and [PR handoff](https://github.com/thatquantguy44/market-medallion/actions/runs/47540429688)
+checks passed. The [PR Python/warehouse check](https://github.com/thatquantguy44/market-medallion/actions/runs/47540429695)
+and its push counterpart were in progress at this observation; inspect the final
+PR head separately. Next engineering pickup remains OTC-T10 after branch review;
+FINRA's additional-publication capacity boundary and all source holds below remain.
+
 **Completed user-directed task: SSV-T17/T18 selected FINRA backfill.**
 Branch `manual_jobs_2026_12_04`; initial notes `a352fca081f24971d3d63a431b67f51bce687dff`,
-verified capacity/source commit `5a71889bb5f2403d3d88edcabd380565a9370f92`; no PR.
+verified capacity/source commit `5a71889bb5f2403d3d88edcabd380565a9370f92`; included in PR #35.
 This operational closeout follows; resolve its enclosing documentation commit
 from Git. Source and backup/read checks are complete, not inferred from history.
 The user selected Nov10–Dec3 across all three admitted TRFs. All17 source sessions
