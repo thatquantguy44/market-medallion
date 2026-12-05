@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "9cc0c0822e3ec64ae0914c1b4a1a1039dc203f7b507313f9c2e885e3945766b4",
+  "document_fingerprint": "21a20dbd2f66b28ab1bc99dc72a306b0263d43407c13a10f70c0d2af7cf9779e",
   "next_task": "OTC-T10",
-  "panel_fingerprint": "7e48f8e002a70ca2cf2f67e38154c5b77946a59a030866da98d244ab4c69e2d5",
-  "review_summary": "Reviewed and staged the user-requested reusable master_handoff prompt without executing its implementation instructions; updated the canonical panel with the read-only eight-job inventory and local UI unavailable/TCP PostgreSQL observation, preserving all source holds and OTC-T10 priority.",
-  "reviewed_at": "2026-12-05T01:54:00.722008+00:00",
-  "reviewed_commit": "1a4975c950abd717b6df53089c43b7c3d40d640d",
+  "panel_fingerprint": "e7a0c5e2900717ea0ce477fde3caa5088d06b04857f4e8a36c8f72c59c8b9165",
+  "review_summary": "Reviewed existing manual-job execution and FINRA gap evidence for the user-requested manual_jobs_2026_12_04 branch; six final runs verified successful, only Nov09 FINRA coverage, 17 later missing dates. Recorded the new historical-backfill priority and pending range/capacity preflight; no new acquisition or source change.",
+  "reviewed_at": "2026-12-05T03:34:22.841611+00:00",
+  "reviewed_commit": "cce1888593d1dc4e52dbe7ce85759aff87fc11cc",
   "schema_version": 1,
-  "source_fingerprint": "7d0cd18bbcd1433ec085045ac70f31dbbc3ab1326764b60002aeb9b264671f8a",
+  "source_fingerprint": "d15a1016e0b908cd64c286567828c4087a5d8dcd0468638750acd164bd257aae",
   "task_file": "specs/spec013/todo.md"
 }

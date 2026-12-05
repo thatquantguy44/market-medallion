@@ -4,6 +4,72 @@ Last updated: 2026-12-04.
 
 ## Agent start here
 
+**Active user-directed task: manual-jobs branch and FINRA historical backfill.**
+On 2026-12-04 the user requested branch `manual_jobs_2026_12_04`, committing the
+existing manual-run/gap-check documentation, then work on a FINRA historical
+backfill. The branch starts at verified `cce1888593d1dc4e52dbe7ce85759aff87fc11cc`;
+no PR exists. Commit the four existing operational documentation files first.
+Next scope the date range and all three admitted TRFs against the rolling API
+window, source admission and current warehouse/publication/read limits before
+new acquisition. Keep observed/manual coverage distinct from historical delivery
+acceptance. NAAIM stays paused; ICI/Presidential live remain gated and automation
+stays stopped. The requested FINRA operation takes priority; OTC-T10 remains the
+next separate source implementation after it. No backfill acquisition has begun.
+
+**Completed read-only check 2026-12-04: FINRA short-volume coverage gaps.**
+Branch/source head `feat/otc-complete-population-features` / `cce1888`. Verified
+against the bound native primary and source-owned immutable snapshot reader:
+only 2026-11-09 exists in both current partitions and historical value versions.
+All three admitted TRFs are present for that date (12,349 Carteret / 5,849 Chicago /
+7,032 NYSE rows = 25,230 total). Both retained source acquisitions are COMPLETE
+and select that same date. Historical parse outcomes include 28 PARTIAL and
+6 APPLIED attempts on Nov09; the three promoted heads are APPLIED page collections.
+No missing facility partition is found within Nov09.
+For the conservative Nov09–Dec03 window, FINRA's official holiday calendar yields
+18 eligible trading dates / 54 date-facility partitions: 3 observed, 51 missing
+across 17 dates Nov10–Dec03. Weekends/Thanksgiving Nov26 are excluded; Nov27's
+early close remains eligible. Today Dec04 is also absent but reported separately
+because the API release deadline is unknown; no provider outage/late-release claim
+is made. This is local coverage missing after the first retained date, not a
+certification of available provider history or ticker-level completeness.
+
+Exact read-only SQL, independent Python/SQL calendar reconciliation and full
+missing-date/facility lists are retained in ignored
+`data/operations/finra-gap-check-2026-12-04/audit.py` and `audit.json`. Existing
+staged operational docs are preserved. No acquisition, backfill, provider data
+request or automation change occurred. Continuous time-series use needs a
+separately requested bounded backfill and deliberate overlapping refreshes;
+review growing-history read/publication budgets before that operation. The next
+implementation priority remains OTC-T10; source/access holds remain unchanged.
+
+**Completed operation 2026-12-04: six programmatic manual jobs succeeded.**
+Branch/source head `feat/otc-complete-population-features` /
+`cce1888593d1dc4e52dbe7ce85759aff87fc11cc`. The user requested running the six
+listed manual Dagster paths. All six final runs are verified SUCCESS in the
+existing persistent `.dagster/` instance, with no active/queued runs remaining.
+See [execution report and run IDs](../operations/manual_jobs_2026-12-04.md).
+AAII Nov06–Dec04: 4 new versions, 2,052 dates through Dec03, healthy. SEC September
+second-half: 66,693 rows/0 new versions, retained PARTIAL coverage; the user's
+declared contact resolved the initial HTTP403 on one retry. Nasdaq Oct30:
+79 rows/0 new versions, COMPLETE. FINRA Nov09/all three TRFs: 3 complete partitions,
+25,230 Gold/12,355 research rows, verified PUBLISHED; release-aware health remains
+UNKNOWN because API release timing is unknown. Presidential retained-input
+rebuild: valid snapshot/captures/review, study through 2023. FOMC 2026 backfill:
+14 selected documents, 4 requests/830,114 bytes, completed and archive healthy.
+Its first 600-second run exhausted the elapsed budget during local archive
+verification with no provider requests/pointer changes; one retry raised only
+its ignored per-run elapsed bound to 1,800 seconds. Both failed attempts remain
+retained. Private evidence/configs live in `data/operations/manual-jobs-2026-12-04/`.
+
+This operation appended native captures/audits/publications. Source code,
+permanent access settings and automation activation are unchanged; no daemon/UI,
+schedule, sensor or alert delivery was started. NAAIM stays paused; Presidential
+live and ICI remain gated; OTC has no job. The execution report and this handoff
+are local documentation changes, not a new implementation commit. The exact next
+implementation remains OTC-T10 after reviewing this branch; use the report's
+explicit historical selections when deliberately repeating manual jobs. Earlier
+implementation/readiness/migration paragraphs below are dated checkpoints.
+
 **Published Spec022 / EXP-T01–T03 and OTC-T09.**
 Branch `feat/otc-complete-population-features`; verified base main is
 `29ee77f579b5beef5d67559e5ea4389c46ef7220`. On 2026-12-04 the user authorized
@@ -24,7 +90,7 @@ stays gated on permission evidence and NAAIM stays paused.
 
 **2026-12-04 follow-up: requested handoff prompt and job readiness.**
 The user requested committing `prompts/master_handoff.md`; it is retained as a
-reusable implementation prompt. The canonical project handoff remains this
+reusable implementation prompt and published as `cce1888593d1dc4e52dbe7ce85759aff87fc11cc`. The canonical project handoff remains this
 current panel; implementing the prompt's proposed workflow is a future scoped
 task. Existing source work, requirements and next priority OTC-T10 are unchanged.
 Read-only job verification imports eight explicit jobs/eight stopped schedule
@@ -81,8 +147,8 @@ stays paused. No real-source requests, automation activation or ICI work occurre
 QuantSmith's checkout still differs from its pin; all 61 pinned Git guidance
 objects were verified read-only and relevant modeling/quality/time instructions
 read from those objects. No library upgrade/repin is authorized. Agent-skills
-(188 entries) and EGM (111 guidance files) pins verify. Unrelated untracked
-`prompts/` is preserved and excluded.
+(188 entries) and EGM (111 guidance files) pins verify. The initially excluded
+`prompts/master_handoff.md` is now tracked at the user's subsequent request.
 
 **Spec021 is merged and reviewed.** [PR #34](https://github.com/thatquantguy44/market-medallion/pull/34)
 merged as `6ba9b8815230a9af3fc7218259f598138ff5cf38`; the owner merged it while the agent's
@@ -150,8 +216,9 @@ it after any further staged changes.
 **Exact pickup:** Both requested slices are implemented and pushed. Review
 `origin/feat/otc-complete-population-features` and its current-head CI before any
 separately requested PR/merge; no PR was created. Implementation SHA is recorded
-above; the handoff closeout follows it. Unrelated `prompts/` remains excluded. The
-canonical next task remains Spec013 OTC-T10. Re-run staged handoff refresh/check
+above; the handoff closeout and requested prompt publication follow it. The
+manual run report above records the six completed operational jobs. The canonical
+next task remains Spec013 OTC-T10. Re-run staged handoff refresh/check
 after any change; use `--task-file specs/spec013/todo.md` because Spec022 is
 complete at closeout. Begin T10 only as a separately bounded implementation
 after reviewing this branch's acceptance. Spec021/PR34 remains complete; do not restart EGM or infer provider/runtime
