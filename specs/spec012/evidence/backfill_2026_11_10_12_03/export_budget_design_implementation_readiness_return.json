@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "docs/development/elephant_goldfish.md",
+    "specs/spec012/backfill_2026_11_10_12_03.md",
+    "specs/spec012/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/exports.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/research_export.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py",
+    "src/market_data_pipeline/shared/exports.py",
+    "tests/test_ssv_backfill_capacity.py",
+    "tests/test_additional_exports_dagster.py"
+  ],
+  "findings": []
+}

@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "21a20dbd2f66b28ab1bc99dc72a306b0263d43407c13a10f70c0d2af7cf9779e",
-  "next_task": "OTC-T10",
-  "panel_fingerprint": "e7a0c5e2900717ea0ce477fde3caa5088d06b04857f4e8a36c8f72c59c8b9165",
-  "review_summary": "Reviewed existing manual-job execution and FINRA gap evidence for the user-requested manual_jobs_2026_12_04 branch; six final runs verified successful, only Nov09 FINRA coverage, 17 later missing dates. Recorded the new historical-backfill priority and pending range/capacity preflight; no new acquisition or source change.",
-  "reviewed_at": "2026-12-05T03:34:22.841611+00:00",
-  "reviewed_commit": "cce1888593d1dc4e52dbe7ce85759aff87fc11cc",
+  "document_fingerprint": "7fd8571c5e75ac72fc424934c860167a81bc24a484829e22a76ecbab6d32d104",
+  "next_task": "SSV-T18",
+  "panel_fingerprint": "e2010d7310e802bbad39bddab99896cbc09ae4c18b08ad20c48060f443c187e5",
+  "review_summary": "Reconciled all canonical next-task pointers to SSV-T18; reviewed finite FINRA capacity, 2529-pass regression, actual resolved reviews and restore-verified backup; 17-day acquisition remains pending.",
+  "reviewed_at": "2026-12-05T04:19:58.258353+00:00",
+  "reviewed_commit": "a352fca081f24971d3d63a431b67f51bce687dff",
   "schema_version": 1,
-  "source_fingerprint": "d15a1016e0b908cd64c286567828c4087a5d8dcd0468638750acd164bd257aae",
-  "task_file": "specs/spec013/todo.md"
+  "source_fingerprint": "0916cc1d955a055174a660e976bb9577dc2d62d9126d1d9ab3044f3dedd74aba",
+  "task_file": "specs/spec012/todo.md"
 }

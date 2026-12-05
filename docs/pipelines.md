@@ -1,5 +1,12 @@
 # Master pipeline register
 
+Current user-directed FINRA extension: SSV-T17/T18 on `manual_jobs_2026_12_04`
+prepares bounded capacity, then backfills Nov10–Dec3, 2026, across three TRFs.
+[Design](../specs/spec012/backfill_2026_11_10_12_03.md) targets 18 dates / 54
+partitions including the retained Nov9 baseline. SSV-T17 capacity and backup
+restore verification are complete; SSV-T18 acquisition has not begun.
+This does not activate recurring jobs or broaden the admitted API profile.
+
 Updated: 2026-12-02, America/New_York.
 
 **Current cross-pipeline status:** [Spec019 PostgreSQL primary consolidation](../specs/spec019/acceptance.md)

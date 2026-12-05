@@ -4,17 +4,32 @@ Last updated: 2026-12-04.
 
 ## Agent start here
 
-**Active user-directed task: manual-jobs branch and FINRA historical backfill.**
-On 2026-12-04 the user requested branch `manual_jobs_2026_12_04`, committing the
-existing manual-run/gap-check documentation, then work on a FINRA historical
-backfill. The branch starts at verified `cce1888593d1dc4e52dbe7ce85759aff87fc11cc`;
-no PR exists. Commit the four existing operational documentation files first.
-Next scope the date range and all three admitted TRFs against the rolling API
-window, source admission and current warehouse/publication/read limits before
-new acquisition. Keep observed/manual coverage distinct from historical delivery
-acceptance. NAAIM stays paused; ICI/Presidential live remain gated and automation
-stays stopped. The requested FINRA operation takes priority; OTC-T10 remains the
-next separate source implementation after it. No backfill acquisition has begun.
+**Active user-directed task: SSV-T17/T18 bounded FINRA backfill.**
+Branch `manual_jobs_2026_12_04`; initial operational-notes commit verified as
+`a352fca081f24971d3d63a431b67f51bce687dff` (branch tracks origin); no PR.
+The user selected Nov10–Dec3, 2026, all three admitted TRFs: 17 trading dates /
+51 new partitions. [Bounded design](../../specs/spec012/backfill_2026_11_10_12_03.md)
+and [tasks](../../specs/spec012/todo.md) define capacity preparation first, then
+serial acquisition, one final publication and 18-date/54-partition verification.
+SSV-T17 is complete locally: finite1m warehouse versions, explicit native2m-row/
+1GiB publication and aggregate2m-row/2GiB integrity reads. Default budgets remain
+compatible; both export selections receive native read budgets and retain their
+independent delivery bounds/use/generation gates. Verified823 focused passes /
+24 optional skips; full2529 passes /207 optional skips; Ruff and canonical8/8/12
+Dagster inventory. Actual source/export reviews and separate fresh corrected-runbook
+review verify; all findings are retained/resolved without convergence claims.
+A FINRA-only backup preserved218 files/205437776 bytes plus28730091-byte dump;
+all10 table fingerprints match an isolated restore, whose disposable DB was removed.
+The native baseline and existing publications passed explicit-budget health reads;
+UNKNOWN_API_TIMING remains policy evidence, not fetch failure. No backfill has
+begun. Next SSV-T18: run the prepared ignored finite serial runner in
+`data/operations/finra-backfill-2026-11-10_12-03/`, stop on incomplete results, then
+verify all54 heads/raw quantities/clocks/typed tables and publish one final generation.
+See [capacity and operation acceptance](../../specs/spec012/backfill_acceptance.md).
+Preserve Nov9 fingerprints, prior generations and all raw evidence.
+NAAIM stays paused; ICI/Presidential live remain gated; automation stays stopped.
+OTC-T10 follows this requested operation. Historical checkpoints below are not
+current runtime claims.
 
 **Completed read-only check 2026-12-04: FINRA short-volume coverage gaps.**
 Branch/source head `feat/otc-complete-population-features` / `cce1888`. Verified
@@ -228,11 +243,11 @@ Re-run `python3 scripts/verify_elephant_goldfish.py --review
 specs/spec021/evidence/review.json` after changing reviewed policy inputs;
 changes require fresh review. Follow staged handoff refresh/check before commits.
 
-**Next implementation: OTC-T10 — publish atomic typed snapshots.** Preserve
-exact counts/ratios, scope, identity and lineage through typed Parquet round-trip;
-advance one current pointer only after all requested partition writes succeed.
-T09/Checkpoint C are complete locally on the current branch. Begin T10 only as a
-separate bounded implementation after reviewing this slice's acceptance.
+**Next implementation: SSV-T18 — execute the selected FINRA historical backfill.**
+SSV-T17 capacity/source reviews, tests and restored backup are complete locally.
+Acquire Nov10–Dec3 across the three admitted TRFs serially, with explicit finite
+budgets and no automation; verify54 date/facility heads including the Nov9 baseline.
+OTC-T10 is queued after this user-requested operation.
 
 ICI-T01's documentary review and pure guard are merged in
 [PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) as
@@ -262,7 +277,9 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 | — | Spec013 OTC-T08 reporting and availability clocks | Complete for six invented profiles on `feat/otc-reporting-availability-clocks`: date precision and actual capture first-seen preserved; holiday, null publication, date-only revision and malformed clock checks pass. PR #33 CI passed 2,381 tests with 117 optional skips, Ruff and package build. Real-source conformance remains open. | [Task](../../specs/spec013/todo.md#otc-t08--separate-reporting-and-availability-clocks) |
 | — | Spec013 OTC-T09 venue features | Complete locally on `feat/otc-complete-population-features`: exact current/as-of rational Gold, coverage withholding, zero-denominator nulls; 525 OTC checkpoint / 2,512 current full passes; pushed as `bb1c0d4`, no PR created. | [Task](../../specs/spec013/todo.md#otc-t09--calculate-complete-population-venue-features) |
 | — | Spec022 additional exports | Complete locally: all eight independent automatic exports, clean final bounded review, 90 export / 2,512 full passes; pushed as `bb1c0d4`, no activation/PR. | [Acceptance](../../specs/spec022/acceptance.md) |
-| 0 | Spec013 OTC-T10 typed snapshots | Next bounded source build after reviewing the published T09/exports branch: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
+| — | Spec012 SSV-T17 history capacity | Complete locally: finite storage/publication/health bounds, native/export budget forwarding,2529 full offline passes, resolved actual reviews and restore-verified FINRA backup. | [Acceptance](../../specs/spec012/backfill_acceptance.md) |
+| 0 | Spec012 SSV-T18 selected historical backfill | Current user-selected operation on manual_jobs_2026_12_04: Nov10–Dec3,17 dates/51 new partitions; acquisition pending. | [Task](../../specs/spec012/todo.md#ssv-t18--backfill-november-10december-3-across-three-trfs) |
+| 1 | Spec013 OTC-T10 typed snapshots | Queued after the selected FINRA backfill: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -372,26 +389,23 @@ successful observation (2026-11-15 06:23 EST: eight stopped acquisition/import
 schedules; only two FOMC Slack sensors running) is historical. Consult
 [DAGSTER.md](../../DAGSTER.md#current-local-state) before runtime work.
 
-### Exact next slice: OTC-T10
+### Exact next slice: SSV-T18
 
-Read Spec013 README/data contract/todo, T09 design/acceptance, T07 acceptance and
-native PG contract. T01–T09 remain fixture-only across ATS/non-ATS × T1/T2/OTCE.
-Implement typed Parquet snapshots and atomic multi-partition/pointer recovery;
-use common-C07 failure boundaries from T10's task. Preserve exact rational wire
-values, original tokens, identity, immutable revisions/removals and capture-cutoff
-semantics. Do not introduce implicit source acquisition or replay service here.
-Real conformance stays NOT_CHECKED and Bronze membership UNVERIFIED. No actual
-source/provider vintages, operational database writes or activation is authorized.
-
-ICI remains independently gated on named source-owner and operation-specific
-permission evidence for each weekly series. Keep its current admission decision;
-T02 and every real-data operation stay blocked. NAAIM remains paused.
-
-At the next implementation start, record bounded scope and branch/PR here. Reuse
-source-owned packages and offline fixtures; do not restart Spec001's CFTC plan.
-QuantSmith checkout drift remains; use the pinned Git objects read-only and do not
-repin vendor guidance as part of OTC work. The current T09 branch has no commit/PR;
-exclude unrelated `prompts/` from any publication.
+Source/test capacity changes are reviewed and verified; save the enclosing
+implementation commit before acquisition. Use Spec012's bounded design and
+backfill acceptance. The restored baseline backup and prepared per-run scripts
+are in ignored `data/operations/finra-backfill-2026-11-10_12-03/`.
+Run `.venv/bin/python data/operations/finra-backfill-2026-11-10_12-03/run_backfill.py`,
+then `verify_backfill.py` and `check_health.py` in that directory with output
+retained there. The runner admits only the selected17 dates and three TRFs,
+verifies each terminal result, and uses the existing Dagster job for the last date
+plus one coherent publication. Stop on incomplete results; inspect retained source
+and batch evidence before any deliberate retry. Preserve Nov9 fingerprints and
+capture-time first-seen. Verify18 trading dates/54 complete partitions, raw exact
+quantities, typed snapshots and current publication; API timing remains UNKNOWN.
+No schedule/sensor/daemon/Slack activation. NAAIM stays paused; ICI/Presidential
+live stay gated. OTC-T10 follows the operation. QuantSmith remains a read-only
+pinned-Git guidance reference despite checkout drift; do not repin it here.
 
 ### Operating holds and freshness
 
@@ -405,7 +419,7 @@ exclude unrelated `prompts/` from any publication.
 ### Keep this panel current
 
 After changing this panel, stage intended files, run `python3 scripts/verify_handoff.py
---refresh --task-file specs/spec020/todo.md --summary "Describe the actual review"`,
+--refresh --task-file specs/spec012/todo.md --summary "Describe the actual review"`,
 stage the panel/state JSON, then run `python3 scripts/verify_handoff.py --staged`.
 Preserve dated history below. Check HEAD and clean status before handing off.
 

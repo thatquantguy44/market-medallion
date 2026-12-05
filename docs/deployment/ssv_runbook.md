@@ -80,6 +80,15 @@ range and scope. Job `live:true`, acquisition YAML `live:true` and worker
 `FINRA_SSV_LIVE_ACCESS=true` are all required. Optional export use is admitted
 before acquisition. `live:false` in the checked-in example deliberately refuses.
 Ordinary CI exercises the job using invented injected HTTP, without credentials.
+Acquisition YAML `publication_max_rows` / `publication_max_bytes` independently
+bound the total end-date projection. Defaults250000/134217728 remain compatible;
+explicit ceilings are2000000 rows /1073741824 bytes. HTTP limits are separate.
+Read/recovery overrides must admit the published generation. For growing history,
+health/retention permit explicit aggregate2000000 rows /2147483648 bytes while
+verifying each generation with at most1073741824 bytes. The finite warehouse
+ceiling is1000000 versions; no unbounded backfill is promised. Follow the
+[reviewed short-backfill sequence](../../specs/spec012/backfill_2026_11_10_12_03.md)
+for backup, serial sessions, failure stops and independent calendar coverage.
 
 Materialization records the actual acquisition status/counts, committed generation,
 row counts, scope, end date and export outcome. A failed downstream step fails the
@@ -188,3 +197,11 @@ creates zero trading or a denominator for an unreported symbol. Ratios describe
 matched reported off-exchange flow, not short interest, borrow demand, naked
 shorting or a causal measure. No QuantMeridian consumer, external distribution,
 cloud activation or unattended production operation is delivered here.
+
+
+The job forwards native publication read budgets to both automatic directory
+copies and the optional research artifact. Copies still enforce independent
+`exports.max_rows` / `exports.max_bytes` delivery bounds (existing maximum512MiB).
+A generation can exceed those delivery bounds; native success is retained and the
+copy failure remains explicit. Read/recovery flags for the native snapshot are
+separate from output delivery limits.

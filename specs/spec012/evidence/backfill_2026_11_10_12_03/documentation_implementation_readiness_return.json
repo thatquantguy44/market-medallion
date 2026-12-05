@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "docs/deployment/ssv_local_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "docs/development/elephant_goldfish.md"
+  ],
+  "findings": []
+}

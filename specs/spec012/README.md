@@ -26,7 +26,18 @@ Read the [common contract](../../docs/securities_finance/contract.md),
 [runbook](../../docs/deployment/ssv_runbook.md) and
 [conformance evidence](evidence/t16_delivery_conformance.json).
 
-## Next agent handoff
+## Current bounded work — December 4, 2026
+
+User-selected SSV-T17/T18 on `manual_jobs_2026_12_04` prepares finite capacity,
+then acquires Nov10–Dec3 across all three TRFs (17 dates / 51 new partitions).
+See [design and acceptance requirements](backfill_2026_11_10_12_03.md) and
+[current tasks](todo.md). SSV-T17 capacity/review is complete:823 focused and2529 full offline passes.
+A scoped native backup restored with matching fingerprints. SSV-T18 acquisition
+has not begun; use [acceptance](backfill_acceptance.md) and the current handoff.
+Original Nov9 delivery
+acceptance remains distinct; broader history and activation are not implied.
+
+## Historical delivery handoff
 
 T14 → T15 → T16 were completed in order on `feat/finra-research-orchestration`,
 from merged main `1daf6b5`. T14 `2b6fc3b` implements the export; T15 `c6b025a`

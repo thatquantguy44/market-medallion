@@ -105,7 +105,13 @@ def test_ssv_job_forwards_acquisition_settings_to_publication(monkeypatch, tmp_p
 
     marker = ExportSettings()
     settings = SimpleNamespace(
-        root=tmp_path, manifest=None, approved_use={}, operation="fixture", exports=marker
+        root=tmp_path,
+        manifest=None,
+        approved_use={},
+        operation="fixture",
+        exports=marker,
+        publication_max_rows=250000,
+        publication_max_bytes=134217728,
     )
     monkeypatch.setattr(module, "_enabled", lambda *a: None)
     monkeypatch.setattr(module, "load_config", lambda *a: settings)
@@ -113,6 +119,7 @@ def test_ssv_job_forwards_acquisition_settings_to_publication(monkeypatch, tmp_p
 
     def publish(*a, **kw):
         assert kw["exports"] is marker
+        assert (kw["max_rows"], kw["max_bytes"]) == (250000, 134217728)
         return {
             "state": "PUBLISHED",
             "recovery_required": False,

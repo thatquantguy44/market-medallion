@@ -236,7 +236,12 @@ def _publications(root, manifest, shared, max_rows, max_total_bytes):
             final = root / "parquet/snapshots" / previous
             stage = root / "parquet/.staging" / previous
             tables = publication._verify(
-                root, db, record, final if final.exists() else stage, max_rows, max_total_bytes
+                root,
+                db,
+                record,
+                final if final.exists() else stage,
+                max_rows,
+                min(max_total_bytes, 1024**3),
             )
             if head and record["generation_id"] == head["generation_id"]:
                 current_partitions = {
@@ -290,9 +295,9 @@ def read_snapshot(
     kind = bronze._admit(manifest, approved_use, operation, {"fixture", "transform"})
     for value, high in (
         (max_captures, 10000),
-        (max_rows, 1000000),
+        (max_rows, 2000000),
         (max_bytes, 1024**3),
-        (max_total_bytes, 1024**3),
+        (max_total_bytes, 2 * 1024**3),
         (max_files, 100000),
         (max_runs, 10000),
         (max_events, 50000),

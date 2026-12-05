@@ -8,6 +8,13 @@ T14 `2b6fc3b` adds admitted research export; T15 `c6b025a` adds stopped
 Dagster acquisition/publication/optional-export. Recurring operation and consumer
 integration remain separate. The original staged plan below retains design context.
 
+## Current bounded extension
+
+SSV-T17/T18 on `manual_jobs_2026_12_04` follows the explicit
+[November 10–December 3 backfill plan](backfill_2026_11_10_12_03.md). Capacity
+preparation and independent review precede actual acquisition. The task list
+and master handoff own current progress; prior one-day acceptance is preserved.
+
 ## Earlier implementation checkpoints (retained context)
 
 The [source review](source_review.md) records the user's personal noncommercial

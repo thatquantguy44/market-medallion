@@ -34,7 +34,7 @@
     "specs/spec022/evidence/verification.json"
   ],
   "inputs": {
-    "DAGSTER.md": "e87f3534ce8f622313d01929308f802912c3d570b66b58fa994eb22cf40f0722",
+    "DAGSTER.md": "2690ab50f913cf689c23a8f30d69a892f2e48db8e1ee441ead5aeb3d9e69bd0e",
     "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
     "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
     "docs/development/additional_exports.md": "6a51f19cb7a49fcf48e0c9aad7d42cbffb3419caa84311aba77a64cb4498acd4",
@@ -48,7 +48,7 @@
     "specs/spec022/evidence/verification.json": "69764382f33ef08c00fac6bf2cb0897abc50f55a2424124a890f6e267d9e3965",
     "src/market_data_pipeline/pipelines/aaii/exports.py": "193ee16c4dde77a9a1428f33a26bbd143736b0664c518f20957bfc05de2bb059",
     "src/market_data_pipeline/pipelines/finra_otc_transparency/exports.py": "c35935af4fcd917f2d603afb97b93db6f92fd3ce2970e506c083094f1032119e",
-    "src/market_data_pipeline/pipelines/finra_short_sale_volume/exports.py": "3783ec456b733979d7e032ce5a96baed349ac6c2b245602d1c45511e6a5e4c7c",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/exports.py": "61df978b1fc7db8bb181dc1231cb211386d0b5fb043d0a546b9a26b0ba659474",
     "src/market_data_pipeline/pipelines/fomc_meeting_minutes/dagster_defs.py": "0dc6c246458b0c01b3b268a6174bbdc13d9acba70a6ab65adf450c468337a8c5",
     "src/market_data_pipeline/pipelines/fomc_meeting_minutes/exports.py": "473854b6892df9e43112d6ffd6c8bc6752c3bdaf0065576a29e8f0731dac1990",
     "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py": "772655970f58606b3f639d9364409cfca4ca132a9553935649d0c544b2a0c56f",
@@ -61,7 +61,7 @@
     "src/market_data_pipeline/shared/exports.py": "de1e5222777d77a4228dc50e8aad6b6cd83e925a43e622a574e3c04270294149",
     "tests/test_additional_exports.py": "ed39fcdd8d37bf47f2fca60097428d51ef8f769f45d4d66eca573ccde38a6914",
     "tests/test_additional_exports_boundaries.py": "5f65519139f593c8441c9ec25867599eaa31c70131e909ef62b33c667346f73c",
-    "tests/test_additional_exports_dagster.py": "b59164a5383a045a0cb28103428777836e9431d895dcbb5912048aba04b12849",
+    "tests/test_additional_exports_dagster.py": "1ce54a0941be413a3b8f1e2d475779abbd1817a241bbd0e5edaf20fcc09c46f7",
     "tests/test_additional_exports_entrypoints.py": "a70a9aef9b381cd04c359fcca98adf9ff9d46f6553b237063480120cef12958c",
     "tests/test_pipeline_additional_exports.py": "130dd6965ec29b8f9437e7d99f994c21d3d7b2fdfac734dab0b81f08c292d4ef"
   },
@@ -75,20 +75,34 @@
       "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
       "standard": "docs/development/pipeline_layout.md",
       "fresh_context": true,
-      "native_agent_id": "/root/exports_final_fixed_codebase",
-      "report": "specs/spec022/evidence/final_codebase_details_return.json",
-      "report_sha256": "b74eda4897f443baa718f0fdfe00e99484c47e6c5e7424d13c49a983d4b37bdf",
-      "resolutions": {}
+      "native_agent_id": "/root/ssv_backfill_final_fixed_codebase",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/final_codebase_details_return.json",
+      "report_sha256": "b3bf456d75b2d9ad9e11b8bc53f740ac655ae550be86689033523a19a3842979",
+      "resolutions": {
+        "FFCBD-1": {
+          "disposition": "fixed",
+          "rationale": "Last T13 jobs/Slack sentence now explicitly refers to the original acceptance checkpoint and subsequent stopped T15 definitions; code and Spec022 bound inputs are unchanged. Corrected full runbook received two fresh documentation reviewers with no findings.",
+          "authority": "within_authorized_scope",
+          "evidence": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json; specs/spec012/evidence/backfill_2026_11_10_12_03/final_documentation_correction.md"
+        }
+      }
     },
     {
       "name": "implementation_readiness",
       "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
       "standard": "docs/development/pipeline_layout.md",
       "fresh_context": true,
-      "native_agent_id": "/root/exports_final_fixed_readiness",
-      "report": "specs/spec022/evidence/final_implementation_readiness_return.json",
-      "report_sha256": "8fd8db524f679be195298c46adcd46e9ec8883748572e40bc8a384a81d429abb",
-      "resolutions": {}
+      "native_agent_id": "/root/ssv_backfill_final_fixed_readiness",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/final_implementation_readiness_return.json",
+      "report_sha256": "284a26c215f412a46f7e8cfb7f2c86406a96873d28e55b91b11bb8c006e6105f",
+      "resolutions": {
+        "FFIR-1": {
+          "disposition": "fixed",
+          "rationale": "Last T13 jobs/Slack sentence now explicitly refers to the original acceptance checkpoint and subsequent stopped T15 definitions; code and Spec022 bound inputs are unchanged. Corrected full runbook received two fresh documentation reviewers with no findings.",
+          "authority": "within_authorized_scope",
+          "evidence": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json; specs/spec012/evidence/backfill_2026_11_10_12_03/final_documentation_correction.md"
+        }
+      }
     }
   ]
 }

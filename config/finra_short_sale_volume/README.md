@@ -42,7 +42,7 @@ canonical UUID `--generation-id`. Ingestion via `run` does not automatically
 publish files. Only publication advances `parquet/current.json`.
 
 All three publication commands accept separate operating budgets `--max-rows`
-(default250000; range1–1000000) and `--max-bytes` (default134217728; range1–1073741824).
+(default250000; range1–2000000) and `--max-bytes` (default134217728; range1–1073741824).
 These bound total projection rows and logical/Arrow/file bytes, independently of
 YAML input-page limits. `published --table gold` filters returned tables after
 verifying the whole generation. Recovery may require the larger original budgets
@@ -117,7 +117,7 @@ one derived manifest represent the two-page conformance case. Subsequent/
 verification pages are evidence-only and cannot promote a changed short response.
 Collection parsing/replay must cover the original profile: defaults are 15000 rows
 and 18000000 bytes; increase local/replay YAML input limits explicitly when needed.
-The existing warehouse version/storage bounds still apply. Publication stays
+The warehouse retains a finite 1000000-version ceiling. Publication stays
 explicit. [Runbook](../../docs/deployment/ssv_local_runbook.md#t12-bounded-admitted-acquisition)
 explains journals, incomplete exit2 and recovery. T15 adds separately gated stopped orchestration and optional disabled alerts.
 
@@ -206,3 +206,27 @@ Optional automatic copies are independently configured for this pipeline. See
 [the common setup guide](../../docs/development/additional_exports.md) and
 [disabled example](exports.example.yml). Parquet is the default; CSV and JSONL
 are available. Existing native publications and activation/use gates still apply.
+
+
+For the acquisition YAML, optional `publication_max_rows` (default250000,
+range1–2000000) and `publication_max_bytes` (default134217728,
+range1–1073741824) control the Dagster job's end-date publication. They are
+separate from HTTP/page `limits` and do not publish acquisition-only commands.
+Booleans, zero, over-ceiling values and unknown keys refuse before I/O.
+Existing configs retain their previous defaults. Reads/recovery of a generation
+published with larger budgets need the matching explicit CLI overrides.
+
+Health/retention permit explicit `--max-state-rows` through2000000 and
+`--max-total-bytes` through2147483648; defaults remain250000/134217728.
+The aggregate bound covers native warehouse state, retained frozen rows and files.
+Each individual publication is still verified with at most1073741824 bytes.
+These bounds support the [selected short backfill](../../specs/spec012/backfill_2026_11_10_12_03.md),
+not unlimited history. Offline replay's separate bounds are unchanged.
+
+
+The job forwards native publication read budgets to both automatic directory
+copies and the optional research artifact. Copies still enforce independent
+`exports.max_rows` / `exports.max_bytes` delivery bounds (existing maximum512MiB).
+A generation can exceed those delivery bounds; native success is retained and the
+copy failure remains explicit. Read/recovery flags for the native snapshot are
+separate from output delivery limits.

@@ -28,7 +28,7 @@ from market_data_pipeline.pipelines.finra_short_sale_volume.io.bronze import (
 )
 from market_data_pipeline.pipelines.finra_short_sale_volume.io.schema import CONTRACT, SCHEMA
 
-MAX_VERSIONS = 250000
+MAX_VERSIONS = 1000000
 
 
 def scope(manifest, trade_date, facility_id):

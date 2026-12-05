@@ -429,4 +429,6 @@ def publish(root, manifest, *, approved_use, operation, exports=None, **options)
         manifest=manifest,
         approved_use=approved_use,
         operation=operation,
+        max_rows=options.get("max_rows", DEFAULT_ROWS),
+        max_bytes=options.get("max_bytes", DEFAULT_BYTES),
     )

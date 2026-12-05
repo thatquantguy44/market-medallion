@@ -68,7 +68,13 @@ volume and FOMC use the `exports` block in their existing runtime YAML. NAAIM an
 both Presidential jobs accept optional `exports_config_path` pointing to that
 pipeline's exports-only YAML. OTC exposes its fixture CLI option and has no job.
 FINRA acquisition-only commands remain ingestion-only; the job exports after
-its verified publication. No stopped schedule or live/access gate is changed.
+its verified publication. Its acquisition YAML also accepts independent
+`publication_max_rows` (default250000; ceiling2000000) and
+`publication_max_bytes` (default134217728; ceiling1073741824), forwarded to the
+end-date publication and both downstream export selections. Independent
+`exports` delivery bounds remain enforced. HTTP acquisition limits are separate; growing-history
+reads/recovery require matching explicit budgets. No stopped schedule or
+live/access gate is changed.
 
 Each destination has an independent atomic current pointer and immutable export
 generations. A failed copy is reported as the additional_exports phase, with

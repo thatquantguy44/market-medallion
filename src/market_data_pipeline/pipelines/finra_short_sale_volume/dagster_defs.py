@@ -77,6 +77,8 @@ def finra_short_sale_volume(
             trade_date=config.end_date,
             scopes=config.scopes,
             exports=settings.exports,
+            max_rows=settings.publication_max_rows,
+            max_bytes=settings.publication_max_bytes,
         )
         if published["state"] != "PUBLISHED" or published["recovery_required"]:
             raise ValueError("FINRA publication requires recovery")
@@ -95,6 +97,8 @@ def finra_short_sale_volume(
                 output_use=config.output_use,
                 expected_generation_id=published["generation_id"],
                 scopes=config.scopes,
+                max_rows=settings.publication_max_rows,
+                max_bytes=settings.publication_max_bytes,
             )
     except (OSError, ValueError, PermissionError, RuntimeError, RecursionError):
         failed = True
