@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py"
+  ],
+  "findings": [
+    {
+      "id": "T20-RECOVERY-READINESS-001",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:508-518,534-542,578-596; src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py:_publications; tests/test_ssv_snapshot_retention.py",
+      "message": "An interruption after the last file_deleted callback but before directory.rmdir leaves zero frozen rows and an existing empty generation directory. _remaining returns [], so require_completed_cleanup accepts this unfinished cleanup, fsyncs snapshots/ only, and permits a new publication that makes the original saved plan stale. A later plan also treats this directory as a completed archive and skips it. Fsync of snapshots/ does not establish durability of the file unlinks within the still-existing generation directory; after a system crash those entries may reappear with no applicable original plan. Treat existence of the retired generation directory, including an empty directory, as pending cleanup in the publication guard, health report, and different-plan skip. Let only the original saved plan remove it and persist its parent. Add SQLite/native regression coverage that interrupts on the final file_deleted event, proves publication remains blocked and health reports pending cleanup, then retries the original plan and verifies rmdir plus snapshots-parent fsync."
+    }
+  ]
+}

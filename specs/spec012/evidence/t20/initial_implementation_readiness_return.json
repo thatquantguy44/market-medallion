@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "tests/test_ssv_backfill_capacity.py",
+    "tests/test_ssv_operations.py",
+    "src/market_data_pipeline/shared/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "agents/agent-skills/skills/code-review-and-quality/SKILL.md",
+    "agents/quantsmith.reference.json"
+  ],
+  "findings": [
+    {
+      "id": "IR-T20-01",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md \u2014 SSV-AC17c/d archive installation and retirement commit",
+      "message": "The destructive boundary specifies a durable receipt but does not specify when the external archive becomes durable. Closing, hashing and successfully restoring an archive do not establish power-loss durability. Define the required order: write an exclusive temporary archive, flush/fsync it, install the verified final archive without overwriting an existing different artifact, fsync its parent directory, then durably install/fsync the receipt and its parent before any SQL/file deletion. Define recovery/reuse of an archive installed before a crash without a receipt, and add fault/order assertions for these boundaries."
+    },
+    {
+      "id": "IR-T20-02",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md \u2014 SSV-AC17f/g writer locking; io/warehouse.py ingestion_lock",
+      "message": "The plan requires busy-writer refusal while directing application to use the existing ingestion lock. That helper uses blocking LOCK_EX and creates the lock file, so direct reuse waits instead of refusing. Specify a nonblocking exclusive acquisition mode for retention, preserving existing ingestion defaults, with an existing regular-file requirement where appropriate. Specify which shared existing-file locks protect dry-run reads, and test that a held writer lock causes prompt refusal with no archive, receipt, database or source-file mutation."
+    },
+    {
+      "id": "IR-T20-03",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md \u2014 saved-plan comparison and committed-retirement recovery",
+      "message": "Application must re-derive and compare the saved plan, but also resume the same operation after receipts and cleanup have changed candidate state. The document does not define the immutable comparison projection or whether already-retired generations remain candidates. A literal plan comparison can reject every retry after the first successful receipt. Define stable plan fields separately from progress: bind identity, head, policy and selected generation manifests; allow matching committed receipts and their zero/exact frozen-row and partial-file cleanup states without treating them as stale. Add a multi-candidate fault test that retries the original saved plan after the first retirement commits, while still rejecting a changed head or changed policy."
+    },
+    {
+      "id": "IR-T20-04",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md \u2014 SSV-AC17e/f and archive-only health branch",
+      "message": "Health is instructed to skip archived generation tables and check only archive checksum/envelope, while the acceptance requirements say partial/conflicting frozen rows fail closed. After receipt commit, frozen rows may legitimately remain, so health needs an explicit zero-or-exact check rather than either ignoring them or charging them as active history. Specify a bounded streaming validation of retained frozen rows against each manifest's row counts/logical hashes, including table names, contiguous row numbers and canonical bodies, or another exact method. Test health after receipt-before-SQL interruption and after partial or same-count conflicting frozen-row corruption on both SQLite and native PostgreSQL."
+    }
+  ]
+}

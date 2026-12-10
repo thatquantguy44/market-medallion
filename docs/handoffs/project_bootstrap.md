@@ -4,6 +4,50 @@ Last updated: 2026-12-09.
 
 ## Agent start here
 
+**Completed user-directed SSV-T20:10m capacity and backed-up snapshot retention.**
+Branch `feat/finra-immutable-daily-partitions`, verified source/base
+`d3b50924eb0016bb216733cee94cacd9f1ff8019`; no PR. This enclosing commit is the
+publication closeout; resolve/verify its SHA and origin ref from Git. The user
+explicitly authorized removal of older generated snapshots. [Acceptance and
+actual conformance](../../specs/spec012/t20_acceptance.md) supersede the old2m
+aggregate history boundary, while preserving2m-row/1GiB per-generation limits.
+
+The default/ceiling is now10,000,000 active publication-history logical rows.
+Manual retention keeps current plus predecessor and pins, holds pending/daily
+layouts, verifies durable archives before removing only redundant active files
+and frozen rows, and preserves raw/source revisions/membership/audits and catalog
+metadata. The first cleanup archived49235c42 and removed9 files/15,845,719 bytes
+plus88,082 duplicate frozen rows. Current66c5611f, predecessor34017103, all other
+source files/current pointer and the other9 native tables match baseline hashes.
+Archive-backed typed readback matches. FINRA-only backup restore matched all10
+table fingerprints; the disposable test container was then removed. Backups and
+archives remain ignored under `data/operations/finra-retention-2026-12-09/`.
+
+Actual final health: PUBLISHED,2 active/1 archived generations,1,110,271 active/
+88,082 archived logical rows, no pending cleanup/publication or unresolved captures.
+All75 partition reports match baseline (54 COMPLETE/21 calendar-closed).
+Overall health is still DEGRADED for stale captures/UNKNOWN_API_TIMING; no source
+refresh is claimed. Keep archives and compatible readers with source backups.
+Suggested future archive expiry is90-day recovery/monthly12months/pinned releases
+indefinitely; this slice retains all archives and activates no retention automation.
+
+Verification:66 retention SQLite/native checks; full **2754 passed /92 optional
+skips**; Ruff, source/wheel builds and canonical Dagster8/8/12 inventory pass.
+Two actual fresh final reviewers returned clean findings; the current exact-byte
+[evidence record](../../specs/spec012/evidence/t20/review.json) verifies. Earlier
+actual findings/decisions are retained; historical design records are not current
+byte bindings. QuantSmith's external checkout still differs from its pin; adopted
+guidance was read from checksum-verified pinned Git blobs without repinning.
+
+Exact engineering pickup: finish SSV-T19 final canonical review and remaining
+source/installed-wheel conformance/operator acceptance, then OTC-T10. Native
+regressions ran in this task, but T19's separate acceptance remains incomplete;
+no operative daily-layout adoption occurred. For more FINRA refreshes, reassess
+per-generation1GiB capacity independently; T20 changes aggregate allowance only.
+SEC's exact official URL-path compatibility repair remains a separate manual
+refresh blocker. No provider request or automation state changed here: NAAIM stays
+paused, ICI/Presidential live gated, and existing source/access holds remain.
+
 **Completed operation 2026-12-09: dynamic manual refreshes with explicit blockers.**
 Source/checkpoint `e8cafcc0570f16aee9d38153b0a8bb74c293d806` is committed and
 verified on origin at `feat/finra-immutable-daily-partitions`; no PR was created.

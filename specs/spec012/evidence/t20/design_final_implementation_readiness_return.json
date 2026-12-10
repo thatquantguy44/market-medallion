@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py"
+  ],
+  "findings": []
+}

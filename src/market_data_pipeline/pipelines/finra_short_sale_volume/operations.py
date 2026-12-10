@@ -153,7 +153,11 @@ def health(
             pub["status"] = (
                 "SOURCE_ADVANCED" if not pub["pending_generation_ids"] else "RECOVERY_REQUIRED"
             )
-        degraded |= bool(unresolved) or pub["status"] in {"SOURCE_ADVANCED", "RECOVERY_REQUIRED"}
+        degraded |= (
+            bool(unresolved)
+            or bool(pub.get("retention_cleanup_pending"))
+            or pub["status"] in {"SOURCE_ADVANCED", "RECOVERY_REQUIRED"}
+        )
         return dict(
             schema_id="finra-ssv-health/1",
             status="DEGRADED"
@@ -235,8 +239,12 @@ def retention_dry_run(root, manifest, *, approved_use, operation, policy=None, *
                 held.add("WAREHOUSE_STATE_AND_LINEAGE")
             elif parts[0] == "acquisition":
                 held.add("ACQUISITION_JOURNAL")
+            elif parts[:2] == ["parquet", "retired"]:
+                held.add("ARCHIVED_PUBLICATION_RECEIPT_HOLD")
             elif parts[:2] == ["parquet", "partitions"]:
                 held.add("IMMUTABLE_PUBLICATION_PARTITION_HOLD")
+            elif parts[:2] == ["parquet", ".retirement-staging"]:
+                held.add("PUBLICATION_RETIREMENT_STAGE_HOLD")
             elif parts[:2] == ["parquet", ".partition-staging"]:
                 held.add("PUBLICATION_STAGE_HOLD")
             elif parts[:2] == ["parquet", ".staging"]:

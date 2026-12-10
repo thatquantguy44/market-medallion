@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "7d8eec81755d12ba7bec79e66677b7d75bd85aedfa8126d3aafe1500dd9e4ff8",
+  "document_fingerprint": "0be850065b4e51a8d1e617922aa886d785ff819182cb8566df2e4672447253c7",
   "next_task": "SSV-T19",
-  "panel_fingerprint": "0e0514f67d01a217e2c47603188da2007df70585083e736aeeab1d790a1b1715",
-  "review_summary": "Reviewed actual December9 dynamic manual refreshes on pushed e8cafcc: reconciled all62 Dagster IDs (59 SUCCESS/3 FAILURE), all54 threshold coverage pairs, AAII/FOMC/Presidential readback, SEC publication and exact URL failures, FINRA capacity hold, unchanged automation states and remaining SSV-T19 acceptance.",
-  "reviewed_at": "2026-12-10T00:34:23.450124+00:00",
-  "reviewed_commit": "e8cafcc0570f16aee9d38153b0a8bb74c293d806",
+  "panel_fingerprint": "a3e93e1822ab7390c24e807a8183ead4341bfc4261ae1302aafe7a61c3c434ad",
+  "review_summary": "Reviewed SSV-T20 ten-million aggregate allowance,66 SQLite/native retention checks and2754 full passes; reconciled verified backup restore, actual oldest-generation archive/cleanup, exact preserved files/native fingerprints, final2 active/1 archived health, clean fresh reviews, source freshness limits and SSV-T19 pickup.",
+  "reviewed_at": "2026-12-10T02:05:36.712674+00:00",
+  "reviewed_commit": "d3b50924eb0016bb216733cee94cacd9f1ff8019",
   "schema_version": 1,
-  "source_fingerprint": "aaa39343a599f1a7164626b9cb4bbe7b052ba91d8b76b9ce92067c50de495063",
+  "source_fingerprint": "fc85a17bbd707476f519687c868f8a22669adabf3503697dd97ab8d365a72bd0",
   "task_file": "specs/spec012/todo.md"
 }

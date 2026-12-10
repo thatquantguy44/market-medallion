@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "agents/agent-skills/skills/code-review-and-quality/SKILL.md",
+    "agents/quantsmith.reference.json",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py"
+  ],
+  "findings": [
+    {
+      "id": "T20-CD-001",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:508-518,578-596; src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py:_publications; tests/test_ssv_snapshot_retention.py",
+      "message": "An interruption after the final file unlink but before directory.rmdir leaves an empty generation directory and zero frozen rows. _remaining returns [] for both that directory and an absent directory. Consequently health reports cleanup complete, require_completed_cleanup permits publication to advance the head, and the original saved plan becomes stale before its directory cleanup finishes. A later plan also read-only skips the generation because it uses the same empty-file-list test. Require the generation directory itself to be absent before declaring cleanup complete or permitting a different-plan skip. Add a fault test that interrupts specifically after the last unlink, verifies health and publication remain blocked, then retries the original plan through rmdir and snapshots-parent fsync on SQLite and native PostgreSQL."
+    }
+  ]
+}

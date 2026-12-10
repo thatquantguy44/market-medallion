@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/shared/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/config.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md"
+  ],
+  "findings": [
+    {
+      "id": "T20-FINAL-IR-01",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:35-44,420-436,489-512; tests/test_ssv_snapshot_retention.py",
+      "message": "Retry can delete frozen rows without reestablishing the receipt's durable commit. If the first attempt creates parquet/retired and fails before its parent fsync, _directory subsequently accepts the existing directory without syncing it or parquet. Likewise, if bronze._put links the receipt and fails before syncing retired, the next apply accepts the visible receipt and proceeds directly to DELETE without syncing its directory. A process interruption or fsync failure can therefore leave an uncommitted directory entry that a retry treats as durable; a subsequent power loss can lose the receipt after SQL cleanup. Reestablish archive/receipt directory durability before every destructive continuation, including existing receipts and directories. Add fault tests inside directory creation and receipt installation, before their fsyncs, and assert the retry syncs the required parents before DELETE."
+    },
+    {
+      "id": "T20-FINAL-IR-02",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:_report and _receipt; publication.py:_gate",
+      "message": "The external-archive guard compares an absolute archive path with a potentially relative root. publication._gate preserves relative roots, while _safe makes archive_directory absolute. Calling plan with root=Path('store') and archive_directory=Path('store/archives') therefore passes both is_relative_to checks and allows apply to archive inside the source root, violating AC17c. The reciprocal ancestor check also fails for relative roots. Normalize and validate the source root to an absolute safe path at the retention entrypoints before overlap checks, and add API tests for relative roots with descendant, identical and ancestor archive destinations."
+    }
+  ]
+}

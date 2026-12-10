@@ -113,8 +113,41 @@ def _head(root, db):
     return record
 
 
-def _verify(root, db, record, directory, max_rows, max_bytes):
+def _manifest_budget(manifest, max_rows, max_bytes):
+    """Refuse logical/physical over-budget generations before archive extraction."""
+    try:
+        receipts = manifest["files"]
+        if set(receipts) != set(FIELDS):
+            raise ValueError("FINRA publication artifacts do not match their frozen generation")
+        for key in ("rows", "bytes", "arrow_bytes"):
+            values = [receipts[name][key] for name in FIELDS]
+            if any(type(value) is not int or value < 0 for value in values):
+                raise ValueError("FINRA publication artifacts do not match their frozen generation")
+            if sum(values) > (max_rows if key == "rows" else max_bytes):
+                raise ValueError("FINRA publication row/byte budget exceeded")
+    except (KeyError, TypeError):
+        raise ValueError(
+            "FINRA publication artifacts do not match their frozen generation"
+        ) from None
+
+
+def _verify(root, db, record, directory, max_rows, max_bytes, *, _archive_receipt=None):
     """Compare every typed file to immutable catalog facts; never recollect source."""
+    from market_data_pipeline.pipelines.finra_short_sale_volume import snapshot_retention
+
+    _manifest_budget(record["manifest"], max_rows, max_bytes)
+    if _archive_receipt is None:
+        saved = snapshot_retention.receipt(root, db, record)
+        if saved is not None:
+            archive = (
+                Path(saved["archive_directory"])
+                / saved["catalog_id"]
+                / (record["generation_id"] + ".zip")
+            )
+            with snapshot_retention.restored(root, record, archive) as restored:
+                return _verify(
+                    root, db, record, restored, max_rows, max_bytes, _archive_receipt=saved
+                )
     try:
         if directory.is_symlink() or not directory.is_dir():
             raise ValueError
@@ -139,12 +172,6 @@ def _verify(root, db, record, directory, max_rows, max_bytes):
         ):
             raise ValueError
         receipts = manifest["files"]
-        for key in ("rows", "bytes", "arrow_bytes"):
-            values = [receipts[n][key] for n in FIELDS]
-            if any(type(v) is not int or v < 0 for v in values):
-                raise ValueError
-            if sum(values) > (max_rows if key == "rows" else max_bytes):
-                raise ValueError("FINRA publication row/byte budget exceeded")
         if daily:
             if db.execute(
                 "SELECT COUNT(*) FROM snapshot_rows WHERE generation_id=?",
@@ -166,7 +193,7 @@ def _verify(root, db, record, directory, max_rows, max_bytes):
                 )
                 for name in FIELDS
             }
-            if tables != frozen:
+            if not (_archive_receipt is not None and not any(frozen.values())) and tables != frozen:
                 raise ValueError
         projected = dict(
             request=manifest["request"],
@@ -327,6 +354,11 @@ def _publish(
             projected = None
         with catalog.connect(root, manifest, **shared, create=True) as db:
             head = _recover(root, db, max_rows, max_bytes, clock, _fault)
+            from market_data_pipeline.pipelines.finra_short_sale_volume.snapshot_retention import (
+                require_completed_cleanup,
+            )
+
+            require_completed_cleanup(root, db)
             if projected is None:
                 projected = snapshot.collect(
                     root, manifest, **shared, **request, max_rows=max_rows, max_bytes=max_bytes

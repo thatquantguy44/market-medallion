@@ -1,0 +1,135 @@
+{
+  "started_at": "2026-12-10T01:59:12.816870+00:00",
+  "completed_at": "2026-12-10T02:01:04.376863+00:00",
+  "generation_id": "49235c42-79ea-43fb-90d6-932d145f354e",
+  "plan_sha256": "454fb272af86128b20870e886784368bc75aa33fcc38fb29db89d59a293d0285",
+  "review_sha256": "9e68e7906c566aa3f654cf0e569b6ccc98960c8f6dfb985e67d0113a4b51e8c1",
+  "backup_restore_matches": true,
+  "deleted_active_files": 9,
+  "deleted_active_file_bytes": 15845719,
+  "deleted_duplicate_frozen_rows": 88082,
+  "active_frozen_rows": 1110271,
+  "unchanged_native_tables": [
+    "attempts",
+    "capture_rows",
+    "captures",
+    "identity",
+    "partitions",
+    "primary_identity",
+    "publication_generations",
+    "publication_identity",
+    "versions"
+  ],
+  "native_fingerprints_after": {
+    "identity": {
+      "rows": 1,
+      "sha256": "a7f77b65612cdbfe5648c2abb5c690c22218ee3d47fe8ffb678178feeb98232f"
+    },
+    "attempts": {
+      "rows": 319,
+      "sha256": "d0c7843e338535b008959a06c8427fe3d21e8626c519fcbca63d1873e02e4cf4"
+    },
+    "captures": {
+      "rows": 319,
+      "sha256": "d1bb81a30fae1ef6bb0d2a4591580435ab9f64c8bdccace5cf6fd7e6598f86cd"
+    },
+    "versions": {
+      "rows": 466514,
+      "sha256": "86d3fcc6ce8efd39e073e4bc6e84c12dd9cfd0297984a70af595ebb697d83847"
+    },
+    "capture_rows": {
+      "rows": 491744,
+      "sha256": "4614279c2fc3e4af86a361751c9f1bec09e73904e79dc4abb6f4a1bf65beb834"
+    },
+    "partitions": {
+      "rows": 54,
+      "sha256": "79a0549868b2c702a4fbba8f3d2f17ae7726fee20b0a22bf896e93b689eb5ca7"
+    },
+    "publication_identity": {
+      "rows": 1,
+      "sha256": "e28b80e131e364f7af628c969c5a62f9425da85b26047c93b183b565a8ecbb00"
+    },
+    "publication_generations": {
+      "rows": 3,
+      "sha256": "8341688944204eee113704f72a2bec71b11fab0f6488f334ce89bf917f40c89b"
+    },
+    "primary_identity": {
+      "rows": 1,
+      "sha256": "23739fd0f47a5cc8b25148da96b2c34a78cc2f189fe6eb7b29dd2d54341e5ea3"
+    }
+  },
+  "retained_snapshot_rows_fingerprint": {
+    "rows": 1110271,
+    "sha256": "e04c41d6194e3d7a1676fac0b8c18845f33bb18a9ed3263b5e0ed47198424ba7"
+  },
+  "source_files_before": 1787,
+  "source_files_after": 1779,
+  "preserved_files_match": true,
+  "current_pointer_sha256": "5214045f06aaee2b829fa1482c8d25a97e81f8249519c55fd0834bfd7d41acdb",
+  "archived_tables_match": true,
+  "archive_sha256": "e533f8730d7b331b23c11c2a2bc1d932189f677c22e65dac6bd1e747c24f374d",
+  "archive_bytes": 15480346,
+  "schema_version": 1,
+  "task": "SSV-T20",
+  "aggregate_active_publication_row_allowance": 10000000,
+  "per_generation_row_ceiling": 2000000,
+  "per_generation_byte_ceiling": 1073741824,
+  "backup": {
+    "source_archive_sha256": "72568220f03eecd48a935aeb7599c7ae40e135f27424ecbd9f3130f46db32a57",
+    "dump_sha256": "11b673f8736894c046f4e7d4f895e2393eafa804a3efc5707aa448734fac19c0",
+    "restore_matches": true
+  },
+  "verification": {
+    "retention_sqlite_postgres_passed": 66,
+    "full_suite_passed": 2754,
+    "optional_skipped": 92,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS",
+    "build": "PASS",
+    "dagster_inventory": {
+      "jobs": 8,
+      "schedules": 8,
+      "sensors": 12
+    },
+    "fresh_native_review": "PASS"
+  },
+  "health": {
+    "overall_status_before": "DEGRADED",
+    "overall_status_after": "DEGRADED",
+    "publication_before": {
+      "status": "PUBLISHED",
+      "active_generations": 3,
+      "archived_generations": 0,
+      "active_logical_rows": 1198353,
+      "archived_logical_rows": 0,
+      "max_publication_rows": 10000000,
+      "retention_cleanup_pending": [],
+      "pending_generation_ids": [],
+      "current_generation_id": "66c5611f-8148-4e74-b06b-01182266cc17"
+    },
+    "publication_after": {
+      "status": "PUBLISHED",
+      "active_generations": 2,
+      "archived_generations": 1,
+      "active_logical_rows": 1110271,
+      "archived_logical_rows": 88082,
+      "max_publication_rows": 10000000,
+      "retention_cleanup_pending": [],
+      "pending_generation_ids": [],
+      "current_generation_id": "66c5611f-8148-4e74-b06b-01182266cc17"
+    },
+    "partition_reports_unchanged": true,
+    "coverage_counts": {
+      "COMPLETE": 54,
+      "MISSING": 21
+    },
+    "stale_capture_count": 54,
+    "release_counts": {
+      "UNKNOWN_API_TIMING": 54,
+      "CLOSED": 21
+    },
+    "unresolved_capture_ids": [],
+    "cli_exit": 2
+  },
+  "disposable_test_container_removed": true
+}

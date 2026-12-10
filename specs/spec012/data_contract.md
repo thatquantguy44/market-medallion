@@ -333,3 +333,17 @@ knowledge. Combined research retains its explicit multi-facility scope. Existing
 typed codecs/source semantics and native DDL are unchanged. The layout is planned
 until its task/acceptance says implemented; current runtime remains the verified
 legacy backfill generation. No live adoption or activation is part of this slice.
+
+
+## SSV-REQ14 / SSV-AC17 — Active history capacity and snapshot retirement
+
+The user-authorized [T20 contract](t20_retention_design.md) separates a default/
+maximum10,000,000 active-publication-row allowance from unchanged per-state/
+per-generation and byte limits. Older eligible legacy snapshots can be retired
+only after verified durable external archives and immutable receipts. Keep current
+plus predecessor and explicit pins. Retain immutable generation rows/manifests,
+raw captures, operational source revisions/membership and audits. Archived reads
+retain exact generation selection through the compatible reader; health streams
+archive checksums and exact residual-row digests. The saved-plan hash guard applies
+to every SQL/file deletion. Daily-layout generations and their shared objects are
+held; no raw-data deletion or automated expiry is introduced.

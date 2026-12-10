@@ -141,3 +141,14 @@ Delivery needs deterministic acceptance evidence, local commands, schema/rights
 record, tested recovery and updated master registers. Source data and local
 runtime files remain ignored. Start Spec013 on a fresh branch after this delivery
 is accepted; do not treat optional cloud deployment as its prerequisite.
+
+
+## SSV-T20 capacity and generated snapshot retention
+
+Follow [the reviewed T20 design](t20_retention_design.md): separate ten-million
+active-history admission, existing-only writable catalog mode, durable archive/
+receipt installation, strict saved-plan deletion guards and idempotent known-file
+cleanup. Verify SQLite/native faults and full backup/restore before operative
+retirement. The initial policy keeps two current/rollback generations plus pins;
+all raw, observed revisions, manifests and audit stay held. No native DDL migration,
+source acquisition, archive expiry, daily-object GC or automation activation.

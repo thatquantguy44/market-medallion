@@ -72,7 +72,9 @@ def _expected_schema():
 
 
 @contextmanager
-def connect(root, manifest, *, approved_use, operation, create=False):
+def connect(root, manifest, *, approved_use, operation, create=False, writable=False):
+    if type(writable) is not bool or (create and writable):
+        raise ValueError("FINRA existing-only catalog write mode is invalid")
     kind = _admit(manifest, approved_use, operation, {"fixture", "transform"})
     root = Path(root)
     source = _json(root / "warehouse.json")
@@ -141,7 +143,9 @@ def connect(root, manifest, *, approved_use, operation, create=False):
     if primary is not None:
         from market_data_pipeline.pipelines.finra_short_sale_volume.io.postgres import connection
 
-        with connection(root, manifest, kind, create=create, publication=True) as database:
+        with connection(
+            root, manifest, kind, create=create or writable, publication=True
+        ) as database:
             yield database
         return
     path = directory / "catalog.sqlite"
@@ -156,7 +160,7 @@ def connect(root, manifest, *, approved_use, operation, create=False):
     connection = None
     try:
         connection = sqlite3.connect(
-            path.resolve().as_uri() + ("?mode=rw" if create else "?mode=ro"),
+            path.resolve().as_uri() + ("?mode=rw" if create or writable else "?mode=ro"),
             uri=True,
             isolation_level=None,
             timeout=10,
@@ -164,7 +168,7 @@ def connect(root, manifest, *, approved_use, operation, create=False):
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys=ON")
         connection.execute("PRAGMA trusted_schema=OFF")
-        if create:
+        if create or writable:
             connection.execute("PRAGMA synchronous=FULL")
         if (
             connection.execute("PRAGMA quick_check").fetchone()[0] != "ok"

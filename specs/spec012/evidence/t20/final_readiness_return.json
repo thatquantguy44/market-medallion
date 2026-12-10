@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "agents/README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md"
+  ],
+  "findings": []
+}

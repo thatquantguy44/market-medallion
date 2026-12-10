@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "tests/test_ssv_backfill_capacity.py",
+    "tests/test_ssv_operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/source.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/acquisition_journal.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_journal.py",
+    "src/market_data_pipeline/shared/postgres.py",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md"
+  ],
+  "findings": [
+    {
+      "id": "T20-CB01",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md: SSV-AC17b/f/g and application locking",
+      "message": "The existing ingestion_lock is a blocking exclusive flock that creates .ingest.lock. It neither provides the promised busy-writer refusal nor excludes acquisition journal writes or Bronze writes. Acquisition holds .acquire.lock across the run, archives under .writer.lock, and takes .ingest.lock only during ingestion. Therefore checking pending source attempts while holding only the ingestion lock can race with a newly started acquisition or an archive preceding its ingestion. Specify nonblocking coordinated locking in the existing order (.acquire, .writer, .ingest, then native writable connection), safe handling of absent optional locks, and checks for RUNNING acquisition journals, unresolved captures and STARTED warehouse attempts while those locks remain held. Add tests that hold each writer lock and prove prompt refusal without filesystem mutation."
+    },
+    {
+      "id": "T20-CB02",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md: SSV-AC17e/f and health archive branch",
+      "message": "The health design says archived generations receive only receipt/archive checksum and envelope verification, while also requiring partial or conflicting frozen rows to fail closed. Existing health obtains this guarantee through publication._verify comparing every typed table with catalog.rows; skipping that path removes the comparison. Row counts alone cannot detect a same-count changed body, wrong table membership or invalid row numbering. Define how archived health validates any residual frozen rows against the original projection without loading archived Parquet tables, for example a bounded canonical frozen-projection digest and membership validation bound into the retirement receipt. Include both partial-row and same-count conflicting-body tests after receipt installation, plus valid zero-row and exact-original cleanup-pending cases."
+    },
+    {
+      "id": "T20-CB03",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md: writable catalog integration and native compatibility",
+      "message": "Specify an existing-only writable catalog opening sequence. catalog.connect(create=True), the current SQLite write mode, calls initialize_catalog on a native primary before yielding; that helper can recreate missing publication identity files or insert a missing publication_identity row. Reusing it directly for apply could repair corrupt identity state before stale-plan or retirement verification, contradicting the stated fail-closed behavior and restriction to intentional retirement mutations. Require complete read-only catalog/identity validation under the writer locks before opening the write connection, or add an existing-only writable connection mode that bypasses initialization. Test missing native publication identity and missing catalog marker cases with before/after fingerprints proving refusal performs no repair."
+    }
+  ]
+}

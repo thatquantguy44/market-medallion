@@ -26,6 +26,20 @@ Read the [common contract](../../docs/securities_finance/contract.md),
 [runbook](../../docs/deployment/ssv_runbook.md) and
 [conformance evidence](evidence/t16_delivery_conformance.json).
 
+## Accepted user-directed extension — SSV-T20
+
+The active publication-history allowance is now10 million logical rows, separate
+from unchanged2m-row/1GiB per-generation bounds. The first verified cleanup archived
+oldest generation49235c42, removed its9 active files/15,845,719 bytes and88,082
+duplicate frozen rows, and retained current plus predecessor. Raw captures,
+revisions, membership, audit and immutable generation metadata are unchanged;
+archived historical readback matches. [Acceptance](t20_acceptance.md),
+[design/policy](t20_retention_design.md) and the
+[runbook](../../docs/deployment/ssv_runbook.md#snapshot-history-capacity-and-retirement--ssv-t20)
+own recovery and manual dry-run/apply. Archives are retained indefinitely in this
+slice; suggested time-based expiry is a later policy decision. SSV-T19 acceptance
+and operative daily-layout adoption remain separate.
+
 ## Current work — SSV-T19
 
 The user selected [immutable daily partition publication](t19_design.md) on
@@ -48,7 +62,8 @@ final publication are verified. Health timing remains explicitly UNKNOWN; no
 recurring automation is activated. Read [acceptance and capacity boundary](backfill_acceptance.md)
 and [machine conformance](evidence/backfill_2026_11_10_12_03/conformance.json).
 The original one-day delivery remains separate. Next engineering: Spec013 OTC-T10;
-further FINRA publications require a catalog-growth capacity review first.
+the catalog-growth boundary at that checkpoint is superseded by SSV-T20 above;
+per-generation row/byte limits still apply.
 
 ## Historical delivery handoff
 

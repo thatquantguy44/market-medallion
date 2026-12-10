@@ -84,6 +84,14 @@ checkpoint remains pending final review/native acceptance; existing operative
 roots have not been opted in. The large-store health-budget boundary in the
 [current handoff](docs/handoffs/project_bootstrap.md#agent-start-here) still applies.
 
+FINRA offline health uses a separate10,000,000 active publication-history row
+allowance. The per-generation2,000,000-row /1GiB limits above are unchanged.
+Manual [snapshot retention](docs/deployment/ssv_runbook.md#snapshot-history-capacity-and-retirement--ssv-t20)
+keeps current/previous generations and verifies archives before cleanup; no
+retention automation is registered. An unfinished committed retention cleanup
+blocks a new publication until the saved cleanup plan completes. Current reads
+remain available; acquisition and schedule access gates are unchanged.
+
 Each destination has an independent atomic current pointer and immutable export
 generations. A failed copy is reported as the additional_exports phase, with
 Dagster retries disabled for that failure; native committed data and audit remain

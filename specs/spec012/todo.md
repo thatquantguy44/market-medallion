@@ -2,10 +2,23 @@
 
 SSV-T01–T16 are implemented and the original one-day delivery is locally
 accepted. SSV-T17/T18 are also complete on `manual_jobs_2026_12_04`; the selected November 10–December 3
-backfill is [independently accepted](backfill_acceptance.md). The new user-directed SSV-T19 is current on
-`feat/finra-immutable-daily-partitions`; OTC-T10 follows this bounded slice.
+backfill is [independently accepted](backfill_acceptance.md). SSV-T20 capacity/retention is accepted on
+`feat/finra-immutable-daily-partitions`; SSV-T19 final acceptance is next, followed
+by OTC-T10.
 See [backfill design](backfill_2026_11_10_12_03.md); dated task evidence below is
 historical. Original tests/files refer to that delivery, not current runtime health.
+
+## SSV-T20 — Ten-million publication history and backed-up snapshot retention
+
+**Depends:** SSV-T17/T18; compatible with the existing SSV-T19 checkpoint.
+**Traces:** SSV-REQ14 / SSV-AC17. Accepted December9,2026.
+[Actual cleanup and verification](t20_acceptance.md).
+
+- [x] Review the bounded [capacity/retention design](t20_retention_design.md).
+- [x] Separate ten-million aggregate history allowance and prove per-generation bounds unchanged.
+- [x] Implement dry-run, archive-backed historical reads and recoverable cleanup with fixture/native tests.
+- [x] Verify actual archive/restore, remove eligible older operative snapshots and record counts/checks.
+- [x] Complete final exact-byte review, docs/register and staged handoff evidence.
 
 ## SSV-T19 — Reuse immutable daily publication partitions
 

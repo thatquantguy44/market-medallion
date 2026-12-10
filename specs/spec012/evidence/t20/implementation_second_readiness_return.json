@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md"
+  ],
+  "findings": [
+    {
+      "id": "T20-FINAL-IR-01",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:538-541 and require_completed_cleanup",
+      "message": "Cleanup completion still relies on visibility after a failed directory fsync. If directory.rmdir() succeeds and bronze._sync(directory.parent) fails, the next apply sees the directory absent and skips that fsync. _durable_commit syncs retired/, parquet/, and root, but never snapshots/. Both retry and require_completed_cleanup can therefore report completion and permit a new head before the snapshot-directory removal is durable. A subsequent power loss can resurrect residual files after the original plan has become stale; later plans then refuse cleanup under the strict receipt-plan guard. Re-sync snapshots/ even when the generation directory is already absent, and establish that durability before publication treats cleanup as complete. Add a fault test where the snapshots-parent fsync fails after successful rmdir and verify retry/publication behavior."
+    }
+  ]
+}

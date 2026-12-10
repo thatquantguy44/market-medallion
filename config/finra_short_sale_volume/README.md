@@ -230,3 +230,14 @@ copies and the optional research artifact. Copies still enforce independent
 A generation can exceed those delivery bounds; native success is retained and the
 copy failure remains explicit. Read/recovery flags for the native snapshot are
 separate from output delivery limits.
+
+
+### Snapshot history allowance and manual retention
+
+Health's `--max-publication-rows` defaults to10,000,000 active logical snapshot
+rows, independently of source state, per-generation rows and bytes. It is a CLI/
+API health budget, not a new acquisition YAML field. The manual
+`snapshot-retention` command creates a saved dry-run plan and requires `--apply
+--plan <file>` for mutation. Keep current/previous snapshots, pin releases as
+needed, retain verified external archives and all raw/source revision/audit data.
+See the [runbook](../../docs/deployment/ssv_runbook.md#snapshot-history-capacity-and-retirement--ssv-t20).

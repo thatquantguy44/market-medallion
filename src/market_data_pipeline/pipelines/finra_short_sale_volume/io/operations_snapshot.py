@@ -21,7 +21,6 @@ from market_data_pipeline.pipelines.finra_short_sale_volume.io import (
     replay_archive,
 )
 from market_data_pipeline.pipelines.finra_short_sale_volume.io import warehouse as store
-from market_data_pipeline.pipelines.finra_short_sale_volume.io.daily_partitions import logical_rows
 
 
 def _bounded(value, low, high):
@@ -209,12 +208,22 @@ def _warehouse(root, manifest, shared, receipts, max_rows, max_total_bytes):
         return state, results
 
 
-def _publications(root, manifest, shared, max_rows, max_total_bytes):
+def _publications(root, manifest, shared, max_rows, max_total_bytes, *, max_publication_rows=None):
+    from market_data_pipeline.pipelines.finra_short_sale_volume import snapshot_retention
+
+    history_limit = max_rows if max_publication_rows is None else max_publication_rows
+    _bounded(history_limit, 1, 10_000_000)
     status = dict(
         status="NOT_PUBLISHED",
         current_generation_id=None,
         pending_generation_ids=[],
         generations=[],
+        active_logical_rows=0,
+        max_publication_rows=history_limit,
+        archived_logical_rows=0,
+        active_generations=0,
+        archived_generations=0,
+        retention_cleanup_pending=[],
     )
     if not (root / "parquet").exists() and not (root / "parquet.json").exists():
         return status, {}, {}
@@ -226,23 +235,54 @@ def _publications(root, manifest, shared, max_rows, max_total_bytes):
         count = db.execute("SELECT COUNT(*) FROM generations").fetchone()[0]
         if count > 1000:
             raise ValueError("FINRA operations generation budget exceeded")
-        total_rows = db.execute("SELECT COUNT(*) FROM snapshot_rows").fetchone()[0]
         records = [
             catalog.get(db, item[0])
             for item in db.execute("SELECT generation_id FROM generations ORDER BY ordinal")
         ]
-        # Charge every retained generation's logical rows before loading any table.
-        # Daily references reduce disk duplication, not the health-work budget.
-        total_rows += sum(
-            logical_rows(r["manifest"]) for r in records if r["manifest"].get("layout") == LAYOUT
-        )
-        if total_rows > max_rows:
+        archived = snapshot_retention.receipt_ids(root, records)
+        totals = {r["generation_id"]: snapshot_retention.logical_rows(r) for r in records}
+        total_rows = sum(rows for gid, rows in totals.items() if gid not in archived)
+        if total_rows > history_limit:
             raise ValueError("FINRA operations frozen row budget exceeded")
+        stored = dict(
+            db.execute("SELECT generation_id,COUNT(*) FROM snapshot_rows GROUP BY generation_id")
+        )
+        if set(stored) - set(totals):
+            raise ValueError("FINRA publication frozen rows have no generation")
+        for record in records:
+            gid = record["generation_id"]
+            expected = 0 if record["manifest"].get("layout") == LAYOUT else totals[gid]
+            if gid not in archived and stored.get(gid, 0) != expected:
+                raise ValueError("FINRA publication frozen membership differs")
+        status.update(
+            active_logical_rows=total_rows,
+            archived_logical_rows=sum(totals[g] for g in archived),
+            active_generations=len(records) - len(archived),
+            archived_generations=len(archived),
+        )
         previous = None
         for record in records:
             if record["previous_id"] != previous:
                 raise ValueError("FINRA health publication chain mismatch")
             previous = record["generation_id"]
+            if previous in archived:
+                snapshot_retention.receipt(root, db, record)
+                pending_cleanup = snapshot_retention.cleanup_pending(
+                    root, record, stored.get(previous, 0)
+                )
+                if pending_cleanup:
+                    status["retention_cleanup_pending"].append(previous)
+                status["generations"].append(
+                    dict(
+                        generation_id=previous,
+                        state=record["state"],
+                        ordinal=record["ordinal"],
+                        published_at=record["published_at"],
+                        storage="ARCHIVED",
+                        cleanup_pending=pending_cleanup,
+                    )
+                )
+                continue
             final = root / "parquet/snapshots" / previous
             stage = root / "parquet/.staging" / previous
             tables = publication._verify(
@@ -296,6 +336,7 @@ def read_snapshot(
     operation,
     max_captures=1000,
     max_rows=250000,
+    max_publication_rows=10_000_000,
     max_bytes=20 * 1024**2,
     max_total_bytes=128 * 1024**2,
     max_files=50000,
@@ -306,6 +347,7 @@ def read_snapshot(
     for value, high in (
         (max_captures, 10000),
         (max_rows, 2000000),
+        (max_publication_rows, 10_000_000),
         (max_bytes, 1024**3),
         (max_total_bytes, 2 * 1024**3),
         (max_files, 100000),
@@ -333,7 +375,12 @@ def read_snapshot(
             root, manifest, kind, max_runs=max_runs, max_events=max_events
         )
         published, capture_refs, version_refs = _publications(
-            root, manifest, shared, max_rows, max_total_bytes
+            root,
+            manifest,
+            shared,
+            max_rows,
+            max_total_bytes,
+            max_publication_rows=max_publication_rows,
         )
         if set(capture_refs) - set(receipts) or set(version_refs) - {
             r["version_id"] for r in state["versions"]

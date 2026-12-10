@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md"
+  ],
+  "findings": [
+    {
+      "id": "T20-FINAL-CODEBASE-01",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py:120-161; src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:279-299",
+      "message": "Archived historical reads extract every archive member before checking the caller's per-generation row/byte budget. publication._verify enters restored() at line128; restored writes all Parquet bytes, and only the recursive verifier checks manifest counters against max_rows/max_bytes. A valid retired generation approaching1GiB therefore expands fully into temporary storage even when published/read uses the default128MiB allowance or a deliberately smaller bound. Active generations reject those manifest counters before reading their tables. Preflight the immutable manifest counters against the supplied limits before restoration, or pass/enforce those limits in restored(); add an archived-read regression proving an over-budget request refuses before extraction begins."
+    }
+  ]
+}

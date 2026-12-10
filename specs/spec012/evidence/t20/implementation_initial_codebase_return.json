@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/shared/postgres.py",
+    "tests/test_ssv_snapshot_retention.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/config.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "docs/development/elephant_goldfish.md",
+    "README.md",
+    "agents/README.md"
+  ],
+  "findings": [
+    {
+      "id": "T20-FINAL-CD-01",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:436; _records and receipt_ids; src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py:158-169",
+      "message": "Receipt installation can leave a durable temporary file that permanently prevents automatic recovery. bronze._put creates .write-<uuid>.tmp inside parquet/retired, links the canonical receipt, and fsyncs that directory before unlinking the temporary entry. A process crash between that fsync and unlink leaves both entries; the temporary unlink also receives no subsequent directory fsync. Both retirement inventory readers reject every non-generation filename, so health, publication and retrying the original saved plan then fail on the legitimate .write temporary. Existing receipt fault injection runs only after _put has completed its finally block and misses this window. Make receipt installation recoverable across its internal staging/link/fsync/unlink boundaries while retaining refusal of genuinely unknown or unsafe entries."
+    },
+    {
+      "id": "T20-FINAL-CD-02",
+      "severity": "Major",
+      "scope": "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py:_report and _receipt archive-overlap checks; publication.py:_gate",
+      "message": "The external-archive boundary is bypassable through the public Python API when root is relative or contains unresolved '..' components. _safe makes archive_directory absolute and normalized, while publication._gate returns root without normalization; Path.is_relative_to performs lexical comparison. Consequently a relative root such as Path('data/store') with its absolute data/store/archives destination passes both overlap checks, and apply can install archives inside the source root before retiring active copies. The same mismatch exists during receipt validation. CLI configuration resolves roots, but plan/apply themselves accept these other valid Path forms. Compare normalized absolute roots and archive paths, and characterize relative/unresolved-root overlap refusal."
+    }
+  ]
+}

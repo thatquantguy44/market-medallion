@@ -205,3 +205,58 @@ copies and the optional research artifact. Copies still enforce independent
 A generation can exceed those delivery bounds; native success is retained and the
 copy failure remains explicit. Read/recovery flags for the native snapshot are
 separate from output delivery limits.
+
+
+## Snapshot history capacity and retirement — SSV-T20
+
+Offline `health` and raw `retention-dry-run` use a separate
+`--max-publication-rows` allowance, default and ceiling **10,000,000 active logical
+snapshot rows**. Existing `--max-state-rows` and each generation's row/byte bounds
+remain independent (ceilings 2,000,000 rows /1GiB). Archived generations retain
+metadata but do not consume active publication-history rows. Health still checks
+archive receipts, archive checksums and zero-or-exact residual frozen rows.
+
+Generated snapshot retention is separate from raw-data `PRESERVE_ALL`. The initial
+policy keeps the current and previous generations, explicit pins, all pending
+publications and daily-layout generations. It archives older eligible legacy
+snapshots, verifies exact typed restoration, then removes active snapshot files
+and their duplicate `snapshot_rows` bodies. Bronze, source versions/membership,
+acquisition journals, audit records and immutable generation manifests remain.
+No schedule automatically runs retention or deletes archives.
+
+Create and inspect a saved dry-run plan before applying the user-authorized policy:
+
+```bash
+./scripts/run_finra_short_sale_volume.sh snapshot-retention   --config config/finra_short_sale_volume/pipeline.local.yml   --archive-directory "$PWD/data/backups/finra-snapshot-archives"   --keep-last 2 > /private/tmp/finra-snapshot-retention-plan.json
+./scripts/run_finra_short_sale_volume.sh snapshot-retention   --config config/finra_short_sale_volume/pipeline.local.yml   --apply --plan /private/tmp/finra-snapshot-retention-plan.json
+```
+
+`--pin-generation-id` can be repeated during dry-run. Apply takes only the saved
+plan; it refuses a changed head/policy, missing/unsafe locks, RUNNING acquisition,
+unresolved capture, STARTED source attempt or pending publication. All three
+existing regular `.acquire.lock`, `.writer.lock`, `.ingest.lock` files are required;
+retention never initializes missing lock/catalog identity state. Archive paths must
+be outside the source root and contain no symlink components.
+
+Archive files are durably installed before immutable receipts under
+`parquet/retired/`, before transactional frozen-row deletion and known-file cleanup.
+Receipt stages stay outside the canonical inventory and remain held after a hard
+crash. Every destructive continuation reestablishes archive/receipt durability,
+including retries after a failed fsync. Source/archive overlap checks normalize
+absolute paths and filesystem aliases. Interrupted application resumes with the **same plan**; complete it before another
+publication. Publication refuses an unfinished cleanup so the saved head remains
+stable. Current reads still work. Later sweeps skip already-complete archived
+generations without deleting under a different receipt plan.
+
+Historical `published --generation-id <id>` validates and reads the archived typed
+files in a private temporary directory. It never repoints the current generation.
+Retain and back up the archive directory together with source metadata: the new
+reader and those archives are required after retirement. Missing/corrupt archives
+refuse. Rollback/recovery uses the verified FINRA-only backup or compatible
+archive-backed read; do not remove receipts or alter current.json manually.
+
+Recommended next policy review: retain recent recovery archives for90days,
+monthly checkpoints for12months and pinned research/acceptance releases
+indefinitely. This is a recommendation, not implemented archive expiry. The first
+cleanup retains all verified archives indefinitely and only removes redundant
+active snapshot copies. Daily partition object garbage collection is deferred.

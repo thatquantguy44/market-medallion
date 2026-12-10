@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "tests/test_ssv_backfill_capacity.py",
+    "tests/test_ssv_operations.py",
+    "src/market_data_pipeline/shared/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py"
+  ],
+  "findings": [
+    {
+      "id": "T20-IR-01",
+      "severity": "Major",
+      "scope": "specs/spec012/t20_retention_design.md:39-45,52-56,93",
+      "message": "Specify durable creation of parquet/retired before the first retirement commit. Current catalog initialization creates no retired directory. Fsyncing a receipt and its immediate parent does not durably install a newly created retired directory entry in parquet. Require safe creation through the existing durable _publish_directory helper, or explicit fsync of parquet after mkdir, before any receipt authorizes SQL/file deletion. Otherwise a power failure can lose the retirement directory after cleanup; the saved plan cannot resume because its receipt is absent and orphan reuse requires the original frozen rows. Add a first-retirement ordering assertion covering persistence of the retired directory entry."
+    }
+  ]
+}

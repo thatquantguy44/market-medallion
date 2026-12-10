@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "specs/spec012/t20_retention_design.md"
+  ],
+  "context": [
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py"
+  ],
+  "inputs": {
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "specs/spec012/t20_retention_design.md": "b38912b85b173ab9f8576b60e5c924755a0802a54b4c1c8326c69181ea115294",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py": "00a8438d98497c71e8e4108a7c53d849f9a1816d2505dfd40317c26845d3d253",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py": "2f964f31c03acc1227de2964d3f001fc682083ef374359095c54c70d2cbc391e",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py": "8328569fc4d06282a347c76cfee951237156118d560b5ce9425d07031e6d0447"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec012/t20_retention_design.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t20_design_final_codebase",
+      "report": "specs/spec012/evidence/t20/design_final_codebase_details_return.json",
+      "report_sha256": "60b7bf1b30af33f374e10ec6742bdd2f3ec750e3b8bf0e6e990671a33b0957a4",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec012/t20_retention_design.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t20_design_final_readiness",
+      "report": "specs/spec012/evidence/t20/design_final_implementation_readiness_return.json",
+      "report_sha256": "05172a574e3bc451f7ceaf4c2a63a85fca0b76b77cb7854abefb0e9583342ab6",
+      "resolutions": {}
+    }
+  ]
+}

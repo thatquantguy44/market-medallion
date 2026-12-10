@@ -52,6 +52,7 @@ def main(argv=None):
         "acquire",
         "health",
         "retention-dry-run",
+        "snapshot-retention",
     ):
         command = commands.add_parser(name)
         command.add_argument("--config", required=True, type=Path)
@@ -67,10 +68,17 @@ def main(argv=None):
             command.add_argument("--policy", type=Path)
             command.add_argument("--max-captures", type=int, default=1000)
             command.add_argument("--max-state-rows", type=int, default=250000)
+            command.add_argument("--max-publication-rows", type=int, default=10_000_000)
             command.add_argument("--max-total-bytes", type=int, default=128 * 1024 * 1024)
             command.add_argument("--max-files", type=int, default=50000)
             command.add_argument("--max-runs", type=int, default=1000)
             command.add_argument("--max-events", type=int, default=10000)
+        if name == "snapshot-retention":
+            command.add_argument("--archive-directory", type=Path)
+            command.add_argument("--keep-last", type=int)
+            command.add_argument("--pin-generation-id", action="append", default=[])
+            command.add_argument("--apply", action="store_true")
+            command.add_argument("--plan", type=Path)
         if name == "export-research":
             command.add_argument("--destination", required=True, type=Path)
             command.add_argument("--output-use", required=True)
@@ -153,11 +161,40 @@ def main(argv=None):
             result = migrate(
                 config.root, load_settings(args.postgres_config), config.manifest, **shared
             )
+        elif args.command == "snapshot-retention":
+            from market_data_pipeline.pipelines.finra_short_sale_volume import snapshot_retention
+
+            if args.apply:
+                if (
+                    args.plan is None
+                    or args.archive_directory is not None
+                    or args.keep_last is not None
+                    or args.pin_generation_id
+                ):
+                    raise ValueError("Apply requires only a saved retention plan")
+                result = snapshot_retention.apply(
+                    config.root,
+                    config.manifest,
+                    **shared,
+                    planned=json.loads(_read(args.plan, 1024**2)),
+                )
+            else:
+                if args.plan is not None or args.archive_directory is None:
+                    raise ValueError("Dry-run requires an archive directory")
+                result = snapshot_retention.plan(
+                    config.root,
+                    config.manifest,
+                    **shared,
+                    archive_directory=args.archive_directory,
+                    keep_last=2 if args.keep_last is None else args.keep_last,
+                    pinned_generation_ids=args.pin_generation_id,
+                )
         elif args.command in ("health", "retention-dry-run"):
             options = dict(
                 policy=operations.load_policy(args.policy) if args.policy else None,
                 max_captures=args.max_captures,
                 max_rows=args.max_state_rows,
+                max_publication_rows=args.max_publication_rows,
                 max_total_bytes=args.max_total_bytes,
                 max_bytes=config.max_bytes,
                 max_files=args.max_files,
