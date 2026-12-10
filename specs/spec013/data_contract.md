@@ -1,9 +1,9 @@
 # FINRA OTC transparency data contract
 
-**Version:** v4 exact fixture Gold. **Reviewed:** 2026-12-02.
-**Runtime status:** T01–T09 offline, including Bronze, immutable versions,
-complete replacement membership, explicit migration, clocks and current/as-of
-Gold. Real acquisition, Parquet and jobs remain pending.
+**Version:** v5 exact typed fixture snapshots. **Reviewed:** 2026-12-09.
+**Runtime status:** T01–T10 offline, including Bronze, immutable versions,
+complete replacement membership, migration, clocks, current/as-of Gold and atomic
+typed snapshots. OTC-T11 archived replay is next. Real acquisition and jobs remain pending.
 Read [Spec013](README.md) and the
 [program contract](../../docs/securities_finance/contract.md). Normalized names
 and broader schema below remain design decisions; current endpoint conformance is pending.
@@ -422,3 +422,45 @@ specification; no sibling repository changes are part of this pipeline delivery.
 warehouse, immutable legacy seals, exact tokens and capture cutoffs. Explicit root
 binding selects native relational tables with no SQLite fallback. The operative
 OTC primary is empty and grants no real source access.
+
+
+## OTC-T10 typed fixture snapshots
+
+Implemented under OTC-REQ10 / OTC-AC10 / common C07. The normative
+[design](t10_design.md), [ordered physical schemas](t10_schema.md) and
+[acceptance](t10_acceptance.md) own this explicit publication path.
+`publication.publish/read/recover` and the three corresponding CLI commands
+require fixture admission before storage access; every real profile remains denied.
+New snapshots require complete selected fixture coverage, including the latest
+attempt. Complete empty is distinct from missing, partial or degraded.
+
+The four immutable tables are participants, populations, combined and coverage.
+Participant quantities use decimal128(38,0), aggregates/exact ratio structs use
+decimal256(76,0); original tokens/IDs remain strings, dates date32, observed clocks
+UTC microseconds. Canonical record_json supplements typed columns. Every read
+reconstructs expected typed tables from frozen Gold and compares every value,
+schema metadata and immutable receipt. Decimal conversion never passes through float.
+
+A separate derivative `parquet/catalog.sqlite` records frozen generations for
+both source backends. It is not a source warehouse or native fallback. Source v2,
+root/backend identity and the nonblocking existing writer lock are required even
+for historical reads/recovery. PostgreSQL source DDL/identity/tables stay unchanged.
+C07 stages/fsyncs all files, commits frozen facts, finalizes/fsyncs the directory,
+atomically selects current, then marks PUBLISHED. Recovery uses those committed
+facts despite later ingestion; historical reads never move current. Readers refuse
+unresolved catalog transaction guards/journals; writer recovery first verifies a
+private rollback copy against independent ownership and durable logical hashes.
+SQLite journal provenance is not asserted: schema-compatible recovery is admitted
+only when its full logical state equals an owned guarded before/after state.
+
+Finite limits: participants1–10,000; requested partitions<=312; canonical body,
+aggregate Arrow buffers and aggregate physical Parquet bytes each<=caller1–64MiB;
+metadata<=1MiB; catalog<=256MiB and<=100 generations. Footer-declared uncompressed
+column bytes<=4 times caller byte bound, Thrift strings<=1MiB/containers<=100,000,
+and typed decoding uses one-row batches with exact expected-value comparison.
+Before initial ownership or a new stage, bounded in-memory encoding validates the
+actual aggregate Parquet bytes as well as canonical/Arrow budgets. File writes use
+fully encoded bounded buffers; no oversized physical file is written then rejected.
+Unknown artifacts, unsafe/symlink paths, bad hashes/schema, legacy source, bad
+budgets and source outages refuse. No retention deletion, replay, acquisition,
+source-schema expansion, native migration or job activation is introduced.

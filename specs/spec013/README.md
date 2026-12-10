@@ -1,9 +1,9 @@
 # Spec 013 — FINRA ATS and non-ATS transparency
 
-**Status:** OTC-T01–T09 implemented offline. Six invented profiles, identity,
-immutable Bronze, versioned membership, current/as-of CLI and exact scoped Gold
-features. T08 passed full CI; T09 is local work on its separate branch.
-**Reviewed:** 2026-12-02. **Delivery order:** 3 of 5.
+**Status:** OTC-T01–T10 implemented offline. Six invented profiles, identity,
+immutable Bronze, versioned membership, current/as-of Gold and explicit atomic
+typed snapshots. OTC-T11 archived replay is next; actual source conformance remains open.
+**Reviewed:** 2026-12-09. **Delivery order:** 3 of 5.
 **Pipeline ID:** `finra-otc-transparency`.
 **Package:** `src/market_data_pipeline/pipelines/finra_otc_transparency/`.
 
@@ -48,9 +48,15 @@ share/trade fractions, weighted attribution coverage and combined ATS fractions
 only for complete matching security/week/tier populations. Missing counterparts
 withhold combined totals/ratios; zero denominators yield null with an explicit
 reason. The read-only `gold` API/CLI uses one selected v2 membership and preserves
-all value/membership lineage. See [acceptance](t09_acceptance.md). T10 typed
-snapshots are next. Real acquisition, provider vintages, Parquet, replay service
-and Dagster jobs remain pending. Cutoffs describe observed capture knowledge under
+all value/membership lineage. See [acceptance](t09_acceptance.md).
+
+[T10 typed snapshots](t10_acceptance.md) freeze four exact Parquet tables from
+explicit complete fixture partitions on SQLite or the bound PostgreSQL primary.
+The independent derivative catalog and C07 recovery retain committed frozen facts
+through interruptions; source tables and raw bytes stay unchanged.
+[Physical schemas](t10_schema.md) preserve decimal counts, exact fractions, IDs,
+source date precision and capture clocks. OTC-T11 archived replay is next.
+Real acquisition, provider vintages, replay service and Dagster jobs remain pending. Cutoffs describe observed capture knowledge under
 the current transform; they do not reconstruct historical provider publication.
 
 Run the actual offline checks:
@@ -155,7 +161,8 @@ pipelines/finra_otc_transparency/
   data/gold.py                 # complete-population research features
   io/bronze.py / warehouse.py / history.py / history_read.py
   io/legacy.py / migration.py   # preserved v1 reader and explicit v2 migration
-  io/parquet.py                # pending T10
+  data/snapshot.py / io/parquet.py  # exact four-table typed codec
+  io/snapshot_catalog.py / publication.py  # derivative journal and C07 recovery
   pipeline.py / replay.py / operations.py / research_export.py
   cli.py / __main__.py / dagster_defs.py
 tests/fixtures/finra_otc_transparency/  # invented data only
@@ -182,6 +189,32 @@ both products; an absent counterpart remains unavailable):
 
 Gold also accepts `--as-of`, `--as-of-sequence` and `--max-rows`. It requires
 explicit v1 migration, while legacy `inspect` remains available.
+
+## Explicit typed snapshots
+
+Publish only selected complete invented populations from an existing v2 root:
+
+```bash
+.venv/bin/python -m market_data_pipeline.pipelines.finra_otc_transparency publish-snapshot \
+  --root /path/to/invented-otc-root --invented-fixture \
+  --partition 2026-10-19:ATS_WEEKLY_DETAIL:T1 \
+  --partition 2026-10-19:NON_ATS_WEEKLY_DETAIL:T1
+.venv/bin/python -m market_data_pipeline.pipelines.finra_otc_transparency snapshot \
+  --root /path/to/invented-otc-root --invented-fixture
+.venv/bin/python -m market_data_pipeline.pipelines.finra_otc_transparency recover-snapshot \
+  --root /path/to/invented-otc-root --invented-fixture
+```
+
+`publish-snapshot` also accepts `--as-of` / `--as-of-sequence`; `snapshot` accepts
+`--generation-id` for a published historical generation without repointing current.
+All three accept strict `--max-rows` (1–10,000) and `--max-bytes` (1–64MiB).
+They return the full frozen Gold plus generation/manifest/coverage metadata.
+Exit0 means PUBLISHED with no pending recovery; exit2 means coherent content with
+pending recovery; exit1 is a sanitized storage/request error. Reads never initialize
+or repair. Recover verifies frozen files and finishes a committed generation before
+any new publication; keep all catalog, identity, generation files and source backups.
+Do not manually edit the pointer or discard journals/guards. No automatic snapshot
+is added to ingestion and no job or provider access is activated.
 
 ## Verification commands and proposed local usage
 
@@ -264,4 +297,5 @@ expansion. Keep NAAIM paused and other pipeline runtime configuration independen
 
 Native PostgreSQL primary storage is accepted under [Spec019 PG-T07](postgres_primary_contract.md):
 50 native checks pass; the operative namespace is initialized with zero observations.
-T09 venue features and real source conformance remain open.
+T09 exact Gold and T10 typed snapshots are implemented offline.
+OTC-T11 archived replay is next; actual source conformance remains open.

@@ -6,7 +6,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from market_data_pipeline.pipelines.finra_otc_transparency import pipeline
+from market_data_pipeline.pipelines.finra_otc_transparency import pipeline, publication
 from market_data_pipeline.pipelines.finra_otc_transparency.catalog import (
     PROFILES,
     select_partitions,
@@ -51,6 +51,9 @@ def main(argv=None):
         "history",
         "migrate-warehouse",
         "migrate-postgres",
+        "publish-snapshot",
+        "snapshot",
+        "recover-snapshot",
     ):
         command = commands.add_parser(name)
         command.add_argument("--root", type=Path, required=True)
@@ -86,6 +89,11 @@ def main(argv=None):
             command.add_argument("--max-captures", type=int, default=1000)
         elif name == "migrate-postgres":
             command.add_argument("--postgres-config", type=Path, required=True)
+        elif name in ("snapshot", "recover-snapshot"):
+            command.add_argument("--max-rows", type=int, default=10000)
+            command.add_argument("--max-bytes", type=int, default=64 * 1024**2)
+            if name == "snapshot":
+                command.add_argument("--generation-id")
         else:
             command.add_argument(
                 "--partition",
@@ -97,6 +105,8 @@ def main(argv=None):
                 command.add_argument("--max-versions", type=int, default=10000)
             else:
                 command.add_argument("--max-rows", type=int, default=10000)
+            if name == "publish-snapshot":
+                command.add_argument("--max-bytes", type=int, default=64 * 1024**2)
             command.add_argument("--as-of")
             command.add_argument("--as-of-sequence", type=int)
     args = parser.parse_args(argv)
@@ -159,6 +169,14 @@ def main(argv=None):
             value = pipeline.migrate_warehouse(
                 args.root, approved_use=fixture_use(), max_captures=args.max_captures
             )
+        elif args.command in ("snapshot", "recover-snapshot"):
+            options = dict(
+                approved_use=fixture_use(), max_rows=args.max_rows, max_bytes=args.max_bytes
+            )
+            if args.command == "snapshot":
+                value = publication.read(args.root, generation_id=args.generation_id, **options)
+            else:
+                value = publication.recover(args.root, **options)
         else:
             selections = []
             for token in args.partition:
@@ -169,7 +187,17 @@ def main(argv=None):
                     dict(zip(("reporting_week_start", "product", "tier"), fields, strict=True))
                 )
             selected = select_partitions(selections)
-            if args.command == "history":
+            if args.command == "publish-snapshot":
+                value = publication.publish(
+                    args.root,
+                    partitions=selected,
+                    approved_use=fixture_use(),
+                    as_of=args.as_of,
+                    as_of_sequence=args.as_of_sequence,
+                    max_rows=args.max_rows,
+                    max_bytes=args.max_bytes,
+                )
+            elif args.command == "history":
                 value = pipeline.observation_history(
                     args.root,
                     partitions=selected,
@@ -195,7 +223,7 @@ def main(argv=None):
         )
         return 1
     print(json.dumps(value, ensure_ascii=False, sort_keys=True))
-    if failed_exports(value):
+    if failed_exports(value) or value.get("recovery_required", False):
         return 2
     return (
         0

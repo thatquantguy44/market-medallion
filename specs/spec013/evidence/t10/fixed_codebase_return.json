@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "agents/agent-skills/skills/code-review-and-quality/SKILL.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "specs/spec013/t10_design.md",
+    "specs/spec013/t10_schema.md",
+    "specs/spec013/data_contract.md",
+    "docs/securities_finance/contract.md",
+    "specs/spec013/postgres_primary_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/versions.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "src/market_data_pipeline/shared/postgres.py",
+    "pyproject.toml",
+    "requirements-dev.lock"
+  ],
+  "findings": [
+    {
+      "id": "OTC-T10-CB-R2-01",
+      "severity": "Major",
+      "scope": "specs/spec013/t10_design.md — Independent catalog ownership and hot recovery",
+      "message": "Copy rollback plus before/after logical fingerprints establishes an allowed resulting state, but does not establish journal ownership. A journal from another catalog with the same physical schema can restore only generation-table pages to an identical empty population, leaving this catalog's separate identity page intact; the copied database then matches guard.before and the proposed procedure permits live rollback. SQLite journals contain page images and a checksum nonce, without this catalog_id or operation_id ([official format](https://www.sqlite.org/fileformat2.html#the_rollback_journal)). Thus the promised rejection of a foreign journal with our guard, leaving every live byte unchanged, is stronger than the specified mechanism. Specify an ownership mechanism that supports that guarantee, or explicitly redefine acceptance around verified logical-state equivalence and test the compatible foreign-journal case."
+    },
+    {
+      "id": "OTC-T10-CB-R2-02",
+      "severity": "Nit",
+      "scope": "specs/spec013/t10_design.md — Public envelopes and selectors",
+      "message": "Explicitly assign CLI exit 2 to status=PUBLISHED with recovery_required=true. This valid combination occurs when the current or explicitly selected historical generation is published while a newer COMMITTED generation awaits recovery. The envelope definition permits it, but the exit-code text explicitly covers only PUBLISHED without recovery and status RECOVERY_REQUIRED."
+    }
+  ]
+}

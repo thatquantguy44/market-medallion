@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "agents/agent-skills/skills/code-review-and-quality/SKILL.md",
+    "agents/quantsmith.reference.json",
+    "specs/spec013/t10_design.md",
+    "specs/spec013/data_contract.md",
+    "docs/securities_finance/contract.md",
+    "specs/spec013/postgres_primary_contract.md",
+    "specs/spec013/t09_design.md",
+    "specs/spec013/README.md",
+    "specs/spec013/plan.md",
+    "specs/spec013/todo.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py",
+    "src/market_data_pipeline/shared/postgres.py"
+  ],
+  "findings": [
+    {
+      "id": "IR-T10-01",
+      "severity": "Major",
+      "scope": "specs/spec013/t10_design.md:78-108",
+      "message": "The four Arrow schemas are not yet defined sufficiently to implement a stable exact typed contract. The document specifies broad type families, but leaves column names/order/nullability, nested struct layouts and metadata values to the implementer. For example, population partition fields, attribution coverage, ratio_status maps and coverage publication/latest_attempt descriptors could become nested structs, flattened columns or record_json-only fields while satisfying the current prose. Define each table's exact fields, nested children, nullability and required metadata, including empty-table schemas and which source fields remain only in record_json. Otherwise schema fingerprints and typed-column round-trip tests merely certify whichever schema the implementation invents."
+    },
+    {
+      "id": "IR-T10-02",
+      "severity": "Major",
+      "scope": "specs/spec013/t10_design.md:56-71,112-139",
+      "message": "Hot-journal recovery requires storage identity validation before normal SQLite rollback, but the design does not define a side-effect-free way to establish that identity. Opening a hot catalog normally can trigger rollback before application/schema/UUID checks run. The unspecified owner.json is not yet an independent identity contract, and it is unclear whether it exists before partial initialization or partial stage writes. Specify the durable identity artifact and its exact binding, the pre-open validation sequence, owner creation ordering, and allowed journal/stage states. Add a recovery assertion that foreign or identity-mismatched catalogs with rollback journals are rejected without changing any bytes."
+    },
+    {
+      "id": "IR-T10-03",
+      "severity": "Major",
+      "scope": "specs/spec013/t10_design.md:16-24,118-142",
+      "message": "The public result contract remains undecided: read/recover have no complete signatures, and none of the three APIs defines its returned envelope or CLI status/exit mapping. This matters at the pointer-before-mark boundary, where readable COMMITTED content must expose recovery_required without implying that the publication journal is PUBLISHED. Define required result fields, status/published_at behavior for that boundary, idempotent publish/recover results, and NOT_PUBLISHED behavior; also state which selectors/cutoffs each CLI command accepts. These decisions are needed for independent CLI acceptance assertions and to preserve C07's success-watermark distinction."
+    }
+  ]
+}

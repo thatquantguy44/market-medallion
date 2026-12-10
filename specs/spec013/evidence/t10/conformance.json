@@ -1,0 +1,26 @@
+{
+  "status": "PASSED",
+  "origin": "INVENTED_FIXTURE",
+  "profiles": 6,
+  "participant_rows": 18,
+  "generations": 3,
+  "source_tables": 10,
+  "source_table_hashes": {
+    "otc2_attempts": "35c3dc4e2d48207fcfc7410095382b0b10b4afaa93024651a527c7bd02bdeb3e",
+    "otc2_members": "ed7714edf82568003751d3443fd1b4efb38fa2a58f8b598997b11b6abae58e0a",
+    "otc2_migrations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "otc2_snapshots": "f8b3690a0afd2ec52e47d57241a263263344da4b242cb892b65670e36414d1bc",
+    "otc2_versions": "91f32d2fec6411fce3daf53258e1071411da4dbe7d742526e3404e28cc6ffd29",
+    "otc_attempts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "otc_metadata": "2df124cadc671ce85e1b16d12900ef73d1ab19e20eb0ab8e9ce5189f66567728",
+    "otc_publications": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "otc_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "primary_identity": "920e1e1eedd71605d8922730bc059163ef936f92acbd6ebf9ff7cbf23b2c9192"
+  },
+  "old_generation_files_unchanged": 6,
+  "raw_files_unchanged": 41,
+  "installed_import": "/private/tmp/otc-t10-wheel-20261209/lib/python3.12/site-packages/market_data_pipeline/__init__.py",
+  "native_recovery_frozen_50_despite_70": true,
+  "native_no_sqlite_fallback": true,
+  "root": "data/operations/otc-t10-2026-12-09/conformance-f099c8ad78"
+}

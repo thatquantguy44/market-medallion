@@ -1,0 +1,10 @@
+{
+  "prior_record": "specs/spec013/evidence/t10/prior_t09_review.json",
+  "prior_sha256": "a4f2f0dc18000112e52a8fcae1f7e39c3019ba9ea850890524f0c52fcb425bf3",
+  "current_record": "specs/spec013/evidence/t09/review.json",
+  "current_sha256": "6ec19e541abde432c679fd8e6a32c5c2e86fd93e43f3d55954bb7c0ae403a330",
+  "final_review": "specs/spec013/evidence/t10/review.json",
+  "final_sha256": "3352d3481bb407d7b7a23e07d6acf01bd52d32978f722278afd7803c5729a5fb",
+  "required_inputs": 47,
+  "basis": "Actual fresh final reviewers read the complete changed T10 and affected T09 scope. Prior native findings and decisions are preserved in the original report files and resolutions.md."
+}

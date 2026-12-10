@@ -1,12 +1,12 @@
 # Tasks — FINRA OTC transparency
 
-**OTC-T01–T09 and fixture Checkpoints A/B/C are implemented offline.** T08 passed
-full CI; T09 exact Gold has local verification on its separate branch.
-T10–T16 remain not started.
+**OTC-T01–T10 and fixture Checkpoints A/B/C are implemented offline.**
+T10 adds explicit exact typed snapshots and C07 frozen recovery; OTC-T11 is next.
+T11–T16 remain not started.
 See [Checkpoint A](checkpoint_a.md) and [source review](source_review.md). Code paths are relative to
 `src/market_data_pipeline/pipelines/finra_otc_transparency/`. Each is S/M and
 limited to five likely files; split growing tasks before implementation. Commands
-under T01–T09 identify actual tests; T10+ commands remain future targets.
+under T01–T10 identify actual tests; T11+ commands remain future targets.
 
 ## OTC-T01 — Resolve source route and reuse contract
 
@@ -120,12 +120,16 @@ and [bounded EGM record](evidence/t09/review.json) record the implementation.
 ## OTC-T10 — Publish atomic typed snapshots
 
 **Depends:** OTC-T09; **traces:** OTC-REQ10 / OTC-AC10.
-- [ ] Preserve counts, context and identity fields through typed Parquet round-trip.
-- [ ] Advance one current pointer only after all requested partition writes succeed.
+- [x] Preserve counts, context and identity fields through typed Parquet round-trip.
+- [x] Advance one current pointer only after all requested partition writes succeed.
 **Verify:** readback/schema fingerprint and common-C07 failure injection at
 staging, DB commit, file finalization, pointer publication and final journal
 marking; restart selects one coherent generation without a false success watermark.
-**Files:** `io/parquet.py`, `pipeline.py`, `tests/test_otc_parquet.py`.
+[Acceptance](t10_acceptance.md) records all-six fixture/native/CLI/wheel checks,
+real process exits, guarded hot recovery and unchanged source state.
+**Files:** `data/snapshot.py`, `io/parquet.py`, `io/snapshot_catalog.py`,
+`publication.py`, `cli.py`; tests `test_otc_parquet.py`, `test_otc_snapshots.py`,
+`test_otc_snapshots_postgres.py`, `test_otc_cli.py`.
 
 ## OTC-T11 — Replay archived source history
 

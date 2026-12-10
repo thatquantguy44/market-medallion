@@ -1,6 +1,6 @@
 # Implementation plan — FINRA OTC transparency
 
-**Status:** OTC-T01–T07 implemented offline, including the six-profile versioned local panel; T08+ planned. [todo.md](todo.md) owns task execution status.
+**Status:** OTC-T01–T10 implemented offline, including exact scoped Gold and atomic typed snapshots; OTC-T11 archived replay is next. [todo.md](todo.md) owns task execution status.
 This source follows Spec012 by delivery priority and precedes Spec014. It has
 no technical dependency on daily short-sale data or a shared provider warehouse.
 
@@ -31,7 +31,7 @@ rights + route evidence -> product/tier/schema inventory -> invented detail pars
 | A: admitted shape | OTC-T01–OTC-T03 | Implemented: [route/use review](source_review.md), six-profile catalog and one invented ATS/T1 parser; [Checkpoint A](checkpoint_a.md). Live conformance pending. |
 | B: local panel | OTC-T04–OTC-T06 | Implemented: identity, [immutable Bronze](t05_bronze_acceptance.md), and [six-profile transactional local panel/CLI](t06_local_panel_acceptance.md). |
 | C: historical truth | OTC-T07–OTC-T09 | Implemented offline: T07 revisions/removals, T08 clocks and T09 exact scoped current/as-of Gold with coverage withholding and zero-denominator nulls. [T09 design](t09_design.md) and [acceptance](t09_acceptance.md). |
-| D: reproduction | OTC-T10–OTC-T11 | Committed typed snapshot and equivalent archived replay. |
+| D: reproduction | OTC-T10–OTC-T11 | T10 implemented: exact four-table typed snapshots and C07 frozen recovery; T11 archived replay remains next. |
 | E: bounded refresh | OTC-T12–OTC-T13 | Finite correction refresh and release-aware coverage health. |
 | F: handoff | OTC-T14–OTC-T16 | Admitted research artifact, stopped job, runbook and AC evidence. |
 
@@ -175,3 +175,14 @@ Spec014 begins after this source's acceptance/handoff checkpoint. Public product
 deployment, broker identity enrichment, monthly/blocks extensions and optional
 concentration methods are separate follow-on decisions, not completion blockers
 for the admitted initial weekly research product.
+
+
+## T10 bounded implementation
+
+[T10 design](t10_design.md) and [physical schema](t10_schema.md) were reviewed
+before implementation. Four bounded increments deliver pure validation/typed codec,
+a derivative catalog and C07 publication, explicit CLI, then fixture/native/wheel
+verification. [Acceptance](t10_acceptance.md) records actual evidence. Source
+warehouse/native DDL, ingestion/automatic exports and orchestration remain unchanged.
+The next design is OTC-T11 empty-target archived replay, with source identity,
+version/removal order and first-seen semantics preserved.

@@ -185,3 +185,60 @@ def test_cli_migration_keeps_real_fixture_legacy_evidence_and_is_idempotent(tmp_
     repeat = invoke("migrate-warehouse", "--invented-fixture", "--root", root)
     assert repeat.returncode == 0, repeat.stderr
     assert json.loads(repeat.stdout)["status"] == "ALREADY_CURRENT"
+
+
+def test_actual_snapshot_commands_roundtrip_history_and_limits(tmp_path):
+    from test_otc_pipeline import run
+
+    run(tmp_path)
+    common = ["--invented-fixture", "--root", str(tmp_path)]
+    published = invoke(
+        "publish-snapshot", *common, "--partition", "2026-10-19:ATS_WEEKLY_DETAIL:T1"
+    )
+    assert published.returncode == 0, published.stderr
+    result = json.loads(published.stdout)
+    for command in ["snapshot", "recover-snapshot"]:
+        read = invoke(command, *common)
+        assert read.returncode == 0, read.stderr
+        assert json.loads(read.stdout) == result
+    historical = invoke("snapshot", *common, "--generation-id", result["generation_id"])
+    assert json.loads(historical.stdout) == result
+    for args in [("--max-bytes", "1"), ("--generation-id", "../foreign")]:
+        failed = invoke("snapshot", *common, *args)
+        assert failed.returncode == 1 and "OTC_LOCAL_OPERATION_FAILED" in failed.stderr
+    assert invoke("snapshot", "--root", tmp_path).returncode == 2
+    assert invoke("snapshot", *common, "--partition", "unused").returncode == 2
+    assert invoke("recover-snapshot", *common, "--as-of", "unused").returncode == 2
+
+
+@pytest.mark.parametrize("phase", ["committed", "pointer"])
+def test_cli_snapshot_pending_is_exit_two_even_when_old_head_is_published(tmp_path, phase):
+    from test_otc_pipeline import PROFILES, payload, run
+    from test_otc_snapshots import publish
+
+    run(tmp_path)
+    first = publish(tmp_path, [PROFILES[0]])
+    run(tmp_path, payload=payload(PROFILES[0]).replace(b"12345678901234567890", b"50"))
+
+    def fault(point):
+        if point == phase:
+            raise OSError("invented")
+
+    with pytest.raises(OSError):
+        publish(tmp_path, [PROFILES[0]], _fault=fault)
+    common = ["--invented-fixture", "--root", tmp_path]
+    pending = invoke("snapshot", *common)
+    assert pending.returncode == 2, pending.stderr
+    assert json.loads(pending.stdout)["recovery_required"] is True
+    historical = invoke("snapshot", *common, "--generation-id", first["generation_id"])
+    assert historical.returncode == 2
+    assert json.loads(historical.stdout)["status"] == "PUBLISHED"
+    assert invoke("recover-snapshot", *common).returncode == 0
+
+
+def test_missing_snapshot_cli_is_sanitized_and_read_only(tmp_path):
+    root = tmp_path / "PRIVATE-missing"
+    result = invoke("snapshot", "--invented-fixture", "--root", root)
+    assert result.returncode == 1
+    assert json.loads(result.stderr)["error"] == "OTC_LOCAL_OPERATION_FAILED"
+    assert "PRIVATE" not in result.stderr and not root.exists()

@@ -4,6 +4,41 @@ Last updated: 2026-12-09.
 
 ## Agent start here
 
+**Completed user-directed OTC-T10 typed snapshots.**
+Branch `feat/finra-immutable-daily-partitions`, verified base
+`84117032bf86554075d021f46e6e558ad82f4cdc`; no PR. Resolve this enclosing
+publication commit and origin ref from Git. [Acceptance](../../specs/spec013/t10_acceptance.md)
+and [actual conformance](../../specs/spec013/evidence/t10/conformance.json) deliver
+explicit four-table exact Parquet, a separately owned derivative catalog and C07
+frozen recovery on fixture SQLite/native PostgreSQL roots. Source/native DDL,
+ingestion and automation are unchanged; every actual provider profile stays gated.
+
+Final verification: **642 OTC/native tests; full2820 passed/92 optional skips**;
+Ruff lint/format, source/wheel build and50 Dagster-documentation tests pass with
+unchanged8/8/12 inventory. Isolated installed-wheel conformance matches all six
+profiles/18 participants across three generations, recovers frozen50 despite newer70,
+and publishes current70 without changing ten native source tables. All41 checked
+raw files and the original generation's6 files retain hashes/mtimes. Actual
+process exits, guarded hot rollback, typed corruption, ownership and all three
+byte-budget preflights are characterized. The dedicated test container/volumes
+and conformance schemas are disposed; ignored fixtures/logs remain local.
+
+Both actual fresh final reviewers read all47 required inputs and returned no
+findings. [Current T10 review](../../specs/spec013/evidence/t10/review.json) and
+[T09 rebind](../../specs/spec013/evidence/t10/record_rebinding.json) preserve the
+superseded record and every prior native finding/decision. Safety fixes validate
+both generation parents before a move and preflight canonical, Arrow and encoded
+Parquet budgets before first ownership/new staging. Native authors saved their
+own exact JSON reports; no parent-generated report was adopted. This is bounded
+review, not full upstream convergence. QuantSmith guidance was read from pinned,
+checksum-verified Git objects because the external checkout still differs.
+
+Exact next implementation is **OTC-T11 archived source replay**, following the
+structured pickup below. No real source acquisition, operative population,
+retention sweep or job activation occurred. Preserve NAAIM's pause and ICI/
+Presidential source holds; FINRA live capacity/adoption and SEC URL repair remain
+separate. Prior completed-task notes below describe their dated checkpoints.
+
 **Completed user-directed SSV-T19 final acceptance.**
 Branch `feat/finra-immutable-daily-partitions`, verified base
 `3c1850bf839e07ff5c514d856c3365e35c2f3393`. Runtime implementation is unchanged
@@ -451,11 +486,11 @@ Re-run `python3 scripts/verify_elephant_goldfish.py --review
 specs/spec021/evidence/review.json` after changing reviewed policy inputs;
 changes require fresh review. Follow staged handoff refresh/check before commits.
 
-**Next implementation: OTC-T10 — publish atomic typed OTC snapshots.**
-SSV-T19 immutable daily publication and SSV-T20 capacity/retention are accepted
-on the current branch; exact evidence and source checkpoint are at the top of this
-panel. OTC-T10 now owns the next bounded engineering scope. FINRA source refresh,
-operative daily adoption and further capacity work remain separate.
+**Next implementation: OTC-T11 — replay archived OTC source history.**
+OTC-T10 is accepted with final verification/review at the top of this panel.
+Begin T11 as a separate bounded design from the latest pushed branch. SSV-T19/T20 remain
+accepted; FINRA source refresh, operative daily adoption and further capacity work
+remain separate.
 
 ICI-T01's documentary review and pure guard are merged in
 [PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) as
@@ -489,7 +524,8 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 | — | Spec012 SSV-T18 selected historical backfill | Complete: Nov09–Dec03 coverage18 dates/54 partitions/466514 observations; raw/native/typed parity, unchanged baseline, final SUCCESS/PUBLISHED. T20 resolves the aggregate history boundary; per-generation limits remain. | [Acceptance](../../specs/spec012/backfill_acceptance.md) |
 | — | Spec012 SSV-T19 immutable daily partitions | Accepted: ten mixed source/wheel generations, native migration/frozen recovery, wheel publication, replay/exports, clean72-input final reviews and operator guidance. Runtime source3c1850b; operative layout unchanged. | [Task](../../specs/spec012/todo.md#ssv-t19--reuse-immutable-daily-publication-partitions) |
 | — | Spec012 SSV-T20 history allowance/retention | Accepted at3c1850b:10m active-history allowance; oldest legacy snapshot archived/verified,9 active files and88082 duplicate frozen rows removed; raw/source/current/previous preserved. | [Acceptance](../../specs/spec012/t20_acceptance.md) |
-| 0 | Spec013 OTC-T10 typed snapshots | Next: reviewed fixture-only lossless typed round-trip, atomic multi-partition publication and recoverable pointer, based on existing OTC-T09 exact Gold. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
+| — | Spec013 OTC-T10 typed snapshots | Accepted:642 OTC/native and2820 full passes, isolated-wheel parity, C07 frozen recovery, all budgets before writes and clean47-input fresh reviews. | [Acceptance](../../specs/spec013/t10_acceptance.md) |
+| 0 | Spec013 OTC-T11 archived replay | Next: network-free empty-target rebuild preserving source order, versions/removals and capture first-seen. | [Task](../../specs/spec013/todo.md#otc-t11--replay-archived-source-history) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -497,7 +533,8 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 
 | Checkpoint | Verified local commit |
 | --- | --- |
-| SSV-T19 final acceptance | Runtime source `3c1850bf839e07ff5c514d856c3365e35c2f3393`; this enclosing closeout commit owns conformance/docs/review acceptance, resolved from Git. [Acceptance](../../specs/spec012/t19_acceptance.md). |
+| OTC-T10 typed snapshots | Verified base `84117032bf86554075d021f46e6e558ad82f4cdc`; this enclosing commit owns implementation and final native review, resolved from Git. [Acceptance](../../specs/spec013/t10_acceptance.md). |
+| SSV-T19 final acceptance | Closeout `84117032bf86554075d021f46e6e558ad82f4cdc`, verified on origin before T10; runtime source `3c1850bf839e07ff5c514d856c3365e35c2f3393`; this enclosing closeout commit owns conformance/docs/review acceptance, resolved from Git. [Acceptance](../../specs/spec012/t19_acceptance.md). |
 | SSV-T20 capacity/verified oldest-snapshot cleanup | `3c1850bf839e07ff5c514d856c3365e35c2f3393`, verified on origin before T19 closeout. |
 | Dynamic manual refresh operation / prior T19 implementation checkpoint | `d3b50924eb0016bb216733cee94cacd9f1ff8019` / `e8cafcc0570f16aee9d38153b0a8bb74c293d806`; dated execution and blockers remain preserved above. |
 | OTC-T09 exact Gold and Spec022 per-pipeline exports | `bb1c0d465b2d05e898b8adb4d06b2ee54627f5ad`, verified on origin `feat/otc-complete-population-features`; this handoff closeout follows. [T09 acceptance](../../specs/spec013/t09_acceptance.md), [exports acceptance](../../specs/spec022/acceptance.md). |
@@ -612,20 +649,20 @@ successful observation (2026-11-15 06:23 EST: eight stopped acquisition/import
 schedules; only two FOMC Slack sensors running) is historical. Consult
 [DAGSTER.md](../../DAGSTER.md#current-local-state) before runtime work.
 
-### Exact next slice: OTC-T10
+### Exact next slice: OTC-T11
 
-Read `specs/spec013/README.md`, `data_contract.md`, `plan.md`, `todo.md` and
-T09 acceptance/review evidence, then existing OTC warehouse/Gold/pipeline/CLI and
-native adapter interfaces. Bound the design to lossless typed Parquet snapshots
-for explicitly selected fixture partitions, preserving counts, context, identity,
-exact values, scope/coverage and capture-time lineage. Freeze one coherent
-multi-partition view and advance one pointer only after all requested writes are
-verified. Characterize failures/restart at the established C07 boundaries.
-Use pinned workflows and fresh EGM personas before implementation; use disposable
-native storage for parity, never the operative empty OTC primary. No real source
-acquisition/use admission or orchestration is added by T10. Keep all NAAIM/ICI/
-Presidential holds. FINRA live refresh/adoption and SEC URL repair remain separate
-bounded work; prior dated checkpoints do not establish current runtime health.
+Read Spec013 README/data_contract/plan/todo,
+T07 revision/migration and T10 acceptance/review, then Bronze reservations/receipts,
+source history/warehouse/native adapters and Gold/publication interfaces.
+Bound the separate design to network-free replay of immutable capture order into
+an empty target. Preserve source identity, versions/reversions/removals, complete
+membership and actual capture first-seen/sequence cutoffs; compare source tables,
+Gold and typed snapshots across original/rebuilt roots. Reject populated targets
+and source access. Complete pinned workflow and fresh EGM design review before
+implementation. Keep OTC real acquisition/conformance, retention, research export
+and jobs deferred; no operative empty primary or automatic migration/population.
+Preserve NAAIM/ICI/Presidential holds; FINRA live capacity/adoption and SEC URL
+compatibility remain separate. Dated checkpoints do not certify current health.
 
 ### Operating holds and freshness
 

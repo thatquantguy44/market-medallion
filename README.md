@@ -59,7 +59,7 @@ remediation gate. [Closeout](specs/spec017/quality_remediation_acceptance.md)
 records the bounded no-native-fix result: source-damaged HTML and OCR/chart work
 stay explicit, with no flags cleared or derivative publication. Recent-year
 refreshes cover new releases/corrections. Acquisition schedules stay stopped;
-NAAIM remains paused; FINRA T01–T16 are implemented with bounded three-TRF delivery acceptance; Spec013 OTC-T01–T07 are accepted offline.
+NAAIM remains paused; FINRA T01–T16 are implemented with bounded three-TRF delivery acceptance; Spec013 OTC-T01–T10 are implemented offline.
 
 **Next source-build program:** [Securities-finance research data](docs/securities_finance/README.md),
 with full specs, plans, tasks and roadmap for **SEC FTD + Reg SHO history →
@@ -89,14 +89,16 @@ The [portable script](scripts/run_finra_short_sale_volume.sh),
 the default-stopped job/schedule. Optional Slack sensors also default stopped
 and disabled. G1/G2 are accepted locally for this bounded one-date scope; broader
 history, recurring activation and consumer integration remain separate.
-[Spec013 OTC-T01–T08](specs/spec013/README.md) implement route/use admission, six
+[Spec013 OTC-T01–T10](specs/spec013/README.md) implement route/use admission, six
 invented weekly profiles, source-evidence identity, immutable Bronze and a
 versioned local SQLite/CLI panel. [T07 acceptance](specs/spec013/t07_revisions_acceptance.md)
 records immutable corrections/reversions/removals, complete replacement membership,
 explicit legacy migration and source/wheel equivalence. OTC-T08 preserves date
 precision and actual capture first-seen; its full CI suite passed on 2026-12-01.
-OTC-T09 venue features is next. Real acquisition, derived Gold/Parquet and
-orchestration remain future work.
+[OTC-T09 Gold](specs/spec013/t09_acceptance.md) preserves exact scoped fractions;
+[OTC-T10 snapshots](specs/spec013/t10_acceptance.md) adds explicit atomic typed
+publication/recovery on fixture SQLite/native sources. OTC-T11 archived replay is
+next. Real acquisition and orchestration remain future work.
 Public API terms acceptance is user-attested; no new permission is inferred.
 Databricks workspace activation remains disabled. See the
 [SEC FTD runbook](docs/deployment/sec_ftd_runbook.md) and

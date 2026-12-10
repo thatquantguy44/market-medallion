@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "specs/spec013/t10_design.md",
+    "specs/spec013/t10_schema.md"
+  ],
+  "context": [
+    "specs/spec013/data_contract.md",
+    "docs/securities_finance/contract.md",
+    "specs/spec013/postgres_primary_contract.md",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py"
+  ],
+  "inputs": {
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "docs/securities_finance/contract.md": "977fe58ca2a4b70d73b6bf619d7ef44c23af39500c55f500015cdde98e6be8bf",
+    "specs/spec013/data_contract.md": "487c054ab1668eb5039e5b17905736d8e2da7e381c6bb83f9c943d9d15e3ef95",
+    "specs/spec013/postgres_primary_contract.md": "aef652f0e2b365e50ca89c8be747ad76cb1dcbc90ea941ca236162d9d98406b9",
+    "specs/spec013/t10_design.md": "8b048a8fe51d48b54a3faa20c0fa187253f7abf79287587cb0695b2d53bd45f9",
+    "specs/spec013/t10_schema.md": "b84663d53128dea2da2f2c90468244a79c49bcb6de5f93b913ef386a8f07dcb5",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/cli.py": "5a9277b67f8570f088d7b658eb9e941cebe0fea47672fe1bac06772ffa28a5bd",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/gold.py": "1734568454c97ed0b265f047f2263e1e57a9fad6c8be648d7920614055787864",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/data/panel.py": "900a3248de9214fb9209510d8924a32fea1a9b1727733c1b9ed0048341c37238",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/bronze.py": "6cff059a600094173992d015358afb23446245bbae8dd3fcabedb824393eba3b",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/history_read.py": "91bd396ba3ead0b6fab7fad73472a640796964919a9a7bfe96d63db8036b054b",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/postgres.py": "73a6f9e840d97463c9fb8c4bd168ae6e577e86ed8810814453c838d965ccd2c5",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/io/warehouse.py": "55c39a0cd320de470598e8391dd3a9eb9b05adae9f2da2b73d153f51128a9020"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec013/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/otc_t10_design_final_codebase",
+      "report": "specs/spec013/evidence/t10/design_final_codebase_return.json",
+      "report_sha256": "e349095df415dd85ecc843d5989a68f461f4a080cb8591f4a9ca43bdf88c299f",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec013/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/otc_t10_design_final_readiness",
+      "report": "specs/spec013/evidence/t10/design_final_readiness_return.json",
+      "report_sha256": "aee40a90101263c72f89099a250a65014f91b284c307281709d44e839792e226",
+      "resolutions": {}
+    }
+  ]
+}
