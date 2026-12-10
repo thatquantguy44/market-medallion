@@ -30,6 +30,15 @@ Additional quality review and deliberate recent-year refreshes remain next work.
 Schedules stay stopped; FINRA remains at SSV-T05, NAAIM paused and optional
 embeddings independently selected.
 
+## Manual recent-year refresh — December9,2026
+
+The user-authorized [dynamic Dagster refresh](../../docs/operations/manual_jobs_2026-12-09.md)
+resolved2025–2026 and acquired30 documents with32 data requests /9707528 bytes.
+The job passed archive health and exact post-run pointer checks. Current chunk
+readback contains10047 chunks,8525 eligible and1522 review-flagged. This is a
+recent-year refresh, not renewed full-history or text/OCR accuracy acceptance.
+The acquisition schedule and source/access holds were not changed.
+
 ## Objective and scope
 
 Save current and historical officially published FOMC minutes in their entirety,

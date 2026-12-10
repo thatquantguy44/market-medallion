@@ -166,6 +166,16 @@ setup, cursor behavior and failure handling; that guide does not own the invento
 
 ## Current local state
 
+**2026-12-09 manual execution/readback:** root-composed jobs ran in-process using
+this project's existing persistent instance; no UI/daemon was started. The
+[execution report](docs/operations/manual_jobs_2026-12-09.md) records62 attempts,
+59 successes and3 SEC failures, with no active/queued runs at final verification.
+Stored NAAIM schedule remains STOPPED and both FOMC alert sensors remain RUNNING;
+other stored automation state remains unverified. No activation state changed.
+FINRA was held before acquisition at its documented publication-health capacity
+limit. SEC/Reg SHO permanent partition selectors remain explicit; dynamic
+one-off preparation did not change schedule behavior or code defaults.
+
 **2026-11-18 check:** the local UI was unavailable for read-only state verification.
 No worker restart, job launch or activation was performed. PostgreSQL primary
 selectors are configured in the private `.env`; all activation flags are unchanged.

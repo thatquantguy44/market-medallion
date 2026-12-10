@@ -4,6 +4,46 @@ Last updated: 2026-12-09.
 
 ## Agent start here
 
+**Completed operation 2026-12-09: dynamic manual refreshes with explicit blockers.**
+Source/checkpoint `e8cafcc0570f16aee9d38153b0a8bb74c293d806` is committed and
+verified on origin at `feat/finra-immutable-daily-partitions`; no PR was created.
+This documentation closeout follows; resolve its enclosing commit from Git.
+The user selected eligible refreshes through today's New York date and dynamic
+windows. [Execution report and all62 run IDs](../operations/manual_jobs_2026-12-09.md)
+record59 SUCCESS /3 FAILURE with no active/queued runs at final readback.
+
+AAII's runtime Nov11–Dec9 overlap found0 new revisions;2052 reported dates through
+Dec3 remain healthy. All54 Nasdaq/NYSE selected dates/providers throughDec8
+succeeded; native readback has33 COMPLETE /21 COMPLETE_EMPTY and no planned gaps.
+FOMC's built-in recent-year mode resolved2025–2026, acquired30 documents using32
+data requests /9707528 bytes, and passed archive health. Presidential offline
+rebuild/snapshot/capture inventory/review are VALID, with stale captures and2023
+study coverage still explicit. No live Presidential source was fetched.
+
+SEC's corrected Sep15–30 overlap and Oct1–14 captures succeeded;51410 new versions
+bring native facts and verified selected typed publication to168435 rows through
+Oct14. The original erroneous Sep16 manifest rejection is retained. Oct second
+half and Nov first half then failed startup HTTP404 on the admitted old URL path;
+the official index lists a newer path the adapter currently rejects. No guard was
+bypassed. Remaining SEC refreshes need a separate reviewed exact-path compatibility
+repair and retry. Source coverage remains PARTIAL, not certified complete.
+
+FINRA was held before acquisition/publication:1198353 existing frozen rows plus
+996925 comparable generation rows =2195278, above the2000000 aggregate health
+ceiling. The current operative generation/layout is unchanged. Finish T19 final
+review/native conformance and its separately documented capacity work before
+another operative publication. AAII/FINRA/FOMC schedule windows are dynamic;
+SEC/Reg SHO still require explicit partition selectors. The one-off dynamic
+preparation is not a permanent discovery implementation.
+
+Evidence/configs are ignored under `data/operations/manual-refresh-2026-12-09/`.
+Stored NAAIM schedule remains STOPPED; both FOMC alert sensors remain RUNNING;
+other stored automation state is unverified. No UI/daemon, schedule/sensor state,
+permanent config or access gate was changed. NAAIM stays paused; ICI/Presidential
+live stay gated; OTC has no job. Exact next engineering pickup remains SSV-T19
+acceptance, then OTC-T10; SEC URL/discovery repair and FINRA health capacity are
+explicit bounded follow-ups, not silently completed work.
+
 **Publication checkpoint 2026-12-09: SSV-T19 immutable daily partitions.**
 The user requested committing and pushing all pending changes on
 `feat/finra-immutable-daily-partitions`, based on merged main

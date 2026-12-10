@@ -26,6 +26,15 @@ SEC FTD now has [pipeline-specific configuration](../../config/sec_fails_to_deli
 and no-request config validation. PostgreSQL is implemented independently for
 both sources; Databricks stays disabled until configured.
 
+## Manual operational extension — December9,2026
+
+[Run evidence](../../docs/operations/manual_jobs_2026-12-09.md) records successful
+capture of Oct1–14 SEC data (51410 new versions;168435 total facts throughOct14)
+and54 Nasdaq/NYSE catch-up runs throughDec8 (all selected coverage COMPLETE or
+COMPLETE_EMPTY). The original bounded acceptance above remains historical.
+Newer SEC archives are blocked by an official URL-path compatibility gap. Dynamic
+source discovery is not implemented persistently; no automation was activated.
+
 ## Objective and research users
 
 Give a securities-finance researcher an auditable timeline of reported equity

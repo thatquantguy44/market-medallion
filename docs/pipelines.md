@@ -14,7 +14,7 @@ records the verified publication and UNKNOWN API timing. Further full-history
 publications require catalog-growth capacity review. No recurring activation or
 broader API profile is admitted.
 
-Updated: 2026-12-05, America/New_York.
+Updated: 2026-12-09, America/New_York.
 
 **Current cross-pipeline status:** [Spec019 PostgreSQL primary consolidation](../specs/spec019/acceptance.md)
 is complete for all eight existing pipelines. Retained histories share
@@ -30,6 +30,14 @@ configured automatic directory copies for all eight implemented pipelines on
 multiple destinations are supported. [Setup](development/additional_exports.md)
 records the exact native success boundaries and failure behavior. All examples
 remain disabled; no operative source, database or automation setting is changed.
+
+**December9 manual refresh:** [verified execution](operations/manual_jobs_2026-12-09.md)
+records54 successful Nasdaq/NYSE catch-up partitions throughDec8, SEC native
+facts throughOct14, a healthy FOMC2025–2026 refresh, healthy unchanged AAII and a
+valid Presidential offline rebuild. Newer SEC archives are blocked by official
+URL-path compatibility; FINRA is held at its aggregate publication-health limit.
+One-off selections were derived dynamically; persistent SEC/Reg SHO discovery
+remains future work. Source holds and automation states were preserved.
 
 This is the master index for **pipeline ownership, implementation status and
 next work**. It tracks all concrete pipelines/candidates currently recorded in

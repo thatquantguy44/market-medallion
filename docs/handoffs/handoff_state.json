@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "30cb71df7f4fcb256fdbadee9a63b404d47f8fbcc11e3346068d10b311b5db87",
+  "document_fingerprint": "7d8eec81755d12ba7bec79e66677b7d75bd85aedfa8126d3aafe1500dd9e4ff8",
   "next_task": "SSV-T19",
-  "panel_fingerprint": "2100d10408c1dd8288038bec78a9d948d83919c106ded3588d6d77e1e772dbbd",
-  "review_summary": "Reviewed the user-requested in-progress SSV-T19 checkpoint: full 2565-pass offline suite, 215 skips, 125 focused passes, lint/format, Dagster inventory and packaging; recorded incomplete review/native acceptance, QuantSmith pin mismatch and authorized follow-up dynamic manual refreshes.",
-  "reviewed_at": "2026-12-10T00:19:44.285534+00:00",
-  "reviewed_commit": "31b918d9700c8d7051809708f40e6266fb886bc9",
+  "panel_fingerprint": "0e0514f67d01a217e2c47603188da2007df70585083e736aeeab1d790a1b1715",
+  "review_summary": "Reviewed actual December9 dynamic manual refreshes on pushed e8cafcc: reconciled all62 Dagster IDs (59 SUCCESS/3 FAILURE), all54 threshold coverage pairs, AAII/FOMC/Presidential readback, SEC publication and exact URL failures, FINRA capacity hold, unchanged automation states and remaining SSV-T19 acceptance.",
+  "reviewed_at": "2026-12-10T00:34:23.450124+00:00",
+  "reviewed_commit": "e8cafcc0570f16aee9d38153b0a8bb74c293d806",
   "schema_version": 1,
-  "source_fingerprint": "8074aa826c1774b81ca635565fa120751c4c28f5fb9daa62513ce4018b805308",
+  "source_fingerprint": "aaa39343a599f1a7164626b9cb4bbe7b052ba91d8b76b9ce92067c50de495063",
   "task_file": "specs/spec012/todo.md"
 }
