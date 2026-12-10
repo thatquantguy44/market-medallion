@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "tests/test_ssv_snapshot_retention.py"
+  ],
+  "context": [
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py",
+    "docs/deployment/ssv_runbook.md",
+    "specs/spec012/data_contract.md",
+    "DAGSTER.md",
+    "config/finra_short_sale_volume/README.md"
+  ],
+  "inputs": {
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/snapshot_retention.py": "712dd20c6be8b19107d911ad8ab5705a277f50f49dc1e67e9a4759a9ec90219f",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py": "56212fab31233b384c142e885919af8510a794ad7f3ec85740da77468e899d14",
+    "tests/test_ssv_snapshot_retention.py": "92d34156a94c20c9cda868c4dbca72234230fac4ceb81b9224056f222201d87d",
+    "specs/spec012/t20_retention_design.md": "016c75ce7b620919e439fbdfd3a0c6b3c9d28807fc6dec05b4d566f487f65b88",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py": "31fb927b6af4a149b8699c9fc95aac239ed23577b7f3b697fe5b95cb37a0b665",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py": "8496f496f3154db7c12c479910010f9a758be09a867aa157fbdc4ff21b2eb8d7",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py": "adb682077523626f7683f4a2352ed806afb4ca76cc3330e0072ca540031edb29",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py": "00a8438d98497c71e8e4108a7c53d849f9a1816d2505dfd40317c26845d3d253",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py": "247968e27fa1dd5627e54562cd80d8816fec75588dba1eac73e1a2813a42c577",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/cli.py": "7064ed4580f002d7004923aa886d72a575379f685610ae83412db47ccff2ffab",
+    "docs/deployment/ssv_runbook.md": "dcbd2687580945875090f8a2144e5e8b21222a802abba8602aa1ae40671efccc",
+    "specs/spec012/data_contract.md": "ed1304b55881f16bc52ea1af483dae897af75d55a860a1fad965fbe64937cc93",
+    "DAGSTER.md": "1f3a950803e75998e46c3932d9255083d652053f4fb46d8caeac71933dd12f8b",
+    "config/finra_short_sale_volume/README.md": "461b8541179a277bdcf2b0326bba96559bc6acfb9e0382ac672062e3362b4e9e",
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec012/t20_retention_design.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t20_empty_directory_codebase",
+      "report": "specs/spec012/evidence/t20/final_codebase_return.json",
+      "report_sha256": "dc896208653411f61c8fcc3d3e94d9f3e7704b5afc6d58f81e410067ae99a3ac",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec012/t20_retention_design.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t20_empty_directory_readiness",
+      "report": "specs/spec012/evidence/t20/final_readiness_return.json",
+      "report_sha256": "031fbb8ad18e8ef301ca9cbf9da6936357679d96f792b933ddf940e94c1fbfc7",
+      "resolutions": {}
+    }
+  ]
+}

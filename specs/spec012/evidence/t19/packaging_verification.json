@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "ordinary_review": "One-line MANIFEST.in verifier inclusion follows existing packaging convention; runtime behavior is unchanged. T19's72-input record remains valid and does not claim MANIFEST.in as a reviewed input. The separate Spec021 policy binding requires fresh completed reviewers.",
+  "source_distribution_contains_current_verifier": true,
+  "all_final_wheel_payload_bytes_match_tested_wheel": true,
+  "runtime_package_files": 225,
+  "artifact_sha256": {
+    "market_medallion-0.1.0-py3-none-any.whl": "c643d838c069f1ba298e990c2d36acdda43fb20a1c02ac886980839ec7317729",
+    "market_medallion-0.1.0.tar.gz": "2c1625e8142a59040baa8b8857e534858dc36a994783e1ebadf8f84b32bd2b2c"
+  },
+  "tested_wheel_sha256": "70c3f1bdf2587c000cc28e3796f5de420d71a22fae0153b8e6053abbd2607eb6",
+  "final_dagster_docs_tests_passed": 50,
+  "disposable_test_container_removed": true
+}

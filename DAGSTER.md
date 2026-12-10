@@ -79,10 +79,13 @@ live/access gate is changed.
 The FINRA job also accepts `publication_layout` (`auto`, `legacy`, or
 `daily_partitions`), validated before acquisition. Its default `auto` preserves
 legacy publication until explicitly opted in, then follows the current layout.
-Materialization metadata records the actual layout. This SSV-T19 implementation
-checkpoint remains pending final review/native acceptance; existing operative
-roots have not been opted in. The large-store health-budget boundary in the
-[current handoff](docs/handoffs/project_bootstrap.md#agent-start-here) still applies.
+Materialization metadata records the actual layout. [SSV-T19 acceptance](specs/spec012/t19_acceptance.md)
+records synthetic source/installed-wheel/native conformance. Existing operative
+roots retain their selected layout; adoption requires an explicit launch selector
+and compatible readers. Daily object reuse preserves the full logical row/byte
+budgets: T20's10m aggregate allowance does not raise the per-generation1GiB cap.
+The [operator guide](docs/deployment/ssv_runbook.md#immutable-daily-publication-layout--ssv-t19)
+covers layout selection, historical reads and compatible-reader rollback.
 
 FINRA offline health uses a separate10,000,000 active publication-history row
 allowance. The per-generation2,000,000-row /1GiB limits above are unchanged.

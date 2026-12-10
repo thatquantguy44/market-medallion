@@ -324,15 +324,30 @@ refuses before writing an artifact. After the verified read, the frozen selected
 rows remain coherent even if another publisher subsequently advances the pointer.
 
 
-## SSV-T19 planned publication-layout extension
+## SSV-REQ13 / SSV-AC16 — Immutable daily publication layout
 
-SSV-REQ13 / SSV-AC16: the user-authorized [daily partition design](t19_design.md)
-adds content-addressed immutable date/facility objects and exact generation
-references, preserving prior snapshots, raw captures, audit and capture-time
-knowledge. Combined research retains its explicit multi-facility scope. Existing
-typed codecs/source semantics and native DDL are unchanged. The layout is planned
-until its task/acceptance says implemented; current runtime remains the verified
-legacy backfill generation. No live adoption or activation is part of this slice.
+The [daily partition design](t19_design.md) is implemented with
+[synthetic source/wheel/native acceptance](t19_acceptance.md). Content-addressed
+date/facility objects and exact generation references preserve prior snapshots,
+raw captures, audit and capture-time knowledge. Combined research owns its exact
+multi-facility scope. Typed codecs, logical table ordering, source semantics and
+native DDL remain unchanged. Captures/membership/audit still grow on no-change
+observations while unchanged Silver objects are reused.
+
+The discriminated layout `finra-ssv-daily-partitions/1` retains the existing typed
+contract and creates zero frozen snapshot rows. Its bundle references bind exact
+object IDs/receipts; owner/receipt/data bytes are immutable and root/catalog bound.
+Bundle/owner/receipt JSON is at most64KiB; generation manifests are at most1MiB
+and4096 date/facility references. `auto` follows the selected head (legacy for a
+fresh store), explicit layout changes create a generation, and explicit historical
+reads never repoint current. Recovery uses committed references, not mutable
+source data. Missing/corrupt/symlinked/cross-store references refuse.
+
+Source collection and each generation retain finite2m-row/1GiB limits, regardless
+of object reuse. T20's10m allowance accounts for active legacy/daily logical rows;
+verified retired legacy generations use archive-backed reads. All shared daily
+objects/generations remain held. Operative roots retain their current layout;
+acceptance performs no live adoption or activation.
 
 
 ## SSV-REQ14 / SSV-AC17 — Active history capacity and snapshot retirement

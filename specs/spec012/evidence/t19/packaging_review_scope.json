@@ -1,0 +1,48 @@
+{
+  "targets": [
+    "docs/development/elephant_goldfish.md",
+    "specs/spec021/README.md",
+    "docs/development/egm_native_setup.md"
+  ],
+  "context": [
+    ".claude/settings.json",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "MANIFEST.in",
+    "agents/README.md",
+    "agents/egm-native-marketplace/.claude-plugin/marketplace.json",
+    "pyproject.toml",
+    "scripts/verify_agent_skills.py",
+    "scripts/verify_elephant_goldfish.py",
+    "scripts/verify_spec012_t19.py",
+    "specs/spec012/evidence/t19/packaging_verification.json",
+    "specs/spec012/t19_acceptance.md",
+    "specs/spec021/evidence/native_installation.json",
+    "tests/test_elephant_goldfish.py"
+  ],
+  "standards": [
+    "specs/spec021/README.md"
+  ],
+  "required": [
+    ".claude/settings.json",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "MANIFEST.in",
+    "agents/README.md",
+    "agents/egm-native-marketplace/.claude-plugin/marketplace.json",
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "docs/development/egm_native_setup.md",
+    "docs/development/elephant_goldfish.md",
+    "pyproject.toml",
+    "scripts/verify_agent_skills.py",
+    "scripts/verify_elephant_goldfish.py",
+    "scripts/verify_spec012_t19.py",
+    "specs/spec012/evidence/t19/packaging_verification.json",
+    "specs/spec012/t19_acceptance.md",
+    "specs/spec021/README.md",
+    "specs/spec021/evidence/native_installation.json",
+    "tests/test_elephant_goldfish.py"
+  ],
+  "changed_scope": "Only MANIFEST.in adds the standalone T19 verifier. Runtime payloads, policy files and guidance bundle are unchanged; prior current record is preserved."
+}

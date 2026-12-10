@@ -2,9 +2,8 @@
 
 SSV-T01–T16 are implemented and the original one-day delivery is locally
 accepted. SSV-T17/T18 are also complete on `manual_jobs_2026_12_04`; the selected November 10–December 3
-backfill is [independently accepted](backfill_acceptance.md). SSV-T20 capacity/retention is accepted on
-`feat/finra-immutable-daily-partitions`; SSV-T19 final acceptance is next, followed
-by OTC-T10.
+backfill is [independently accepted](backfill_acceptance.md). SSV-T19 immutable daily publication and T20 capacity/retention are accepted on
+`feat/finra-immutable-daily-partitions`; OTC-T10 typed snapshots is next.
 See [backfill design](backfill_2026_11_10_12_03.md); dated task evidence below is
 historical. Original tests/files refer to that delivery, not current runtime health.
 
@@ -24,18 +23,18 @@ historical. Original tests/files refer to that delivery, not current runtime hea
 
 **Depends:** SSV-T17/T18; **traces:** SSV-REQ13 / SSV-AC16.
 
-December9 checkpoint: daily objects/reference publication, dual reads/recovery,
-CLI/job layout selection and health/retention/export integration are present.
-125 focused tests and the full offline suite (2565 passed /215 skipped) pass.
-Actual initial/fixed design returns are retained, but `design_exit.json` is not
-in the canonical verifier record format. Complete that record, fresh final review,
-remaining operator documentation and isolated native conformance before acceptance.
-The user requested publishing this in-progress checkpoint; no operative adoption.
+December9 closeout: [acceptance](t19_acceptance.md) records source/installed-wheel
+agreement on ten mixed legacy/daily generations, replay/all-format exports,
+disposable-native migration/frozen recovery and wheel-write/source-read parity.
+58 daily/native tests,2754 full passes/92 optional skips and50 final Dagster-doc
+checks pass. Both fresh final reviewers read all72 required inputs; T19 and
+four affected prior exact-byte records verify. Operator docs are complete.
+Operative layout/source/automation remain unchanged; OTC-T10 follows.
 
-- [ ] Complete bounded design review and pure partition/object fixtures.
-- [ ] Integrate metadata-only generation references, dual-layout reads and recovery.
-- [ ] Verify CLI/job/export/health/retention and disposable native compatibility.
-- [ ] Complete final review, acceptance evidence and current handoff.
+- [x] Complete bounded design review and pure partition/object fixtures.
+- [x] Integrate metadata-only generation references, dual-layout reads and recovery.
+- [x] Verify CLI/job/export/health/retention and disposable native compatibility.
+- [x] Complete final review, acceptance evidence and current handoff.
 
 ## SSV-T17 — Prepare bounded historical capacity
 

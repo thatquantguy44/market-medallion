@@ -1,0 +1,37 @@
+[
+  {
+    "record": "specs/spec022/evidence/review.json",
+    "preserved_previous": "specs/spec012/evidence/t19/previous_spec022_review.json",
+    "previous_sha256": "366f8ca31c1ab5f0af76e8ebdfa1b2aa8c995e1941427d1517d8793c1b9d9978",
+    "current_sha256": "c053256dc1704793900b62d6a141227c6b099284dff3440c9c488df2b6484919",
+    "scope": "Original targets/context/standards retained; all required files actually read by both fresh final reviewers. Existing source behavior and prior finding decisions remain preserved in the previous record/returns."
+  },
+  {
+    "record": "specs/spec012/evidence/backfill_2026_11_10_12_03/review.json",
+    "preserved_previous": "specs/spec012/evidence/t19/previous_backfill_review.json",
+    "previous_sha256": "5a2f9afa32cdd121773cb5004f430034b813b1ce10ebd074707c46498a96edb3",
+    "current_sha256": "dfaf8f9a29f589c04e5eda1227c6377f12d45603789c618fbb7097c684ec38bd",
+    "scope": "Original targets/context/standards retained; all required files actually read by both fresh final reviewers. Existing source behavior and prior finding decisions remain preserved in the previous record/returns."
+  },
+  {
+    "record": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json",
+    "preserved_previous": "specs/spec012/evidence/t19/previous_backfill_documentation_review.json",
+    "previous_sha256": "329c7a41cf6f9cf342fd6e6923daf97f19777a748c50c9068c4457e3ae2837c0",
+    "current_sha256": "e39af57fe86ad86892c8db0073365436440340fc41ecdb30724385cabb85deb1",
+    "scope": "Original targets/context/standards retained; all required files actually read by both fresh final reviewers. Existing source behavior and prior finding decisions remain preserved in the previous record/returns."
+  },
+  {
+    "record": "specs/spec012/evidence/t20/review.json",
+    "preserved_previous": "specs/spec012/evidence/t19/previous_t20_review.json",
+    "previous_sha256": "9e68e7906c566aa3f654cf0e569b6ccc98960c8f6dfb985e67d0113a4b51e8c1",
+    "current_sha256": "e9d3055aeede26149c2bc459c3925fb9151bf845545fe02986d893241eb98fcb",
+    "scope": "Original targets/context/standards retained; all required files actually read by both fresh final reviewers. Existing source behavior and prior finding decisions remain preserved in the previous record/returns."
+  },
+  {
+    "record": "specs/spec021/evidence/review.json",
+    "preserved_previous": "specs/spec012/evidence/t19/previous_spec021_review.json",
+    "previous_sha256": "90d9bc1825caccba582bfc9c33b164459cd4ee148a7812a8a9ca01e8f5870444",
+    "current_sha256": "ab2f6e5ba314245db11d421464413def414935227b0bd9c45117860125bd2a16",
+    "scope": "Complete original16-input policy scope plus packaging context read by both actual fresh packaging reviewers; no findings. Only MANIFEST inclusion changed."
+  }
+]

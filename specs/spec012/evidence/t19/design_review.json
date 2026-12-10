@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "specs/spec012/t19_design.md"
+  ],
+  "context": [
+    "specs/spec012/data_contract.md",
+    "specs/spec012/t20_retention_design.md",
+    "tests/test_ssv_daily_publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/daily_partitions.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/daily_partitions.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py"
+  ],
+  "inputs": {
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "specs/spec012/data_contract.md": "ed1304b55881f16bc52ea1af483dae897af75d55a860a1fad965fbe64937cc93",
+    "specs/spec012/t19_design.md": "cce5a06a568f650846ec530235d4422e0ab118d18ca0b8ce6c20b00bf9ff3932",
+    "specs/spec012/t20_retention_design.md": "016c75ce7b620919e439fbdfd3a0c6b3c9d28807fc6dec05b4d566f487f65b88",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/daily_partitions.py": "714a7c3bfcf818ebcbedfc43ba6ab7815bdc29f34cfd3bbd02f9edb60355c36b",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py": "8496f496f3154db7c12c479910010f9a758be09a867aa157fbdc4ff21b2eb8d7",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/daily_partitions.py": "d93953eae602a1ba3f126674718bec6188754467c160c082c7b12f961e01f931",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py": "56212fab31233b384c142e885919af8510a794ad7f3ec85740da77468e899d14",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py": "31fb927b6af4a149b8699c9fc95aac239ed23577b7f3b697fe5b95cb37a0b665",
+    "tests/test_ssv_daily_publication.py": "79ebced136a34b76ee6aff905b86c65384d4c0d1ce901aac1cb816c2e3234385"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec012/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t19_closeout_design_codebase",
+      "report": "specs/spec012/evidence/t19/closeout_design_codebase_return.json",
+      "report_sha256": "fda06af83f1b7ccb8030e2fe69e7e6a6b5fcf89dc72191fd151ac5d712cf77b6",
+      "resolutions": {
+        "T19DCB-1": {
+          "disposition": "open",
+          "rationale": "Non-blocking documentary clarification: current64KiB bundle limit is stricter than the stated1MiB envelope; preserve existing runtime limit and state it in final operator docs/design before acceptance.",
+          "authority": "within_authorized_scope",
+          "evidence": "Actual source MAX_DOCUMENT=65536; conformance uses compact seven-reference bundles. Final fresh review will cover the clarified documents."
+        }
+      }
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec012/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t19_closeout_design_readiness",
+      "report": "specs/spec012/evidence/t19/closeout_design_readiness_return.json",
+      "report_sha256": "ba0c6ca911fc2759fe92caa21735fe76f92fa2853f3416575570439a999272fc",
+      "resolutions": {
+        "T19-IR-001": {
+          "disposition": "open",
+          "rationale": "Non-blocking documentary clarification: current64KiB bundle limit is stricter than the stated1MiB envelope; preserve existing runtime limit and state it in final operator docs/design before acceptance.",
+          "authority": "within_authorized_scope",
+          "evidence": "Actual source MAX_DOCUMENT=65536; conformance uses compact seven-reference bundles. Final fresh review will cover the clarified documents."
+        }
+      }
+    }
+  ]
+}

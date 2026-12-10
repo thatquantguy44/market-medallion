@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "0be850065b4e51a8d1e617922aa886d785ff819182cb8566df2e4672447253c7",
-  "next_task": "SSV-T19",
-  "panel_fingerprint": "a3e93e1822ab7390c24e807a8183ead4341bfc4261ae1302aafe7a61c3c434ad",
-  "review_summary": "Reviewed SSV-T20 ten-million aggregate allowance,66 SQLite/native retention checks and2754 full passes; reconciled verified backup restore, actual oldest-generation archive/cleanup, exact preserved files/native fingerprints, final2 active/1 archived health, clean fresh reviews, source freshness limits and SSV-T19 pickup.",
-  "reviewed_at": "2026-12-10T02:05:36.712674+00:00",
-  "reviewed_commit": "d3b50924eb0016bb216733cee94cacd9f1ff8019",
+  "document_fingerprint": "8e16e828ee6ad9fa988d18dedda503968be429b3e178a22e79b64b54414eae07",
+  "next_task": "OTC-T10",
+  "panel_fingerprint": "77d71b7c727a4941f7d48f28389aafaa1a6b091996c5992cc2a90b8c8e3468bb",
+  "review_summary": "Accepted SSV-T19:58 daily/native and2754 full passes,50 Dagster-doc and45 policy checks; ten mixed source/wheel generations, replay/exports/native recovery and wheel writes; clean72-input final and19-input packaging reviews, all prior bindings preserved/current; final sdist validates seven review records offline and wheel payload matches tested artifact. Structured next task is OTC-T10; live FINRA headroom/adoption separate.",
+  "reviewed_at": "2026-12-10T02:53:10.080472+00:00",
+  "reviewed_commit": "3c1850bf839e07ff5c514d856c3365e35c2f3393",
   "schema_version": 1,
-  "source_fingerprint": "fc85a17bbd707476f519687c868f8a22669adabf3503697dd97ab8d365a72bd0",
-  "task_file": "specs/spec012/todo.md"
+  "source_fingerprint": "bf04157b1afeb9344d5feb3cba0ac6f13d75ec04b54a9f4e92940c3e319b49d0",
+  "task_file": "specs/spec013/todo.md"
 }

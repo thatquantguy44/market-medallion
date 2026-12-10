@@ -38,19 +38,26 @@ archived historical readback matches. [Acceptance](t20_acceptance.md),
 [runbook](../../docs/deployment/ssv_runbook.md#snapshot-history-capacity-and-retirement--ssv-t20)
 own recovery and manual dry-run/apply. Archives are retained indefinitely in this
 slice; suggested time-based expiry is a later policy decision. SSV-T19 acceptance
-and operative daily-layout adoption remain separate.
+is recorded below; operative daily-layout adoption remains separate.
 
-## Current work — SSV-T19
+## Accepted extension — SSV-T19 immutable daily publication
 
-The user selected [immutable daily partition publication](t19_design.md) on
-`feat/finra-immutable-daily-partitions`, from merged main31b918d. Scope is a
-versioned, explicitly selectable reusable file/reference layout with compatible
-legacy reads, retained raw/audit evidence and atomic recovery. The December9
-implementation checkpoint passes 125 focused tests and the full offline suite
-(2565 passed /215 skipped). Actual design returns are retained; the canonical
-review record, final implementation review, native conformance and acceptance
-remain pending. No live migration is part of this code slice. OTC-T10 follows
-this requested work.
+[Acceptance](t19_acceptance.md) completes SSV-REQ13 / SSV-AC16a–f on
+`feat/finra-immutable-daily-partitions`. Source and isolated installed-wheel readers
+agree on ten synthetic legacy/daily generations, exact replay and all export
+formats. Disposable native migration/frozen recovery and wheel-write/source-read
+parity pass; unchanged objects retain hashes/mtimes and daily generations add zero
+frozen rows.58 daily/native tests,2754 full passes/92 optional skips and50 final
+Dagster-documentation checks pass, alongside Ruff, packaging and canonical8/8/12
+inventory. Two fresh final reviewers completed all72 inputs and returned clean;
+[the current record](evidence/t19/review.json) and affected prior records verify.
+Runtime implementation is unchanged from3c1850b in this acceptance closeout.
+
+[Operator guidance](../../docs/deployment/ssv_runbook.md#immutable-daily-publication-layout--ssv-t19)
+covers explicit opt-in, auto/legacy compatibility, historical reads and recovery.
+The operative FINRA root retains its selected layout; source refresh/headroom,
+live adoption and automation remain separate. Per-generation2m-row/1GiB and
+T20's independent10m active-history bounds remain. OTC-T10 typed snapshots is next.
 
 ## Selected historical extension — accepted December 5,2026
 

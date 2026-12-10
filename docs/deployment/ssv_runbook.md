@@ -207,6 +207,67 @@ copy failure remains explicit. Read/recovery flags for the native snapshot are
 separate from output delivery limits.
 
 
+## Immutable daily publication layout — SSV-T19
+
+`publish --layout auto` is the default: a fresh or legacy store stays legacy;
+a daily head stays daily. Explicit `--layout daily_partitions` creates a new
+metadata-only generation using shared immutable objects grouped by reporting date
+and facility. Combined research uses its exact multi-facility scope. Equal values
+reuse unchanged Silver objects; new captures still retain their own membership,
+raw evidence and audit. Corrections/reversions create new immutable versions.
+All seven reconstructed tables match the legacy typed contract and ordering.
+
+After verifying a source backup and generation row/byte headroom, an operator
+can select an already captured reporting date and opt in explicitly. Supply
+`TRADE_DATE` and `GENERATION_ID` from the desired captured date/publication result;
+these selectors are intentionally operator choices, not frozen routine windows.
+The configured acquisition schedule continues to resolve its dates dynamically.
+
+```bash
+./scripts/run_finra_short_sale_volume.sh publish \
+  --config config/finra_short_sale_volume/pipeline.local.yml \
+  --trade-date "${TRADE_DATE:?Select a captured reporting date}" \
+  --scope listed_trfs --layout daily_partitions \
+  --max-rows 2000000 --max-bytes 1073741824
+./scripts/run_finra_short_sale_volume.sh published \
+  --config config/finra_short_sale_volume/pipeline.local.yml \
+  --generation-id "${GENERATION_ID:?Select a published generation}" \
+  --max-rows 2000000 --max-bytes 1073741824
+```
+
+The Dagster launch field `publication_layout` accepts `auto`, `legacy` or
+`daily_partitions`; invalid values refuse before acquisition. The checked-in
+[launch example](../../resources/dagster-ssv.yml) explicitly retains `auto` and
+closed live/scheduled gates. Layout choice is a publication option, not a new
+pipeline/acquisition YAML field or a change to provider scope. Materialization
+metadata reports the actual selected layout. CLI publication is offline.
+
+A daily generation has owner/manifest files in `parquet/snapshots/<id>/` and zero
+new catalog `snapshot_rows`. Its exact bundle references select objects under
+`parquet/partitions/<date>/<facility-or-scope>/`; each object owns immutable
+owner/receipt/data files. Bundle/owner/receipt JSON is bounded at64KiB, generation
+manifests at1MiB, references at4096. Readers use `parquet/current.json` or an
+explicit generation ID; directory globbing mixes histories. Never alter a bundle,
+object, receipt or current pointer to repair a failed read. Corruption refuses.
+
+Resume an interrupted publication with `recover-publication` using matching
+row/byte limits. Recovery finishes the committed references even if ingestion
+has since changed; it does not recollect a replacement snapshot. Keep the dual-
+layout reader with backups, daily objects, catalog metadata and any T20 archive
+directory. Older application releases cannot read the new layout or retired
+legacy generations. Rollback uses a compatible reader/forward fix; a future
+explicit `legacy` publication creates a new full generation and consumes its
+normal frozen-row/byte allowance. Retain every existing historical reference.
+
+Physical reuse does not stream source collection or reduce a generation's logical
+rows/Arrow-byte accounting. Existing2m-row/1GiB generation bounds and independent
+export delivery limits remain. T20 health allows10m active historical logical
+rows but still checks each generation under its own limits. T20 retirement holds
+all daily generations, shared objects and orphan/private stages; daily object
+garbage collection is not implemented. [Acceptance](../../specs/spec012/t19_acceptance.md)
+records fixture-only adoption; the operative FINRA store remains on its current
+layout, with source freshness and API timing reported separately.
+
 ## Snapshot history capacity and retirement — SSV-T20
 
 Offline `health` and raw `retention-dry-run` use a separate

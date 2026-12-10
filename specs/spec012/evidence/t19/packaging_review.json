@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "MANIFEST.in"
+  ],
+  "context": [
+    ".claude/settings.json",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "agents/README.md",
+    "agents/egm-native-marketplace/.claude-plugin/marketplace.json",
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "docs/development/egm_native_setup.md",
+    "docs/development/elephant_goldfish.md",
+    "pyproject.toml",
+    "scripts/verify_agent_skills.py",
+    "scripts/verify_elephant_goldfish.py",
+    "scripts/verify_spec012_t19.py",
+    "specs/spec012/evidence/t19/packaging_verification.json",
+    "specs/spec012/t19_acceptance.md",
+    "specs/spec021/README.md",
+    "specs/spec021/evidence/native_installation.json",
+    "tests/test_elephant_goldfish.py"
+  ],
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec021/README.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t19_packaging_policy_codebase",
+      "report": "specs/spec012/evidence/t19/packaging_codebase_return.json",
+      "report_sha256": "1c533617b4be5e5d36d158516e831fc1f4271b90e072c76600073983fa4c0735",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec021/README.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/t19_packaging_policy_readiness",
+      "report": "specs/spec012/evidence/t19/packaging_readiness_return.json",
+      "report_sha256": "e1a4b480d07131e6b540be0817da58354453bba0098a6c8e984c64c5cc4ad982",
+      "resolutions": {}
+    }
+  ],
+  "inputs": {
+    ".claude/settings.json": "6b238e44c7f937eb6f58480d9186a4a889640937ab2f0fddef471e60b90ef718",
+    ".github/workflows/ci.yml": "2c3e953eafd194a1d086caae126986037993b9ae5fe34a9d424b66e20dde7190",
+    "AGENTS.md": "35bd58008a92abd0ac8fd789cc4117e293c473300b7eec145f4b2452fac9da57",
+    "MANIFEST.in": "de919eb6ff501b6cc93e068ae840d844153bc0a78ebfadedc8ea67d30eecea7c",
+    "agents/README.md": "acaa354321965284ee7f69f8de23e8812537cdeab0eea55304fd1a3704570a6b",
+    "agents/egm-native-marketplace/.claude-plugin/marketplace.json": "c2b16de29fefea6636382d4284cd42a80c5521b6ccd6a85e15572c080574ea75",
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "docs/development/egm_native_setup.md": "71103a47238b4a8e859d0532008e369d836068ccf6f6d14dbd04498d180c73e8",
+    "docs/development/elephant_goldfish.md": "25f9255058b5058dccccaa0e00fbe4f42104b4b93fde4f98a1705c56afd9cf36",
+    "pyproject.toml": "6dcd3a7f2d6bf5c46be1894d6c8d23a3b1a21719052c2869dfa6ffb3c45cf5a3",
+    "scripts/verify_agent_skills.py": "b8d61759685b9266fe095317c636ace2534181332e422e1cadcc13d7aeb76218",
+    "scripts/verify_elephant_goldfish.py": "0411f4d3fe0168a947cce0847b8165a1697e35610e5170d652d4860ee953ca6c",
+    "scripts/verify_spec012_t19.py": "e05dcb9c521afa329e25a5835fd64d24514a9c8eb0de49313565117976535e65",
+    "specs/spec012/evidence/t19/packaging_verification.json": "7dd1eeaa3086a2b46b7f28bd69cc94f40ce45544c750a21071679c4e29cd7c48",
+    "specs/spec012/t19_acceptance.md": "29677c6f0cef69ec8187653845a63e75dc6708a84050923c07d6702b8f6e68da",
+    "specs/spec021/README.md": "19c6125f63fbbef45a7ac9bee8b4acff595b07d8814f7a338d046c07bda6ccfa",
+    "specs/spec021/evidence/native_installation.json": "8b6de9a57211659fa6771624fa3a0f2e1b92255aa238ffd397e5d91fe78daa56",
+    "tests/test_elephant_goldfish.py": "d796ace3754f480dbdfaa9031ee4785680f81fe654921ccf6e63864cff5f13db"
+  }
+}

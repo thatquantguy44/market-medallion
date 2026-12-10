@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "docs/deployment/ssv_local_runbook.md"
+  ],
+  "context": [
+    "DAGSTER.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py",
+    "docs/development/elephant_goldfish.md"
+  ],
+  "inputs": {
+    "DAGSTER.md": "2690ab50f913cf689c23a8f30d69a892f2e48db8e1ee441ead5aeb3d9e69bd0e",
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "docs/deployment/ssv_local_runbook.md": "0a824cd534acac298ffdfecd1a168f14dbb0223829812dfe046c1cb0d63eb2cb",
+    "docs/development/elephant_goldfish.md": "25f9255058b5058dccccaa0e00fbe4f42104b4b93fde4f98a1705c56afd9cf36",
+    "specs/spec012/data_contract.md": "b39049ffa02a92a162da08ea70d50398d227d2285ab2e52f72eab645910b55da",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/dagster_defs.py": "aad6a9c6e54bbd144f0a6a41bbfc248375f6d5616fd31ba38e670a1a7b43ec61",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/snapshot.py": "087d9e66e59574d0089b4675582421952da5034a17cb6a9ed2199bdc1ebdb868",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/warehouse.py": "4417c8d91859234c29333a869dfb30845e017313d28fed1cbf5d966cba8b1d45"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "specs/spec012/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/ssv_backfill_documentation_codebase",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_codebase_details_return.json",
+      "report_sha256": "d1b963b642b58c0c592911c305233389e63c8f4f9d216c8b72fb34b2f045f4c8",
+      "resolutions": {}
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "specs/spec012/data_contract.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/ssv_backfill_documentation_readiness",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_implementation_readiness_return.json",
+      "report_sha256": "bf3785e02b46fb53bf693665792cbdd82db8fed4a2ead08b6a180cd4f0c6aca1",
+      "resolutions": {}
+    }
+  ]
+}

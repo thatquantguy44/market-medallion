@@ -7,6 +7,7 @@ ops:
       end_date: "2026-11-09"
       scopes: [listed_trfs]
       overlap_days: 0
+      publication_layout: auto
       live: false
       scheduled: false
       export_destination: ""

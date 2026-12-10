@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_distribution_offline_review_records": {
+    "specs/spec012/evidence/t19/review.json": "PASS",
+    "specs/spec012/evidence/t19/packaging_review.json": "PASS",
+    "specs/spec021/evidence/review.json": "PASS",
+    "specs/spec022/evidence/review.json": "PASS",
+    "specs/spec012/evidence/backfill_2026_11_10_12_03/review.json": "PASS",
+    "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json": "PASS",
+    "specs/spec012/evidence/t20/review.json": "PASS"
+  },
+  "source_distribution_verifier_matches": true,
+  "final_wheel_payload_matches_tested_wheel": true,
+  "artifact_sha256": {
+    "market_medallion-0.1.0-py3-none-any.whl": "868a8793878c5e4fc70357c89c0bdd221bf9faff805037665373c67bb25fc65f",
+    "market_medallion-0.1.0.tar.gz": "9272dedbf6a371c1c24cc228a102972596b11de1d4a77e5a64bbce5522b8bcba"
+  },
+  "focused_policy_tests_passed": 45
+}

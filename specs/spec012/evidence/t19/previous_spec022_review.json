@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_persona_review",
+  "targets": [
+    "specs/spec022/README.md",
+    "src/market_data_pipeline/shared/exports.py",
+    "src/market_data_pipeline/pipelines/aaii/exports.py",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/exports.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/exports.py",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/exports.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/exports.py",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/exports.py",
+    "src/market_data_pipeline/pipelines/presidential_research/exports.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/exports.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/dagster_defs.py",
+    "src/market_data_pipeline/pipelines/presidential_research/dagster_defs.py",
+    "tests/test_additional_exports_dagster.py",
+    "specs/spec022/acceptance.md"
+  ],
+  "context": [
+    "docs/development/pipeline_layout.md",
+    "docs/development/additional_exports.md",
+    "DAGSTER.md",
+    "specs/spec022/evidence/final_implementation_patch.md",
+    "specs/spec022/evidence/corrected_codebase_details_return.json",
+    "specs/spec022/evidence/corrected_implementation_readiness_return.json",
+    "specs/spec022/evidence/resolutions.md",
+    "tests/test_additional_exports.py",
+    "tests/test_pipeline_additional_exports.py",
+    "tests/test_additional_exports_boundaries.py",
+    "tests/test_additional_exports_entrypoints.py",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/cli.py",
+    "specs/spec022/evidence/verification.json"
+  ],
+  "inputs": {
+    "DAGSTER.md": "2690ab50f913cf689c23a8f30d69a892f2e48db8e1ee441ead5aeb3d9e69bd0e",
+    "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
+    "docs/development/additional_exports.md": "6a51f19cb7a49fcf48e0c9aad7d42cbffb3419caa84311aba77a64cb4498acd4",
+    "docs/development/pipeline_layout.md": "855a1676cc1cabed5f9b98d370205fec1a313d061014acb587cc7384f448c1c1",
+    "specs/spec022/README.md": "de32beace38047124d3935eb1984d51c75befb5636ca322eec9dca5aad6c75ff",
+    "specs/spec022/acceptance.md": "a458069d0b8df875452c2ff116a19432b43617547cab83e33c743340fb3dff67",
+    "specs/spec022/evidence/corrected_codebase_details_return.json": "8cea3532754a5c0aedd1e728a6a0ef9949a628d5f1102a9e55c36aa2a9b68fc9",
+    "specs/spec022/evidence/corrected_implementation_readiness_return.json": "8dbb2400e39d67c87899e680c95f88fa5cf2433ca251ad72b05740c08f39d64c",
+    "specs/spec022/evidence/final_implementation_patch.md": "062f21c97b49404b5bc8119a907de546f420a1307f2b57fbe6b438f1064c8861",
+    "specs/spec022/evidence/resolutions.md": "fd5cd0ecafe6e45c4f0a4f6e3dd2d6371c794946f301c8a9ebd28ce5f5e9d5be",
+    "specs/spec022/evidence/verification.json": "69764382f33ef08c00fac6bf2cb0897abc50f55a2424124a890f6e267d9e3965",
+    "src/market_data_pipeline/pipelines/aaii/exports.py": "193ee16c4dde77a9a1428f33a26bbd143736b0664c518f20957bfc05de2bb059",
+    "src/market_data_pipeline/pipelines/finra_otc_transparency/exports.py": "c35935af4fcd917f2d603afb97b93db6f92fd3ce2970e506c083094f1032119e",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/exports.py": "61df978b1fc7db8bb181dc1231cb211386d0b5fb043d0a546b9a26b0ba659474",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/dagster_defs.py": "0dc6c246458b0c01b3b268a6174bbdc13d9acba70a6ab65adf450c468337a8c5",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/exports.py": "473854b6892df9e43112d6ffd6c8bc6752c3bdaf0065576a29e8f0731dac1990",
+    "src/market_data_pipeline/pipelines/fomc_meeting_minutes/operations.py": "772655970f58606b3f639d9364409cfca4ca132a9553935649d0c544b2a0c56f",
+    "src/market_data_pipeline/pipelines/naaim_exposure_public_delayed/exports.py": "3b592bc2b19a15e6206250686a915c3fef3e5c85f99fd9172b9e79925cf131f1",
+    "src/market_data_pipeline/pipelines/presidential_research/dagster_defs.py": "cf42bf63c676a664ad9fb0fd358f565382bffa6dc4244f5f80309b000c4dd91e",
+    "src/market_data_pipeline/pipelines/presidential_research/exports.py": "4cb088cee5a22ff2715069dd1ad562a2f323bebca85e7315f4c3a8f1d5536124",
+    "src/market_data_pipeline/pipelines/reg_sho_thresholds/exports.py": "98bc85c30a8334437d20b25f094d7a80893a7250071671643614642095416489",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/cli.py": "f94c9bc35011860402ed597fe2ff59eb07a89fd13e7cbc4bcf482ec37e7afc70",
+    "src/market_data_pipeline/pipelines/sec_fails_to_deliver/exports.py": "b7db4ea514bcc752dbbc26b49db3de0ad0d417293b1c59e41a62d0ad4d703ff3",
+    "src/market_data_pipeline/shared/exports.py": "de1e5222777d77a4228dc50e8aad6b6cd83e925a43e622a574e3c04270294149",
+    "tests/test_additional_exports.py": "ed39fcdd8d37bf47f2fca60097428d51ef8f769f45d4d66eca573ccde38a6914",
+    "tests/test_additional_exports_boundaries.py": "5f65519139f593c8441c9ec25867599eaa31c70131e909ef62b33c667346f73c",
+    "tests/test_additional_exports_dagster.py": "1ce54a0941be413a3b8f1e2d475779abbd1817a241bbd0e5edaf20fcc09c46f7",
+    "tests/test_additional_exports_entrypoints.py": "a70a9aef9b381cd04c359fcca98adf9ff9d46f6553b237063480120cef12958c",
+    "tests/test_pipeline_additional_exports.py": "130dd6965ec29b8f9437e7d99f994c21d3d7b2fdfac734dab0b81f08c292d4ef"
+  },
+  "requested_reviewers": [
+    "codebase_details",
+    "implementation_readiness"
+  ],
+  "reviewers": [
+    {
+      "name": "codebase_details",
+      "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
+      "standard": "docs/development/pipeline_layout.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/ssv_backfill_final_fixed_codebase",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/final_codebase_details_return.json",
+      "report_sha256": "b3bf456d75b2d9ad9e11b8bc53f740ac655ae550be86689033523a19a3842979",
+      "resolutions": {
+        "FFCBD-1": {
+          "disposition": "fixed",
+          "rationale": "Last T13 jobs/Slack sentence now explicitly refers to the original acceptance checkpoint and subsequent stopped T15 definitions; code and Spec022 bound inputs are unchanged. Corrected full runbook received two fresh documentation reviewers with no findings.",
+          "authority": "within_authorized_scope",
+          "evidence": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json; specs/spec012/evidence/backfill_2026_11_10_12_03/final_documentation_correction.md"
+        }
+      }
+    },
+    {
+      "name": "implementation_readiness",
+      "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+      "standard": "docs/development/pipeline_layout.md",
+      "fresh_context": true,
+      "native_agent_id": "/root/ssv_backfill_final_fixed_readiness",
+      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/final_implementation_readiness_return.json",
+      "report_sha256": "284a26c215f412a46f7e8cfb7f2c86406a96873d28e55b91b11bb8c006e6105f",
+      "resolutions": {
+        "FFIR-1": {
+          "disposition": "fixed",
+          "rationale": "Last T13 jobs/Slack sentence now explicitly refers to the original acceptance checkpoint and subsequent stopped T15 definitions; code and Spec022 bound inputs are unchanged. Corrected full runbook received two fresh documentation reviewers with no findings.",
+          "authority": "within_authorized_scope",
+          "evidence": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json; specs/spec012/evidence/backfill_2026_11_10_12_03/final_documentation_correction.md"
+        }
+      }
+    }
+  ]
+}

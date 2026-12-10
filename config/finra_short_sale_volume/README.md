@@ -241,3 +241,18 @@ API health budget, not a new acquisition YAML field. The manual
 --plan <file>` for mutation. Keep current/previous snapshots, pin releases as
 needed, retain verified external archives and all raw/source revision/audit data.
 See the [runbook](../../docs/deployment/ssv_runbook.md#snapshot-history-capacity-and-retirement--ssv-t20).
+
+
+### Immutable daily publication selection
+
+CLI `publish --layout` and the Dagster launch field `publication_layout` accept
+`auto` (default), `legacy` or `daily_partitions`. These are publication selectors,
+not pipeline/acquisition YAML fields. Auto follows the selected layout, using
+legacy for a fresh store. Explicit daily opt-in writes immutable date/facility
+objects and metadata-only generation references, preserving legacy reads and
+all raw/capture/revision evidence. `published --generation-id` reads a historical
+generation without moving the current pointer. Supply matching row/byte read
+budgets for large generations. Reuse does not raise2m-row/1GiB generation limits.
+See [operator commands and rollback](../../docs/deployment/ssv_runbook.md#immutable-daily-publication-layout--ssv-t19)
+and [acceptance](../../specs/spec012/t19_acceptance.md). No operative layout or
+stored schedule/sensor state changes during this acceptance.

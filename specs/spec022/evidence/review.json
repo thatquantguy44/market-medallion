@@ -34,7 +34,7 @@
     "specs/spec022/evidence/verification.json"
   ],
   "inputs": {
-    "DAGSTER.md": "2690ab50f913cf689c23a8f30d69a892f2e48db8e1ee441ead5aeb3d9e69bd0e",
+    "DAGSTER.md": "90497a68155d85ab3d6285f64359c7ada98b7e58a232bef34907131781ff7448",
     "agents/elephant-goldfish-model/agents/codebase_details.md": "d80db07e449b57b3b3776d1401cca72a54b6b65a0ab218b86f9064ee4b8167bc",
     "agents/elephant-goldfish-model/agents/implementation_readiness.md": "1f6aa61cfe7cb86dc94943ab3b3fd339e5baba533937198fd10edb06dfa64e8f",
     "docs/development/additional_exports.md": "6a51f19cb7a49fcf48e0c9aad7d42cbffb3419caa84311aba77a64cb4498acd4",
@@ -75,34 +75,20 @@
       "persona": "agents/elephant-goldfish-model/agents/codebase_details.md",
       "standard": "docs/development/pipeline_layout.md",
       "fresh_context": true,
-      "native_agent_id": "/root/ssv_backfill_final_fixed_codebase",
-      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/final_codebase_details_return.json",
-      "report_sha256": "b3bf456d75b2d9ad9e11b8bc53f740ac655ae550be86689033523a19a3842979",
-      "resolutions": {
-        "FFCBD-1": {
-          "disposition": "fixed",
-          "rationale": "Last T13 jobs/Slack sentence now explicitly refers to the original acceptance checkpoint and subsequent stopped T15 definitions; code and Spec022 bound inputs are unchanged. Corrected full runbook received two fresh documentation reviewers with no findings.",
-          "authority": "within_authorized_scope",
-          "evidence": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json; specs/spec012/evidence/backfill_2026_11_10_12_03/final_documentation_correction.md"
-        }
-      }
+      "native_agent_id": "/root/t19_final_codebase",
+      "report": "specs/spec012/evidence/t19/final_codebase_return.json",
+      "report_sha256": "44a89dfd3cb65e532c98f3875fbfa2c4b930440b840950e574820387791cd979",
+      "resolutions": {}
     },
     {
       "name": "implementation_readiness",
       "persona": "agents/elephant-goldfish-model/agents/implementation_readiness.md",
       "standard": "docs/development/pipeline_layout.md",
       "fresh_context": true,
-      "native_agent_id": "/root/ssv_backfill_final_fixed_readiness",
-      "report": "specs/spec012/evidence/backfill_2026_11_10_12_03/final_implementation_readiness_return.json",
-      "report_sha256": "284a26c215f412a46f7e8cfb7f2c86406a96873d28e55b91b11bb8c006e6105f",
-      "resolutions": {
-        "FFIR-1": {
-          "disposition": "fixed",
-          "rationale": "Last T13 jobs/Slack sentence now explicitly refers to the original acceptance checkpoint and subsequent stopped T15 definitions; code and Spec022 bound inputs are unchanged. Corrected full runbook received two fresh documentation reviewers with no findings.",
-          "authority": "within_authorized_scope",
-          "evidence": "specs/spec012/evidence/backfill_2026_11_10_12_03/documentation_review.json; specs/spec012/evidence/backfill_2026_11_10_12_03/final_documentation_correction.md"
-        }
-      }
+      "native_agent_id": "/root/t19_final_readiness",
+      "report": "specs/spec012/evidence/t19/final_readiness_return.json",
+      "report_sha256": "44a89dfd3cb65e532c98f3875fbfa2c4b930440b840950e574820387791cd979",
+      "resolutions": {}
     }
   ]
 }

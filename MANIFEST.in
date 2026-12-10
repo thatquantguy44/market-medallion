@@ -11,6 +11,7 @@ recursive-include notebooks *.py
 include scripts/verify_quantsmith.py
 
 include scripts/verify_spec013_t07.py
+include scripts/verify_spec012_t19.py
 recursive-include specs/spec013/evidence *.json
 
 include scripts/verify_spec011_sec_samples.py

@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "specs/spec012/t19_design.md",
+    "specs/spec012/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/daily_partitions.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/daily_partitions.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "tests/test_ssv_daily_publication.py",
+    "specs/spec012/t20_retention_design.md"
+  ],
+  "findings": [
+    {
+      "id": "T19-IR-001",
+      "severity": "Nit",
+      "scope": "specs/spec012/t19_design.md — Immutable object and bundle format; src/market_data_pipeline/pipelines/finra_short_sale_volume/io/daily_partitions.py",
+      "message": "The design specifies the catalog's 1 MiB limit for bundle documents, while the implemented writer and reader both apply MAX_DOCUMENT=65536 to bundles. State the implemented 64 KiB bundle limit in the closeout contract, or explicitly document the intentional tighter implementation bound. This does not block the bounded conformance work because bundles contain only seven compact table references."
+    }
+  ]
+}

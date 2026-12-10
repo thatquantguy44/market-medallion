@@ -10,7 +10,8 @@ readable prior generations and retained raw/audit evidence. Branch
 
 SSV-REQ13 / SSV-AC16 extends publication storage only. Existing admitted facilities,
 exact Decimal codec, first-seen/capture clocks, source transforms, cutoffs, admission
-and PRESERVE_ALL remain unchanged. No HTTP, new source, operative-store migration,
+and raw-data PRESERVE_ALL remain unchanged. T20 separately authorizes backed-up
+retirement of older legacy generated snapshots; daily objects remain held. No HTTP, new source, operative-store migration,
 provider acquisition, automatic retention, schedule/sensor or live activation.
 No new dependencies, database DDL, native binding identity or warehouse mutation.
 The larger streaming-health/budget redesign and bulk-write optimization are separate.
@@ -111,7 +112,7 @@ A bundle is canonical JSON with exactly schema_id (bundle format version),
 trade_date, facility_key and `files`, mapping each nonempty table to its object_id
 and unchanged Parquet receipt. Its SHA is the bundle filename and generation
 reference. Write exclusively/idempotently with existing _put; bound it by the
-catalog's 1 MiB manifest limit. Empty tables have zero aggregates and retain their
+implemented 64 KiB bundle-document limit (generation manifests remain bounded by1MiB). Empty tables have zero aggregates and retain their
 pinned schema without inventing an observation/file. Empty facility captures still
 have their coverage/capture/audit bundle evidence.
 
@@ -172,20 +173,14 @@ publication_layout defaults auto, is validated before acquisition and forwarded;
 materialization records actual layout. Retention labels partition objects and
 private object stages as held; existing capture/version generation references
 come from the common fully verified table read. No budget-policy rewrite.
-D. Modify io/operations_snapshot.py::_publications for metadata preflight: retain
-its existing aggregate logical-row policy by counting all legacy snapshot_rows
-plus the declared sum of daily table rows for every daily generation. Enumerate
-at most1000 generation metadata records, validate daily aggregate counters and
-refuse an over-budget total **before** invoking any generation's table verifier.
-The verifier also requires zero snapshot_rows for each daily generation. This
-changes accounting to include the new layout, not to relax the health policy.
-Test a mixed legacy/daily history that crosses a small selected aggregate bound
-and prove no excess generation tables are loaded. Full-history source collection
-and logical health scans remain unchanged and bounded; streaming/budget-policy
-redesign is deferred. Consequently the existing large operative store still
-needs that separate health-budget slice before adopting more comparable daily
-publications: file/catalog deduplication alone does not waive retained logical
-history verification limits.
+D. Health accounts for the logical rows of every active legacy/daily generation
+through bounded metadata preflight before table loading; daily generations must
+have zero frozen snapshot_rows. T20 subsequently separates the active-history
+allowance (default/ceiling10m) from state/per-generation2m/1GiB limits and excludes
+verified retired legacy generations from active totals. Preserve those current
+semantics and archive-backed legacy reads in mixed histories. Daily file/catalog
+deduplication does not relax per-generation logical row/byte limits. Streaming
+source collection/health and daily-object garbage collection remain separate.
 E. Update DAGSTER.md, resources/dagster-ssv.yml, pipeline config README, FINRA
 runbooks, Spec012 README/data contract/plan/todo/acceptance, master pipeline register
 and current handoff. Create actual EGM and conformance evidence under
@@ -212,3 +207,49 @@ capture clocks and tampered/symlinked artifacts. Export/replay/health must keep
 exact lineage and all raw files. No live acquisition or operative migration is
 part of acceptance. Keep current finite warehouse/per-generation/health limits;
 this slice improves reference storage, not an unlimited-history guarantee.
+
+## December9 closeout from3c1850b
+
+The existing implementation is checkpointed; this bounded closeout reconciles
+current T20 behavior, completes canonical fresh review and proves acceptance.
+Preserve previous actual returns/design_exit.json as historical evidence; add
+current design_review.json and final review.json with exact reviewed-byte hashes.
+Archive superseded current Spec022/backfill review records before rebinding them,
+retain all actual returns/resolutions and use only newly completed reviewers that
+read every required target/context/standard in those original records. Also cover
+T20 review inputs if operator-documentation changes invalidate that record.
+
+Add `scripts/verify_spec012_t19.py` as a standard-library subprocess driver with
+`--python`, `--wheel-python`, `--work`, optional `--postgres-config`, and `--output`
+arguments; refuse a pre-existing nonempty work directory and write JSON evidence.
+Hidden worker modes execute the same absolute script with `python -I` and import
+pipeline APIs from that interpreter. Use the project's source interpreter and
+an independently installed wheel. It must exercise initial legacy plus at least
+three daily generations (initial, no-change capture, correction), unchanged
+object SHA/mtime reuse and zero added daily frozen rows; exact seven-table
+source-collector/legacy/daily equality, historical reads, new-day publication,
+reversion/removal/empty/partial behavior, bounded health and all export formats.
+Use fixed synthetic capture clocks and compare identical stored roots across
+source and installed readers so random run/generation IDs cannot mask differences.
+Prove the wheel imports its installed package, outside source/PYTHONPATH, and
+makes no provider request. Preserve raw bytes/lineage before and after read-only
+checks. Exercise replay to a fresh fixture root and compare all seven tables.
+
+Native parity uses a dedicated disposable PostgreSQL container/database/schema,
+never config/pipeline.local.yml or the operative warehouse. Existing native
+publication/recovery tests run with that dedicated config; additionally migrate
+the synthetic mixed history, verify exact typed readback and catalog row counts,
+then create a correction generation and recover an injected commit-boundary
+failure after a newer source observation. Every native mutation is confined to
+the disposable schema. Record actual command outcomes, source/wheel origins,
+logical hashes/counts, unchanged artifact hashes/mtimes and native fingerprints
+under evidence/t19; keep bulk roots/configs/logs ignored under data/operations/.
+
+Complete runbook/config/contract guidance for auto/legacy/daily_partitions,
+explicit historical reads, compatible-reader rollback, archive dependencies,
+finite capacity and operator opt-in. No operative conversion occurs during
+acceptance. Full tests, focused native/CLI/Dagster/export tests, Ruff, packaging,
+canonical Dagster inventory and staged handoff freshness must pass. Reassess
+per-generation1GiB headroom from existing read-only evidence only; source refresh
+or capacity redesign is a separate bounded task. Acceptance moves the next queue
+to OTC-T10, without implementing that separate pipeline here.

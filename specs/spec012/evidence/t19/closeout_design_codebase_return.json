@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "AGENTS.md",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "docs/handoffs/project_bootstrap.md",
+    "agents/README.md",
+    "docs/development/elephant_goldfish.md",
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "agents/agent-skills/skills/using-agent-skills/SKILL.md",
+    "agents/agent-skills/skills/code-review-and-quality/SKILL.md",
+    "agents/quantsmith.reference.json",
+    "specs/spec012/t19_design.md",
+    "specs/spec012/data_contract.md",
+    "specs/spec012/t20_retention_design.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/data/daily_partitions.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/daily_partitions.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py",
+    "tests/test_ssv_daily_publication.py",
+    "specs/spec022/evidence/review.json",
+    "specs/spec012/evidence/backfill_2026_11_10_12_03/review.json",
+    "scripts/verify_elephant_goldfish.py",
+    "/Users/joshualutkemuller/Documents/Quant Sandbox/agentic_workflows/qf_workflow_sdk_public/instructions/engineering_principles.md",
+    "/Users/joshualutkemuller/Documents/Quant Sandbox/agentic_workflows/qf_workflow_sdk_public/instructions/spec_driven_development.md",
+    "/Users/joshualutkemuller/Documents/Quant Sandbox/agentic_workflows/qf_workflow_sdk_public/agents/README.md",
+    "/Users/joshualutkemuller/Documents/Quant Sandbox/agentic_workflows/qf_workflow_sdk_public/agents/data_engineering/data_modeling/README.md",
+    "/Users/joshualutkemuller/Documents/Quant Sandbox/agentic_workflows/qf_workflow_sdk_public/agents/data_engineering/data_modeling/instructions.md"
+  ],
+  "findings": [
+    {
+      "id": "T19DCB-1",
+      "severity": "Nit",
+      "scope": "specs/spec012/t19_design.md:115; src/market_data_pipeline/pipelines/finra_short_sale_volume/io/daily_partitions.py",
+      "message": "Document the tighter implemented bundle limit. The design names the catalog's 1 MiB manifest limit for bundles, while both bundle writing and _document readback enforce MAX_DOCUMENT=65536. State that bundle JSON is capped at 64 KiB and generation manifests at 1 MiB so the closeout describes the actual independent limits. No capacity expansion is needed."
+    }
+  ]
+}
