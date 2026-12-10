@@ -5,9 +5,10 @@ Last updated: 2026-12-09.
 ## Agent start here
 
 **Completed user-directed OTC-T10 typed snapshots.**
-Branch `feat/finra-immutable-daily-partitions`, verified base
-`84117032bf86554075d021f46e6e558ad82f4cdc`; no PR. Resolve this enclosing
-publication commit and origin ref from Git. [Acceptance](../../specs/spec013/t10_acceptance.md)
+Branch `feat/finra-immutable-daily-partitions`; implementation/acceptance commit
+`d7b8c358099b0f96dc459eb1d5af618a46d6d75d` is verified on origin. Its base is
+`84117032bf86554075d021f46e6e558ad82f4cdc`; no PR. This documentation closeout
+records that observed publication SHA; resolve its enclosing commit from Git. [Acceptance](../../specs/spec013/t10_acceptance.md)
 and [actual conformance](../../specs/spec013/evidence/t10/conformance.json) deliver
 explicit four-table exact Parquet, a separately owned derivative catalog and C07
 frozen recovery on fixture SQLite/native PostgreSQL roots. Source/native DDL,
@@ -533,7 +534,7 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 
 | Checkpoint | Verified local commit |
 | --- | --- |
-| OTC-T10 typed snapshots | Verified base `84117032bf86554075d021f46e6e558ad82f4cdc`; this enclosing commit owns implementation and final native review, resolved from Git. [Acceptance](../../specs/spec013/t10_acceptance.md). |
+| OTC-T10 typed snapshots | Implementation/acceptance `d7b8c358099b0f96dc459eb1d5af618a46d6d75d`, verified on origin `feat/finra-immutable-daily-partitions`; this documentation closeout records that SHA. [Acceptance](../../specs/spec013/t10_acceptance.md). |
 | SSV-T19 final acceptance | Closeout `84117032bf86554075d021f46e6e558ad82f4cdc`, verified on origin before T10; runtime source `3c1850bf839e07ff5c514d856c3365e35c2f3393`; this enclosing closeout commit owns conformance/docs/review acceptance, resolved from Git. [Acceptance](../../specs/spec012/t19_acceptance.md). |
 | SSV-T20 capacity/verified oldest-snapshot cleanup | `3c1850bf839e07ff5c514d856c3365e35c2f3393`, verified on origin before T19 closeout. |
 | Dynamic manual refresh operation / prior T19 implementation checkpoint | `d3b50924eb0016bb216733cee94cacd9f1ff8019` / `e8cafcc0570f16aee9d38153b0a8bb74c293d806`; dated execution and blockers remain preserved above. |
