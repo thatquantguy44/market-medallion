@@ -235,6 +235,10 @@ def retention_dry_run(root, manifest, *, approved_use, operation, policy=None, *
                 held.add("WAREHOUSE_STATE_AND_LINEAGE")
             elif parts[0] == "acquisition":
                 held.add("ACQUISITION_JOURNAL")
+            elif parts[:2] == ["parquet", "partitions"]:
+                held.add("IMMUTABLE_PUBLICATION_PARTITION_HOLD")
+            elif parts[:2] == ["parquet", ".partition-staging"]:
+                held.add("PUBLICATION_STAGE_HOLD")
             elif parts[:2] == ["parquet", ".staging"]:
                 held.add("PUBLICATION_STAGE_HOLD")
             elif parts[:2] == ["parquet", "snapshots"]:

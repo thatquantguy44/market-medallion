@@ -268,3 +268,27 @@ def test_ssv_ac15_other_publication_cannot_change_the_job_export_generation(
     assert len(generations) == 2 and generations[0] != generations[1]
     assert not result.success and result.asset_materializations_for_node(ASSET) == []
     assert not path.exists()
+
+
+def test_ssv_ac16_job_daily_layout_and_export(offline_job, tmp_path):
+    cfg, script = offline_job
+    destination = tmp_path / "daily.json"
+    result = execute(
+        publication_layout="daily_partitions",
+        export_destination=str(destination),
+        output_use="invented_fixture",
+    )
+    assert result.success
+    events = result.asset_materializations_for_node(ASSET)
+    metadata = {k: v.value for k, v in events[0].metadata.items()}
+    assert metadata["publication_layout"] == "daily_partitions"
+    exported = research_export.read(
+        destination, expected_scopes=["nyse_trf"], output_use="invented_fixture"
+    )
+    assert len(exported["rows"]) == 2
+    assert exported["publication"]["generation_id"] == metadata["generation_id"]
+
+
+def test_ssv_ac16_job_invalid_layout_refuses_before_acquisition(offline_job, monkeypatch):
+    monkeypatch.setattr(module, "acquire", lambda *a, **k: pytest.fail("acquisition"))
+    assert not execute(publication_layout="unknown").success

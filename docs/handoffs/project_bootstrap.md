@@ -1,8 +1,45 @@
 # Project bootstrap and master handoff
 
-Last updated: 2026-12-05.
+Last updated: 2026-12-09.
 
 ## Agent start here
+
+**Publication checkpoint 2026-12-09: SSV-T19 immutable daily partitions.**
+The user requested committing and pushing all pending changes on
+`feat/finra-immutable-daily-partitions`, based on merged main
+`31b918d9700c8d7051809708f40e6266fb886bc9` (PR35, verified merged December5).
+No PR exists for this branch; this checkpoint is not final slice acceptance.
+The commit containing this panel is the checkpoint publication; resolve its SHA
+from Git and verify its origin ref before continuing.
+
+The pending implementation includes pure daily grouping/content identities,
+immutable objects with durable receipts, metadata-only generation references,
+legacy/daily reads and recovery, explicit historical reads, CLI/job layout
+selection, export equivalence and logical health/retention accounting. Invented
+fixtures now exercise those paths. [Design](../../specs/spec012/t19_design.md)
+and [task](../../specs/spec012/todo.md) own the bounded scope. Current validation:
+125 focused passes; full offline **2565 passed /215 skipped**; Ruff lint/format,
+Dagster inventory **8 jobs /8 schedules /12 sensors**, source/wheel build and
+pinned agent-skills/EGM bundle integrity pass. Optional native tests are skipped;
+no disposable PostgreSQL parity or installed-wheel conformance is claimed.
+
+Existing actual design reviewer returns and findings are preserved under
+`specs/spec012/evidence/t19/`. Its `design_exit.json` is a historical phase note,
+not a verifier-compatible bounded-review record: `--review` rejects its fields.
+Final exact-byte implementation review and affected prior evidence rebinding are
+**NOT_RUN**, not accepted. QuantSmith reference verification also fails because
+the external checkout revision/tree differs from its pin; no pin/library was
+changed. Existing Spec021 policy review still verifies independently.
+
+Exact engineering pickup: finish T19's canonical review record from actual fresh
+returns, complete remaining conformance/native compatibility and operator docs,
+then record acceptance; OTC-T10 follows. Source semantics, finite budgets and
+operative publication layout are unchanged by this checkpoint. No provider
+request, operative adoption or automation activation occurred during publication.
+The user additionally authorized eligible manual Dagster refreshes after the push,
+with runtime-derived windows through December9, preserving source holds and
+publication capacity limits. Inspect actual readiness before executing; these
+runs have not started. NAAIM stays paused; ICI/Presidential live stay gated.
 
 **Published 2026-12-05: [PR #35](https://github.com/thatquantguy44/market-medallion/pull/35) is open against main.**
 The user requested commit, push and PR creation. Branch `manual_jobs_2026_12_04`
@@ -276,12 +313,10 @@ Re-run `python3 scripts/verify_elephant_goldfish.py --review
 specs/spec021/evidence/review.json` after changing reviewed policy inputs;
 changes require fresh review. Follow staged handoff refresh/check before commits.
 
-**Next implementation: OTC-T10 — publish atomic typed snapshots.** The selected
-SSV-T17/T18 operation is complete and verified. Preserve exact rational wire
-values, coverage, identity and lineage through OTC typed snapshots and atomic
-multi-partition publication/recovery. Begin as a separately bounded implementation;
-ICI remains gated and NAAIM paused. Further FINRA publication needs the capacity
-review described above, not automatic repeated full-history generations.
+**Next implementation: SSV-T19 — reuse immutable FINRA daily partitions.**
+Complete the review and bounded implementation on the active branch above.
+Preserve legacy reads, exact values, audit/first-seen, frozen references and
+crash recovery. This is the user's selected priority before OTC-T10.
 
 ICI-T01's documentary review and pure guard are merged in
 [PR #32](https://github.com/thatquantguy44/market-medallion/pull/32) as
@@ -313,7 +348,8 @@ merged into `main` as `6cbf5595e4c3a0e3cb78f38ef1c72a81c9285405` for the combine
 | — | Spec022 additional exports | Complete locally: all eight independent automatic exports, clean final bounded review, 90 export / 2,512 full passes; pushed as `bb1c0d4`, no activation/PR. | [Acceptance](../../specs/spec022/acceptance.md) |
 | — | Spec012 SSV-T17 history capacity | Complete at5a71889: finite storage/publication/health bounds, native/export budget forwarding,2529 full offline passes, resolved actual reviews and restore-verified FINRA backup. | [Acceptance](../../specs/spec012/backfill_acceptance.md) |
 | — | Spec012 SSV-T18 selected historical backfill | Complete: Nov09–Dec03 coverage18 dates/54 partitions/466514 observations; raw/native/typed parity, unchanged baseline, final SUCCESS/PUBLISHED. Further publication needs catalog-growth review. | [Acceptance](../../specs/spec012/backfill_acceptance.md) |
-| 0 | Spec013 OTC-T10 typed snapshots | Next separate bounded source build: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
+| 0 | Spec012 SSV-T19 immutable daily partitions | Active on feat/finra-immutable-daily-partitions; design/review first, then reusable immutable objects, compatible references/read/recovery and fixtures. | [Task](../../specs/spec012/todo.md#ssv-t19--reuse-immutable-daily-publication-partitions) |
+| 1 | Spec013 OTC-T10 typed snapshots | Queued after SSV-T19: lossless typed round-trip, atomic multi-partition publication and recoverable pointer. | [Task](../../specs/spec013/todo.md#otc-t10--publish-atomic-typed-snapshots) |
 | 1 | Spec014 SEC N-PORT | Planned; follows Spec013 delivery acceptance. | [Spec014](../../specs/spec014/README.md) |
 | 2 | Spec015 NY Fed primary dealers | Planned; follows Spec014. | [Spec015](../../specs/spec015/README.md) |
 
@@ -423,24 +459,17 @@ successful observation (2026-11-15 06:23 EST: eight stopped acquisition/import
 schedules; only two FOMC Slack sensors running) is historical. Consult
 [DAGSTER.md](../../DAGSTER.md#current-local-state) before runtime work.
 
-### Exact next slice: OTC-T10
+### Exact next slice: SSV-T19
 
-Read Spec013 README/data contract/todo, T09 design/acceptance, T07 acceptance and
-native PG contract. T01–T09 remain fixture-only across ATS/non-ATS × T1/T2/OTCE.
-Implement lossless typed Parquet and atomic multi-partition/pointer recovery using
-T10's common-C07 failure boundaries. Preserve exact rational values, original tokens,
-identity, revisions/removals and capture-cutoff semantics. No implicit acquisition
-or automation; live OTC conformance remains unverified and independently gated.
-Record a fresh bounded task/branch/PR and follow the repository review workflow.
-
-SSV-T17/T18 is complete; read its acceptance for exact read-only CLI budgets.
-Before any further full-history FINRA publication or larger backfill, review the
-1198353-row frozen catalog against the2m aggregate health ceiling and the existing
-1GiB per-generation byte ceiling. Do not activate recurring runs from this result.
-ICI still needs named source-owner/agreement and operation-specific permission
-for both weekly series. NAAIM remains paused; Presidential live remains gated.
-QuantSmith checkout drift remains: use verified pinned Git objects read-only and
-do not repin guidance here.
+Read the owning t19 design and data contract, existing publication/catalog/
+Parquet/health interfaces and fresh EGM requirements. Complete design reviews,
+then implement the explicitly selectable daily layout with no DDL or operational
+migration. Verify unchanged-file reuse, correction versions, old generation
+readback, retained audit/raw bytes and all failure boundaries on invented and
+isolated native stores. No HTTP or recurring activation. Broader health-budget
+redesign and bulk-write optimization remain separate. Existing FINRA history
+and source access holds remain as recorded above; do not infer current health
+from historical checkpoints. OTC-T10 follows this bounded user-directed build.
 
 ### Operating holds and freshness
 

@@ -282,7 +282,12 @@ def commit(db, record, tables, *, before_commit=lambda: None):
                 record["generated_at"],
             ),
         )
-        for name, values in tables.items():
+        from market_data_pipeline.pipelines.finra_short_sale_volume.data.daily_partitions import (
+            LAYOUT,
+        )
+
+        frozen_tables = {} if record.get("layout") == LAYOUT else tables
+        for name, values in frozen_tables.items():
             for index, value in enumerate(values):
                 body = encoded(value).decode()
                 document(body, MAX_RECORD_BYTES)

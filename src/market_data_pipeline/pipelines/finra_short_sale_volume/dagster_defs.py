@@ -10,6 +10,9 @@ import dagster as dg
 from market_data_pipeline.orchestration.slack_alerts import slack_alert_sensors
 from market_data_pipeline.pipelines.finra_short_sale_volume import publication, research_export
 from market_data_pipeline.pipelines.finra_short_sale_volume.acquisition_config import load_config
+from market_data_pipeline.pipelines.finra_short_sale_volume.data.daily_partitions import (
+    validate_layout,
+)
 from market_data_pipeline.pipelines.finra_short_sale_volume.data.release import (
     day,
     default_policy,
@@ -30,6 +33,7 @@ class SsvConfig(dg.Config):
     scheduled: bool = False
     export_destination: str = ""
     output_use: str = research_export.PURPOSE
+    publication_layout: str = "auto"
 
 
 def _enabled(config):
@@ -50,6 +54,7 @@ def finra_short_sale_volume(
     failed, phase = False, "preflight"
     try:
         _enabled(config)
+        validate_layout(config.publication_layout)
         settings = load_config(Path(config.config_path))
         operation = "fixture" if settings.operation == "fixture" else "transform"
         shared = dict(approved_use=settings.approved_use, operation=operation)
@@ -77,6 +82,7 @@ def finra_short_sale_volume(
             trade_date=config.end_date,
             scopes=config.scopes,
             exports=settings.exports,
+            layout=config.publication_layout,
             max_rows=settings.publication_max_rows,
             max_bytes=settings.publication_max_bytes,
         )
@@ -121,6 +127,7 @@ def finra_short_sale_volume(
             "request_budget_used": result["request_budget_used"],
             "response_bytes": result["response_bytes"],
             "publication_state": published["state"],
+            "publication_layout": published.get("publication_layout", "legacy"),
             "generation_id": published["generation_id"],
             "row_counts": published["row_counts"],
             "scope": config.scopes,

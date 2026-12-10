@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/codebase_details.md",
+    "docs/development/elephant_goldfish.md",
+    "specs/spec012/t19_design.md",
+    "specs/spec012/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "tests/test_ssv_publication.py",
+    "tests/test_ssv_gold_query.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/bronze.py"
+  ],
+  "findings": []
+}

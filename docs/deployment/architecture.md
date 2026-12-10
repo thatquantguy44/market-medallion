@@ -94,3 +94,8 @@ has been provisioned.
 Availability is observed capture time. Historical survey dates do not establish
 historical publication vintages. Additional sources keep their own logical grain
 and require a verified provider contract and fixtures before implementation.
+
+The FINRA SSV-T19 implementation checkpoint adds an opt-in immutable daily
+object/reference layout alongside legacy generations; see its
+[design and acceptance boundary](../../specs/spec012/t19_design.md). Final review
+and native conformance remain pending; operative stores have not adopted it.

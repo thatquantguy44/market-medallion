@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "read_paths": [
+    "agents/elephant-goldfish-model/agents/implementation_readiness.md",
+    "docs/development/elephant_goldfish.md",
+    "specs/spec012/t19_design.md",
+    "specs/spec012/data_contract.md",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py",
+    "tests/test_ssv_publication.py",
+    "tests/test_ssv_gold_query.py",
+    "README.md",
+    "docs/pipelines.md",
+    "specs/spec001/README.md",
+    "agents/README.md"
+  ],
+  "findings": [
+    {
+      "id": "DD-IR-1",
+      "severity": "Major",
+      "scope": "specs/spec012/t19_design.md \u2014 Immutable object and bundle format; increment A",
+      "message": "The object format does not specify how reuse obtains its trusted Parquet receipt when an earlier invocation installed the object but crashed before writing its bundle. The object directory is restricted to owner.json/data.parquet, owner.json's exact fields exclude the receipt, and parquet.read_table requires a receipt before verification. The required retained-orphan retry therefore leaves an implementation decision about reconstructing or storing receipt metadata. Specify either self-contained durable receipt metadata or an exact bounded receipt-reconstruction algorithm that verifies the existing bytes against the expected logical object without rewriting them. Add a failure/retry case for installation before bundle publication, including refusal of a corrupt orphan."
+    },
+    {
+      "id": "DD-IR-2",
+      "severity": "Major",
+      "scope": "specs/spec012/t19_design.md \u2014 Existing contracts, increment C and verification; io/operations_snapshot.py::_publications",
+      "message": "The promise to preserve existing health budgets is incomplete for metadata-only generations. _publications currently bounds aggregate publication history with COUNT(*) FROM snapshot_rows before loading generations; every daily generation contributes zero to that guard. Leaving this function unchanged silently changes the existing aggregate limit into a legacy-only limit, while the file-change list names operations.py but omits operations_snapshot.py. Define how daily generations participate in the existing aggregate health row allowance, preserving the stated policy or explicitly recording a bounded alternative, and include the owning reader in the implementation list. Add a mixed legacy/daily test that crosses the selected aggregate bound and refuses before loading excess generation tables."
+    }
+  ]
+}

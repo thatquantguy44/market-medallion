@@ -22,11 +22,12 @@ def migrate(root, settings, manifest, **kw):
     return migrate(root, settings, manifest, **OPTIONS, **kw)
 
 
+@pytest.mark.parametrize("layout", ["legacy", "daily_partitions"])
 def test_native_primary_preserves_exact_source_and_publication_then_ignores_sqlite(
-    tmp_path, native_settings, manifest, load
+    tmp_path, native_settings, manifest, load, layout
 ):
     load(values=[("SYN", "12345678901234567890", "0", "12345678901234567891")])
-    publish(tmp_path, manifest)
+    publish(tmp_path, manifest, layout=layout)
     original, frozen = gold(tmp_path, manifest), read(tmp_path, manifest)
     files = {
         str(p.relative_to(tmp_path)): (p.read_bytes(), p.stat().st_mtime_ns)
@@ -59,11 +60,12 @@ def test_native_primary_preserves_exact_source_and_publication_then_ignores_sqli
     "phase",
     ["staged", "before_commit", "committed", "finalized", "pointer", "before_mark", "published"],
 )
+@pytest.mark.parametrize("layout", ["legacy", "daily_partitions"])
 def test_native_catalog_preserves_failure_recovery_and_frozen_source(
-    tmp_path, native_settings, manifest, load, phase
+    tmp_path, native_settings, manifest, load, phase, layout
 ):
     load()
-    publish(tmp_path, manifest)
+    publish(tmp_path, manifest, layout=layout)
     migrate(tmp_path, native_settings, manifest)
     load(values=[("SYN", "50", "0", "100")])
 

@@ -26,6 +26,18 @@ Read the [common contract](../../docs/securities_finance/contract.md),
 [runbook](../../docs/deployment/ssv_runbook.md) and
 [conformance evidence](evidence/t16_delivery_conformance.json).
 
+## Current work — SSV-T19
+
+The user selected [immutable daily partition publication](t19_design.md) on
+`feat/finra-immutable-daily-partitions`, from merged main31b918d. Scope is a
+versioned, explicitly selectable reusable file/reference layout with compatible
+legacy reads, retained raw/audit evidence and atomic recovery. The December9
+implementation checkpoint passes 125 focused tests and the full offline suite
+(2565 passed /215 skipped). Actual design returns are retained; the canonical
+review record, final implementation review, native conformance and acceptance
+remain pending. No live migration is part of this code slice. OTC-T10 follows
+this requested work.
+
 ## Selected historical extension — accepted December 5,2026
 
 SSV-T17/T18 are complete on `manual_jobs_2026_12_04`, source commit

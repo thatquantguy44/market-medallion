@@ -42,7 +42,10 @@ def inventory(root):
         "exact_exponents",
     ],
 )
-def test_ssv_ac14_native_frozen_export_replay_equivalence(tmp_path, manifest, load, scenario):
+@pytest.mark.parametrize("layout", ["legacy", "daily_partitions"])
+def test_ssv_ac14_native_frozen_export_replay_equivalence(
+    tmp_path, manifest, load, scenario, layout
+):
     def add(day, facility, values):
         return load(
             day,
@@ -75,7 +78,7 @@ def test_ssv_ac14_native_frozen_export_replay_equivalence(tmp_path, manifest, lo
         add("2026-11-09", "nyse_trf", [("SYN.A", "70", "5", "100.25"), INITIAL[1]])
     request = dict(trade_date="2026-11-09", scopes=["listed_trfs"], lookback_days=5, **extra)
     native = research.research_gold(tmp_path, manifest, **OPTIONS, **request)
-    first = publication.publish(tmp_path, manifest, **OPTIONS, **request)
+    first = publication.publish(tmp_path, manifest, **OPTIONS, **request, layout=layout)
     before = inventory(tmp_path)
     output = tmp_path.parent / (tmp_path.name + "-source.json")
     research_export.export(

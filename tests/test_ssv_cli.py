@@ -209,3 +209,27 @@ def test_ssv_ac09_research_command_reports_metrics_and_incomplete_population(tmp
         "1900-01-01T00:00:00+00:00",
     )
     assert cutoff.returncode == 2 and json.loads(cutoff.stdout)["rows"] == []
+
+
+def test_ssv_ac16_cli_opt_in_and_historical_read(tmp_path):
+    config = config_file(tmp_path)
+    result = invoke(
+        config,
+        "run",
+        "--input",
+        str(FIXTURES / "invented-valid.json"),
+        "--receipt",
+        str(FIXTURES / "invented-valid.receipt.json"),
+    )
+    assert result.returncode == 0, result.stderr
+    arguments = ["publish", "--trade-date", "2026-11-09", "--scope", "nyse_trf"]
+    legacy = invoke(config, *arguments)
+    assert legacy.returncode == 0, legacy.stderr
+    old = json.loads(legacy.stdout)["generation_id"]
+    daily = invoke(config, *arguments, "--layout", "daily_partitions")
+    assert daily.returncode == 0, daily.stderr
+    assert json.loads(daily.stdout)["publication_layout"] == "daily_partitions"
+    selected = invoke(config, "published", "--generation-id", old, "--table", "gold")
+    assert selected.returncode == 0, selected.stderr
+    assert json.loads(selected.stdout)["generation_id"] == old
+    assert len(json.loads(selected.stdout)["tables"]["gold"]) == 2

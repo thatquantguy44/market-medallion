@@ -1,5 +1,11 @@
 # Master pipeline register
 
+Current user-directed build: Spec012 SSV-T19 immutable daily partition publication,
+on `feat/finra-immutable-daily-partitions` from merged main31b918d. Its
+[design](../specs/spec012/t19_design.md) preserves legacy generations and raw/audit
+history. The implementation checkpoint passes the full offline suite; final review,
+native conformance and acceptance remain pending. No operative migration or automation.
+
 Completed user-directed FINRA extension: SSV-T17/T18 on `manual_jobs_2026_12_04`,
 source `5a71889`, backfilled November 10–December 3 across three TRFs. Including unchanged November 9:
 18 dates /54 partitions /466,514 observations, with exact raw/native/Parquet parity.

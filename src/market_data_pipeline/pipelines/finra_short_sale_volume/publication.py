@@ -13,6 +13,10 @@ from pathlib import Path
 from uuid import uuid4
 
 from market_data_pipeline.pipelines.finra_short_sale_volume.data.capture import digest, encoded
+from market_data_pipeline.pipelines.finra_short_sale_volume.data.daily_partitions import (
+    LAYOUT,
+    validate_layout,
+)
 from market_data_pipeline.pipelines.finra_short_sale_volume.data.snapshot import (
     CONTRACT,
     DEFAULT_BYTES,
@@ -21,7 +25,12 @@ from market_data_pipeline.pipelines.finra_short_sale_volume.data.snapshot import
     fingerprint,
     limits,
 )
-from market_data_pipeline.pipelines.finra_short_sale_volume.io import catalog, parquet, snapshot
+from market_data_pipeline.pipelines.finra_short_sale_volume.io import (
+    catalog,
+    daily_partitions,
+    parquet,
+    snapshot,
+)
 from market_data_pipeline.pipelines.finra_short_sale_volume.io.bronze import (
     _admit,
     _clock,
@@ -109,8 +118,6 @@ def _verify(root, db, record, directory, max_rows, max_bytes):
     try:
         if directory.is_symlink() or not directory.is_dir():
             raise ValueError
-        if {p.name for p in directory.iterdir()} != FILES:
-            raise ValueError
         if _json(directory / "owner.json") != _owner(root, record["generation_id"]):
             raise ValueError
         manifest = json.loads(_read(directory / "manifest.json", catalog.MAX_MANIFEST_BYTES))
@@ -118,8 +125,12 @@ def _verify(root, db, record, directory, max_rows, max_bytes):
             raise ValueError
         if manifest != record["manifest"] or digest(manifest) != record["manifest_sha256"]:
             raise ValueError
+        daily = manifest.get("layout") == LAYOUT
+        expected_files = {"owner.json", "manifest.json"} if daily else FILES
+        if {p.name for p in directory.iterdir()} != expected_files:
+            raise ValueError
         if (
-            set(manifest) != RECORD_KEYS
+            set(manifest) != (RECORD_KEYS | {"layout", "partitions"} if daily else RECORD_KEYS)
             or manifest["contract"] != CONTRACT
             or manifest["schemas"] != {n: fingerprint(n) for n in FIELDS}
             or manifest["source_warehouse_id"]
@@ -134,19 +145,29 @@ def _verify(root, db, record, directory, max_rows, max_bytes):
                 raise ValueError
             if sum(values) > (max_rows if key == "rows" else max_bytes):
                 raise ValueError("FINRA publication row/byte budget exceeded")
-        frozen = catalog.rows(db, record["generation_id"], max_rows=max_rows, max_bytes=max_bytes)
-        tables = {
-            name: parquet.read_table(
-                directory / (name + ".parquet"),
-                name,
-                receipts[name],
-                max_rows=max_rows,
-                max_bytes=max_bytes,
+        if daily:
+            if db.execute(
+                "SELECT COUNT(*) FROM snapshot_rows WHERE generation_id=?",
+                (record["generation_id"],),
+            ).fetchone()[0]:
+                raise ValueError("FINRA daily generation has unexpected frozen rows")
+            tables = daily_partitions.read(root, manifest, max_rows=max_rows, max_bytes=max_bytes)
+        else:
+            frozen = catalog.rows(
+                db, record["generation_id"], max_rows=max_rows, max_bytes=max_bytes
             )
-            for name in FIELDS
-        }
-        if tables != frozen:
-            raise ValueError
+            tables = {
+                name: parquet.read_table(
+                    directory / (name + ".parquet"),
+                    name,
+                    receipts[name],
+                    max_rows=max_rows,
+                    max_bytes=max_bytes,
+                )
+                for name in FIELDS
+            }
+            if tables != frozen:
+                raise ValueError
         projected = dict(
             request=manifest["request"],
             research=manifest["research"],
@@ -169,7 +190,7 @@ def _verify(root, db, record, directory, max_rows, max_bytes):
 
 
 def _summary(db, record):
-    return dict(
+    result = dict(
         contract=CONTRACT,
         generation_id=record["generation_id"],
         ordinal=record["ordinal"],
@@ -181,6 +202,13 @@ def _summary(db, record):
         row_counts={n: v["rows"] for n, v in record["manifest"]["files"].items()},
         manifest_sha256=record["manifest_sha256"],
     )
+
+    if record["manifest"].get("layout") == LAYOUT:
+        result.update(
+            publication_layout="daily_partitions",
+            partition_count=len(record["manifest"]["partitions"]),
+        )
+    return result
 
 
 def _select(root, record):
@@ -270,6 +298,7 @@ def _publish(
     max_rows=DEFAULT_ROWS,
     max_bytes=DEFAULT_BYTES,
     generation_id=None,
+    layout="auto",
     clock=lambda: datetime.now(UTC),
     _fault=lambda at: None,
 ):
@@ -284,6 +313,7 @@ def _publish(
         max_symbols=max_symbols,
     )
     validated_request(manifest, **request)
+    validate_layout(layout)
     if generation_id is not None:
         _identity(generation_id)
     shared = dict(approved_use=approved_use, operation=operation)
@@ -301,10 +331,19 @@ def _publish(
                 projected = snapshot.collect(
                     root, manifest, **shared, **request, max_rows=max_rows, max_bytes=max_bytes
                 )
+            selected_layout = layout
+            if selected_layout == "auto":
+                selected_layout = (
+                    "daily_partitions"
+                    if head and head["manifest"].get("layout") == LAYOUT
+                    else "legacy"
+                )
             existing = catalog.get(db, generation_id) if generation_id is not None else head
             if (
                 existing
                 and existing["manifest"]["source_state_sha256"] == projected["state_sha256"]
+                and (existing["manifest"].get("layout") == LAYOUT)
+                == (selected_layout == "daily_partitions")
             ):
                 if head is None or existing["generation_id"] != head["generation_id"]:
                     raise ValueError("FINRA publication cannot repoint an older generation")
@@ -319,16 +358,23 @@ def _publish(
                 stage.parent, generation_id, {"owner.json": encoded(_owner(root, generation_id))}
             )
             try:
-                receipts = {
-                    name: parquet.write_table(
-                        stage / (name + ".parquet"),
-                        name,
-                        values,
-                        max_rows=max_rows,
-                        max_bytes=max_bytes,
+                partition_data = None
+                if selected_layout == "daily_partitions":
+                    partition_data = daily_partitions.write(
+                        root, projected, max_rows=max_rows, max_bytes=max_bytes
                     )
-                    for name, values in projected["tables"].items()
-                }
+                    receipts = partition_data["files"]
+                else:
+                    receipts = {
+                        name: parquet.write_table(
+                            stage / (name + ".parquet"),
+                            name,
+                            values,
+                            max_rows=max_rows,
+                            max_bytes=max_bytes,
+                        )
+                        for name, values in projected["tables"].items()
+                    }
                 for key in ("bytes", "arrow_bytes"):
                     if sum(r[key] for r in receipts.values()) > max_bytes:
                         raise ValueError("FINRA publication file/Arrow byte budget exceeded")
@@ -345,6 +391,8 @@ def _publish(
                     files=receipts,
                     schemas={n: fingerprint(n) for n in FIELDS},
                 )
+                if partition_data is not None:
+                    record.update(layout=LAYOUT, partitions=partition_data["partitions"])
                 catalog.document(encoded(record).decode())
                 _write(stage / "manifest.json", encoded(record))
                 _sync(stage)
@@ -370,10 +418,13 @@ def read(
     approved_use,
     operation,
     table=None,
+    generation_id=None,
     max_rows=DEFAULT_ROWS,
     max_bytes=DEFAULT_BYTES,
 ):
     root = _gate(root, manifest, approved_use, operation, max_rows, max_bytes)
+    if generation_id is not None:
+        _identity(generation_id)
     if table is not None and table not in FIELDS:
         raise ValueError("unknown FINRA snapshot table")
     with ingestion_lock(root):
@@ -381,15 +432,22 @@ def read(
             head = _head(root, db)
             if head is None:
                 raise ValueError("FINRA has no published snapshot")
+            selected = head
+            if generation_id is not None:
+                selected = catalog.get(db, generation_id)
+                if selected is None or (
+                    selected["state"] != "PUBLISHED" and generation_id != head["generation_id"]
+                ):
+                    raise ValueError("FINRA requested generation is missing or unpublished")
             tables = _verify(
                 root,
                 db,
-                head,
-                root / "parquet/snapshots" / head["generation_id"],
+                selected,
+                root / "parquet/snapshots" / selected["generation_id"],
                 max_rows,
                 max_bytes,
             )
-            return dict(_summary(db, head), tables={table: tables[table]} if table else tables)
+            return dict(_summary(db, selected), tables={table: tables[table]} if table else tables)
 
 
 def recover(

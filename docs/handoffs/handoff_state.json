@@ -1,11 +1,11 @@
 {
-  "document_fingerprint": "a864e4be2cda4ed75bfc498c07fe67e4f3a94dff18541f15341cea6690e37778",
-  "next_task": "OTC-T10",
-  "panel_fingerprint": "ac00c56d29cf5e30b79386cd87160791369fb9d3f84fa273c06996e3a7f27e38",
-  "review_summary": "Verified branch 78732fb on origin and created PR35 against main for all unmerged OTC/export/FINRA work. Recorded passed push/PR handoff checks, in-progress Python checks, source/backfill evidence and unchanged next task/operating holds.",
-  "reviewed_at": "2026-12-05T16:11:31.812605+00:00",
-  "reviewed_commit": "78732fbc71aac37f2cdc42976267e742c474f3c0",
+  "document_fingerprint": "30cb71df7f4fcb256fdbadee9a63b404d47f8fbcc11e3346068d10b311b5db87",
+  "next_task": "SSV-T19",
+  "panel_fingerprint": "2100d10408c1dd8288038bec78a9d948d83919c106ded3588d6d77e1e772dbbd",
+  "review_summary": "Reviewed the user-requested in-progress SSV-T19 checkpoint: full 2565-pass offline suite, 215 skips, 125 focused passes, lint/format, Dagster inventory and packaging; recorded incomplete review/native acceptance, QuantSmith pin mismatch and authorized follow-up dynamic manual refreshes.",
+  "reviewed_at": "2026-12-10T00:19:44.285534+00:00",
+  "reviewed_commit": "31b918d9700c8d7051809708f40e6266fb886bc9",
   "schema_version": 1,
-  "source_fingerprint": "9e61de9dcc9590450d91202a033bbc65b5033708bd0e717f0a255ac3679aa170",
-  "task_file": "specs/spec013/todo.md"
+  "source_fingerprint": "8074aa826c1774b81ca635565fa120751c4c28f5fb9daa62513ce4018b805308",
+  "task_file": "specs/spec012/todo.md"
 }

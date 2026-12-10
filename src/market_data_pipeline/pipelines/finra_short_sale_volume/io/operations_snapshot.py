@@ -13,6 +13,7 @@ from pathlib import Path
 
 from market_data_pipeline.pipelines.finra_short_sale_volume import publication, replay
 from market_data_pipeline.pipelines.finra_short_sale_volume.data.capture import digest
+from market_data_pipeline.pipelines.finra_short_sale_volume.data.daily_partitions import LAYOUT
 from market_data_pipeline.pipelines.finra_short_sale_volume.io import (
     bronze,
     catalog,
@@ -20,6 +21,7 @@ from market_data_pipeline.pipelines.finra_short_sale_volume.io import (
     replay_archive,
 )
 from market_data_pipeline.pipelines.finra_short_sale_volume.io import warehouse as store
+from market_data_pipeline.pipelines.finra_short_sale_volume.io.daily_partitions import logical_rows
 
 
 def _bounded(value, low, high):
@@ -225,11 +227,19 @@ def _publications(root, manifest, shared, max_rows, max_total_bytes):
         if count > 1000:
             raise ValueError("FINRA operations generation budget exceeded")
         total_rows = db.execute("SELECT COUNT(*) FROM snapshot_rows").fetchone()[0]
+        records = [
+            catalog.get(db, item[0])
+            for item in db.execute("SELECT generation_id FROM generations ORDER BY ordinal")
+        ]
+        # Charge every retained generation's logical rows before loading any table.
+        # Daily references reduce disk duplication, not the health-work budget.
+        total_rows += sum(
+            logical_rows(r["manifest"]) for r in records if r["manifest"].get("layout") == LAYOUT
+        )
         if total_rows > max_rows:
             raise ValueError("FINRA operations frozen row budget exceeded")
         previous = None
-        for item in db.execute("SELECT generation_id FROM generations ORDER BY ordinal"):
-            record = catalog.get(db, item[0])
+        for record in records:
             if record["previous_id"] != previous:
                 raise ValueError("FINRA health publication chain mismatch")
             previous = record["generation_id"]

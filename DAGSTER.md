@@ -76,6 +76,14 @@ end-date publication and both downstream export selections. Independent
 reads/recovery require matching explicit budgets. No stopped schedule or
 live/access gate is changed.
 
+The FINRA job also accepts `publication_layout` (`auto`, `legacy`, or
+`daily_partitions`), validated before acquisition. Its default `auto` preserves
+legacy publication until explicitly opted in, then follows the current layout.
+Materialization metadata records the actual layout. This SSV-T19 implementation
+checkpoint remains pending final review/native acceptance; existing operative
+roots have not been opted in. The large-store health-budget boundary in the
+[current handoff](docs/handoffs/project_bootstrap.md#agent-start-here) still applies.
+
 Each destination has an independent atomic current pointer and immutable export
 generations. A failed copy is reported as the additional_exports phase, with
 Dagster retries disabled for that failure; native committed data and audit remain

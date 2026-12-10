@@ -2,10 +2,27 @@
 
 SSV-T01–T16 are implemented and the original one-day delivery is locally
 accepted. SSV-T17/T18 are also complete on `manual_jobs_2026_12_04`; the selected November 10–December 3
-backfill is [independently accepted](backfill_acceptance.md). Current engineering
-priority returns to Spec013 OTC-T10.
+backfill is [independently accepted](backfill_acceptance.md). The new user-directed SSV-T19 is current on
+`feat/finra-immutable-daily-partitions`; OTC-T10 follows this bounded slice.
 See [backfill design](backfill_2026_11_10_12_03.md); dated task evidence below is
 historical. Original tests/files refer to that delivery, not current runtime health.
+
+## SSV-T19 — Reuse immutable daily publication partitions
+
+**Depends:** SSV-T17/T18; **traces:** SSV-REQ13 / SSV-AC16.
+
+December9 checkpoint: daily objects/reference publication, dual reads/recovery,
+CLI/job layout selection and health/retention/export integration are present.
+125 focused tests and the full offline suite (2565 passed /215 skipped) pass.
+Actual initial/fixed design returns are retained, but `design_exit.json` is not
+in the canonical verifier record format. Complete that record, fresh final review,
+remaining operator documentation and isolated native conformance before acceptance.
+The user requested publishing this in-progress checkpoint; no operative adoption.
+
+- [ ] Complete bounded design review and pure partition/object fixtures.
+- [ ] Integrate metadata-only generation references, dual-layout reads and recovery.
+- [ ] Verify CLI/job/export/health/retention and disposable native compatibility.
+- [ ] Complete final review, acceptance evidence and current handoff.
 
 ## SSV-T17 — Prepare bounded historical capacity
 

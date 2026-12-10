@@ -104,8 +104,12 @@ def main(argv=None):
         if name in ("publish", "published", "recover-publication", "export-research"):
             command.add_argument("--max-rows", type=int, default=250000)
             command.add_argument("--max-bytes", type=int, default=128 * 1024 * 1024)
-        if name == "publish":
+        if name in ("publish", "published"):
             command.add_argument("--generation-id")
+        if name == "publish":
+            command.add_argument(
+                "--layout", choices=("auto", "legacy", "daily_partitions"), default="auto"
+            )
         if name == "published":
             command.add_argument("--table", choices=tuple(publication.FIELDS))
         if name == "coverage":
@@ -225,11 +229,17 @@ def main(argv=None):
                     lookback_days=args.lookback_days,
                     max_symbols=args.max_symbols,
                     generation_id=args.generation_id,
+                    layout=args.layout,
                     exports=config.exports,
                 )
             elif args.command == "published":
                 result = publication.read(
-                    config.root, config.manifest, **shared, **options, table=args.table
+                    config.root,
+                    config.manifest,
+                    **shared,
+                    **options,
+                    table=args.table,
+                    generation_id=args.generation_id,
                 )
             else:
                 result = publication.recover(config.root, config.manifest, **shared, **options)

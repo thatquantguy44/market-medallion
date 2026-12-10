@@ -322,3 +322,14 @@ one expected current generation. Dagster always supplies its just-published ID.
 If another publisher advances the pointer before export reads it, the command/job
 refuses before writing an artifact. After the verified read, the frozen selected
 rows remain coherent even if another publisher subsequently advances the pointer.
+
+
+## SSV-T19 planned publication-layout extension
+
+SSV-REQ13 / SSV-AC16: the user-authorized [daily partition design](t19_design.md)
+adds content-addressed immutable date/facility objects and exact generation
+references, preserving prior snapshots, raw captures, audit and capture-time
+knowledge. Combined research retains its explicit multi-facility scope. Existing
+typed codecs/source semantics and native DDL are unchanged. The layout is planned
+until its task/acceptance says implemented; current runtime remains the verified
+legacy backfill generation. No live adoption or activation is part of this slice.

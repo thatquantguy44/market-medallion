@@ -16,6 +16,13 @@ preparation and independent review preceded actual acquisition; the selected
 18-date/54-partition result is [accepted](backfill_acceptance.md). The task list
 and master handoff own current progress; prior one-day acceptance is preserved.
 
+## SSV-T19 current implementation plan
+
+Follow [the bounded daily partition design](t19_design.md): pure grouping and
+immutable object storage first, then compatible generation journal/read/recovery,
+then operator/export/health integration and conformance. Existing source/budgets
+and operative roots remain unchanged. The task list owns actual completion.
+
 ## Earlier implementation checkpoints (retained context)
 
 The [source review](source_review.md) records the user's personal noncommercial

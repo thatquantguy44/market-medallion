@@ -1,0 +1,33 @@
+{
+  "status": "DESIGN_REVIEW_COMPLETE",
+  "phase": "Exit design review for user-authorized implementation",
+  "base_commit": "31b918d9700c8d7051809708f40e6266fb886bc9",
+  "design_sha256": "b0e66cae9d123328b3ff1cb92bb98c1b3626e2a4d146de3e740689a69cfd46f2",
+  "standard_sha256": "03e1a0c712a6a70a8544fab996de5a54506a23937433b556432fe4d7ee3a77d7",
+  "source_context_before_changes": {
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/publication.py": "4e2400ed5614d641e87fa32d53564b429e253eb93e3cdaca397732636321d94b",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/catalog.py": "af170aa8f375257af2a2c3b8ae4922c26425f5e23663c7d98dcd7edf91de9f08",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/snapshot.py": "99396fa555de6d4782c5e041f51a0aea0ce17cd5f7fb0ef34d0c6451fc85268b",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/parquet.py": "94876e931f911d4b13666239734033f6e1c26ff5f97263dcb7ae9cf3ab98b709",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/operations_snapshot.py": "c019e6671683247de2d632936b8f3b5c4e8d7264c394990a1c4fef75508d8037",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/operations.py": "ea4303d43179f798dc570b1370603b4884267dec92d4b743598972a0fb49364d",
+    "src/market_data_pipeline/pipelines/finra_short_sale_volume/io/postgres.py": "adb682077523626f7683f4a2352ed806afb4ca76cc3330e0072ca540031edb29",
+    "tests/test_ssv_publication.py": "917be5eae6f6b9761d872373841083706b664660ef0e2aa0b9eb3e4567b77d99",
+    "tests/test_ssv_gold_query.py": "b09eeb22ddac4c7d1dced8700a50b692e0669d5706068d0ee36abd2a029637a7"
+  },
+  "reviewers": [
+    {
+      "native_agent_id": "/root/finra_daily_design_fixed_codebase",
+      "report": "specs/spec012/evidence/t19/design_fixed_codebase_details_return.json"
+    },
+    {
+      "native_agent_id": "/root/finra_daily_design_fixed_readiness",
+      "report": "specs/spec012/evidence/t19/design_fixed_implementation_readiness_return.json"
+    }
+  ],
+  "initial_findings_fixed": [
+    "DD-IR-1",
+    "DD-IR-2"
+  ],
+  "scope": "Bounded persona review, not upstream full-loop convergence"
+}
